@@ -10,8 +10,93 @@
 .mposter[data-tone='3'] { background: var(--poster-3); }
 .mposter--featured { border-radius: 20px; }
 .mposter--short { aspect-ratio: 9 / 16; }
-.mposter-lines { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: none; stroke: var(--poster-line); stroke-opacity: .14; stroke-width: .35; }
-.mposter--featured .mposter-lines { stroke-width: .3; }
+/* Depth: a soft light behind the illustration and a faint dot grid. Kept to the right half (top for
+   shorts), away from the title, so the title keeps its contrast. */
+.mposter::before { content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(46% 70% at var(--gx, 76%) var(--gy, 46%), rgba(87, 184, 255, .2), transparent 72%),
+              radial-gradient(rgba(159, 211, 255, .14) .7px, transparent .8px) 0 0 / 12px 12px; }
+.mposter[data-kind='short']::before { --gx: 50%; --gy: 34%; background-size: auto, 11px 11px; }
+.mposter[data-kind='healthcare']::before { --gx: 78%; --gy: 36%; }
+.mposter[data-kind='services']::before { --gx: 78%; --gy: 38%; }
+
+/* ---------- Poster art (MediaArt.astro) ----------
+   Still by default. "Live" = the featured poster while on screen, a card while hovered or
+   focused, or in view on touch screens (.is-live, set by media-player.ts). */
+.ma { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: none; stroke: var(--poster-line); stroke-linecap: round; stroke-linejoin: round; }
+.mposter--featured .ma:not(.ma--short) { transform: translate(3%, -7%) scale(.84); transform-origin: right center; }
+.ma-line { stroke-opacity: .28; stroke-width: .45; }
+/* Start here: lines pulled into the brand chevron. */
+.ma-flow { stroke: #9FD3FF; stroke-width: .7; stroke-dasharray: 9 91; stroke-dashoffset: 9; opacity: 0; }
+.ma-chev-a { fill: rgba(62, 159, 222, .55); stroke: #9FD3FF; stroke-width: 2.4; }
+.ma-chev-b { fill: rgba(159, 211, 255, .3); stroke: #9FD3FF; stroke-width: 2.4; }
+.ma-chev { transform-box: fill-box; transform-origin: center; }
+/* Our Method: five stages; a step video lights its own. */
+.ma-route { stroke-opacity: .5; stroke-width: .7; }
+.ma-runner { stroke: #fff; stroke-width: 1.1; stroke-dasharray: 7 93; stroke-dashoffset: 7; opacity: 0; }
+.ma-stage text { fill: #0B1A2F; stroke: none; font: 700 3.6px/1 var(--f-body); }
+.ma-stage--todo .ma-node { fill: #0B1A2F; stroke: #57B8FF; stroke-opacity: .7; stroke-width: .6; }
+.ma-stage--todo text { fill: #9FD3FF; }
+.ma-stage--done .ma-node { fill: #9FD3FF; stroke: none; }
+.ma-stage--on .ma-node { fill: #fff; stroke: none; }
+.ma-halo { fill: rgba(159, 211, 255, .18); stroke: #9FD3FF; stroke-width: .5; transform-box: fill-box; transform-origin: center; }
+/* Services: a blueprint. */
+.ma-grid { stroke-opacity: .12; stroke-width: .3; }
+.ma-plan { stroke: #9FD3FF; stroke-width: .8; }
+.ma-dim { stroke-opacity: .55; stroke-width: .4; }
+.ma-pin { fill: #fff; stroke: none; }
+.ma-scan { stroke: #fff; stroke-width: .5; stroke-opacity: 0; }
+/* Healthcare: a heartbeat that breaks at an unowned handoff. */
+.ma-box { stroke-opacity: .7; stroke-width: .6; fill: rgba(87, 184, 255, .08); }
+.ma-ecg { stroke: #9FD3FF; stroke-width: .9; }
+.ma-ecg--lost { stroke-opacity: .45; }
+.ma-break { fill: var(--amber-bg); stroke: none; }
+.ma-break--ring { fill: none; stroke: var(--amber-bg); stroke-width: .5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ma-break-x { stroke: var(--amber-ink); stroke-width: .7; }
+/* Shorts: the problem's icon inside sonar rings. */
+.ma--short { position: absolute; left: 0; right: 0; top: 8%; z-index: -1; display: grid; place-items: center; aspect-ratio: 1; }
+.ma-rings { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--poster-line); stroke-opacity: .35; stroke-width: .5; }
+.ma-sonar { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ma-icon { display: grid; place-items: center; width: 34%; aspect-ratio: 1; border-radius: 30%; background: rgba(87, 184, 255, .14); box-shadow: inset 0 0 0 1px rgba(159, 211, 255, .35); color: #CFE8FF; }
+.ma-icon .pi { width: 62%; height: 62%; stroke-width: 1.6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mposter.is-live, .media-play:hover .mposter, .media-play:focus-visible .mposter) {
+    & .ma-flow { animation: ma-flow 2.6s linear var(--d, 0s) infinite; }
+    & .ma-chev { animation: ma-breathe 2.6s ease-in-out infinite; }
+    & .ma-runner { animation: ma-run 4s linear infinite; }
+    & .ma-stage { animation: ma-pop 4s ease-in-out var(--d, 0s) infinite; }
+    & .ma-halo { animation: ma-halo 2s ease-out infinite; }
+    & .ma-plan { stroke-dasharray: 100; animation: ma-draw 4.5s ease-in-out infinite; }
+    & .ma-scan { animation: ma-scan 4.5s ease-in-out infinite; }
+    & .ma-ecg:not(.ma-ecg--lost) { stroke-dasharray: 100; animation: ma-beat 2.4s linear infinite; }
+    & .ma-break--ring { animation: ma-halo 1.6s ease-out infinite; }
+    & .ma-sonar { animation: ma-sonar 3s ease-out infinite; }
+    & .ma-sonar--2 { animation-delay: 1.5s; }
+    /* The problem icons' own loops (keyframes in global.css, as on the home page). */
+    & .pi-a1 { animation: pi-push-l 1.5s ease-in-out infinite alternate; }
+    & .pi-a2 { animation: pi-push-r 1.5s ease-in-out infinite alternate; }
+    & .pi-dart { animation: pi-dart 3.4s cubic-bezier(.2, .9, .3, 1) infinite; }
+    & .pi-runner { animation: pi-run 3.2s ease-in-out infinite; }
+    & .pi--2 .pi-x { animation: pi-fail 3.2s ease-in-out infinite; }
+    & .pi-shield { animation: pi-shake 3s ease-in-out infinite; }
+    & .pi-bang { animation: pi-pulse 1.5s ease-in-out infinite; }
+    & .pi-lens { animation: pi-scan 2.8s ease-in-out infinite alternate; }
+    & .pi--4 .pi-roots { animation: pi-roots 2.8s ease-in-out infinite alternate; }
+    & .pi-ring { animation: pi-turn 6s linear infinite; }
+    & .pi-p { animation: pi-pulse 2.4s ease-in-out infinite; }
+    & .pi-p2 { animation-delay: .8s; }
+    & .pi-p3 { animation-delay: 1.6s; }
+  }
+}
+@keyframes ma-flow { 0% { stroke-dashoffset: 9; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: -91; opacity: 0; } }
+@keyframes ma-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes ma-run { 0% { stroke-dashoffset: 7; opacity: 1; } 92% { opacity: 1; } 100% { stroke-dashoffset: -93; opacity: 0; } }
+@keyframes ma-pop { 0%, 100% { opacity: 1; } 8% { opacity: .55; } 16% { opacity: 1; } }
+@keyframes ma-halo { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes ma-draw { 0% { stroke-dashoffset: 100; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+@keyframes ma-scan { 0% { transform: translateX(0); stroke-opacity: 0; } 10% { stroke-opacity: .7; } 55% { transform: translateX(64px); stroke-opacity: .7; } 62%, 100% { transform: translateX(64px); stroke-opacity: 0; } }
+@keyframes ma-beat { 0% { stroke-dashoffset: 100; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes ma-sonar { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.4); opacity: 0; } }
 .mposter-eyebrow { position: absolute; top: clamp(14px, 4%, 22px); left: clamp(16px, 5%, 26px); right: 72px; font: 600 12px/1.3 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--eyebrow-on-dark); }
 .mposter[data-tone='3'] .mposter-eyebrow { color: var(--eyebrow-on-poster-3); }
 .mposter-title { position: absolute; left: clamp(16px, 5%, 26px); right: clamp(16px, 5%, 26px); bottom: clamp(14px, 5%, 24px); padding-right: 52px; font: 400 clamp(1.2rem, .95rem + .8vw, 1.5rem)/1.15 var(--f-display); letter-spacing: -0.01em; color: #fff; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; text-wrap: balance; }

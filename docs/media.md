@@ -58,7 +58,15 @@ Every title, summary, description and duration comes from Hemang. Never write th
 
 ## Rules the site keeps
 
-- **No player loads before a click.** Posters are HTML title cards on a solid tone (`--ink`, `--poster-2`, `--poster-3`, by position) with the line motif. There are no thumbnails, stock images or gradients. The player's domain is preconnected on the first hover or focus of a play button.
+- **No player loads before a click.** Posters are HTML title cards on a solid tone (`--ink`, `--poster-2`, `--poster-3`, by position), with a soft glow, a dot grid and a working line illustration for the collection (`MediaArt.astro`). There are no thumbnails, frame grabs or stock images. The player's domain is preconnected on the first hover or focus of a play button.
+- **Poster art, one per collection:**
+  - Start here: lines pulled into the brand chevron.
+  - Our Method: a five-stage path; a method-step video lights its own stage (order 2–6 = stages 1–5).
+  - Services: a blueprint being drawn.
+  - Healthcare: a heartbeat that breaks at an unowned handoff.
+  - Shorts: the home page's icon for that problem, in sonar rings.
+
+  The art moves only while the poster is live: the featured poster while on screen, a card while hovered or focused, or in view on touch screens. Nothing moves under reduced motion.
 - **No autoplay with sound,** and at most one video above the fold. The muted autoplay on a `/media/<slug>/` page starts only on that page.
 - **Films and shorts never share a grid:** films go in the library, shorts in the rail.
 - **Captions on:** the embeds ask for English captions (Vimeo `texttrack=en`, YouTube `cc_load_policy=1`, Bunny `captions=en`).

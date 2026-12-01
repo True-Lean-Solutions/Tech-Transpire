@@ -202,6 +202,7 @@ function init() {
 
   library(signal);
   rail(signal);
+  livePosters(signal);
 
   // A /media/<slug>/ page opens its video on arrival: muted autoplay, with a sound button.
   if (initial && bySlug.has(initial)) open(initial, null, { muted: true, history: 'none' });
@@ -269,6 +270,23 @@ function library(signal: AbortSignal) {
       requestAnimationFrame(() => root.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }));
     }
   } else select('all', false);
+}
+
+/**
+ * Working posters (MediaArt): the featured poster animates while it's on screen. Cards animate on
+ * hover or focus (CSS); on touch screens, which have no hover, while mostly in view. Nothing moves
+ * under reduced motion, and off-screen posters stop.
+ */
+function livePosters(signal: AbortSignal) {
+  if (reduced() || !('IntersectionObserver' in window)) return;
+  const touch = window.matchMedia('(hover: none)').matches;
+  const posters = [...document.querySelectorAll<HTMLElement>('[data-poster]')].filter((p) => touch || p.classList.contains('mposter--featured'));
+  if (!posters.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('is-live', e.intersectionRatio >= 0.6));
+  }, { threshold: [0, 0.6] });
+  posters.forEach((p) => io.observe(p));
+  signal.addEventListener('abort', () => io.disconnect());
 }
 
 /** Shorts rail: previous/next arrows on desktop, shown only when the row overflows. */
