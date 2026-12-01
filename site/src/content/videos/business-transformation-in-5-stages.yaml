@@ -1,5 +1,9 @@
 # Supplied by Hemang 2026-12-01: https://www.youtube.com/watch?v=_hbg9PJOWAk (4:32, published 2026-11-19).
 # Title, summary and description are from the video's own YouTube title and description.
+# Published 2026-12-01 at Hemang's request although it's on the TLS YouTube channel (the player
+# shows TLS's avatar, name and "More videos"). Swap provider/providerId to a Tech Transpire upload
+# when there is one; the URL /media/business-transformation-in-5-stages/ stays the same.
+# Captions: YouTube's auto-generated English track only; upload a proper English caption file.
 title: "Business Transformation Consulting in 5 Stages"
 summary: "Most transformations don't fail from a lack of effort. They fail from a lack of clarity."
 description: "Most transformations don't fail from a lack of effort. They fail from a lack of clarity. Here's the 5-stage method Tech Transpire uses to get it right."
@@ -11,7 +15,3 @@ providerId: "_hbg9PJOWAk"
 featured: true
 order: 1
 publishedAt: 2026-11-19
-# Draft until re-hosted on a Tech Transpire account (Hemang, 2026-12-01): on the TLS YouTube
-# channel the player shows the TLS avatar, channel name and "More videos". Swap provider and
-# providerId for the new upload, confirm English captions, then remove this line.
-draft: true
