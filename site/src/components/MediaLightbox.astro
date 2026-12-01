@@ -1,0 +1,40 @@
+---
+// The one video player (D-57), shared by the homepage band, /media/ and every /media/<slug>/ page.
+// A native <dialog>; the provider iframe is injected on open and removed on close, so nothing
+// loads from the video host before a click. Behaviour: scripts/media-player.ts.
+// `history`: "push" on /media/ (each video gets its own URL), "none" on the homepage.
+// `open`: the slug to open on arrival (a /media/<slug>/ page).
+import '../styles/media.css';
+import { videos, clientVideo, MEDIA_HREF } from '../lib/media';
+import { contact } from '../lib/site';
+interface Props { history?: 'push' | 'none'; open?: string }
+const { history = 'none', open } = Astro.props;
+---
+<dialog class="mlb" aria-labelledby="mlb-title" data-media-dialog data-history={history} data-open={open} data-index={MEDIA_HREF}>
+  <div class="mlb-panel">
+    <button class="mlb-close" type="button" aria-label="Close video" data-media-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <div class="mlb-player" data-media-player>
+      <p class="mlb-error" data-media-error hidden>This video couldn't load. <a data-media-watch href="#" target="_blank" rel="noopener">Watch it on the video host</a>.</p>
+      <button class="mlb-unmute" type="button" data-media-unmute hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
+        Turn sound on
+      </button>
+    </div>
+    <div class="mlb-body">
+      <p class="eyebrow" data-media-field="label"></p>
+      <h3 id="mlb-title" data-media-field="title"></h3>
+      <p class="mlb-desc" data-media-field="description"></p>
+      <div class="mlb-actions">
+        <a class="btn btn-primary" href={contact.booking} target="_blank" rel="noopener"><span>Book your intro call</span></a>
+        <button class="btn btn-outline" type="button" data-media-copy>Copy link to this video</button>
+      </div>
+      <p class="mlb-url"><code data-media-field="display"></code></p>
+    </div>
+  </div>
+</dialog>
+<script is:inline type="application/json" data-media-data set:html={JSON.stringify(videos.map(clientVideo)).replace(/</g, '\\u003c')} />
+<script>
+  import '../scripts/media-player.ts';
+</script>

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Flag from './Flag.astro';
 import { contact, entityLine, showIndustries, showPrivacy, location } from '../lib/site';
 import { hasCaseStudiesPage } from '../lib/routes';
+import { hasVideos } from '../lib/media';
 import { logo } from '../lib/images';
 import { guide, guideEnabled } from '../data/guide';
 
@@ -25,6 +26,7 @@ const year = new Date().getFullYear();
         {showIndustries && <li><a href="/industries">Industries</a></li>}
         <li><a href="/insights">Insights</a></li>
         {hasCaseStudiesPage && <li><a href="/insights/case-studies">Case studies</a></li>}
+        {hasVideos && <li><a href="/media">Media</a></li>}
         <li><a href="/about-us">About</a></li>
         <li><a href="/contact-us">Contact Us</a></li>
       </ul>

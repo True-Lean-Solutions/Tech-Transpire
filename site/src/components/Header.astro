@@ -5,6 +5,10 @@ import { primaryNav, showIndustries } from '../lib/site';
 import { logo } from '../lib/images';
 import { visibleInsights, insightHref, TYPE_LABEL } from '../lib/insights';
 import { CASE_STUDIES, hasCaseStudiesPage } from '../lib/routes';
+import { hasVideos } from '../lib/media';
+
+// Media sits between Insights and Contact Us, only while a video is published (D-57).
+const nav = hasVideos ? primaryNav.flatMap((item) => (item.href === '/contact-us' ? [{ label: 'Media', href: '/media' }, item] : [item])) : primaryNav;
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : href !== '/' && path.startsWith(href + '/') ? 'true' : undefined);
@@ -19,6 +23,7 @@ const pages: Entry[] = [
   { title: 'Services', section: 'Implementation Clarity & Execution Blueprint', href: '/services', text: 'expertise discovery execution blueprint guided implementation' },
   { title: 'Transformation Recovery', section: 'Services', href: '/services/transformation-recovery' },
   { title: 'Insights', section: 'Page', href: '/insights', text: 'articles blog' },
+  ...(hasVideos ? [{ title: 'Media', section: 'Page', href: '/media', text: 'videos films watch' }] : []),
   ...(hasCaseStudiesPage ? [{ title: 'Case studies', section: 'Insights', href: CASE_STUDIES }] : []),
   ...(showIndustries ? [{ title: 'Industries', section: 'Page', href: '/industries' }, { title: 'Healthcare', section: 'Industries', href: '/industries/healthcare' }] : []),
   { title: 'Contact Us', section: 'Page', href: '/contact-us', text: 'email phone call message conversation' },
@@ -42,7 +47,7 @@ const haystack = (e: Entry) => [e.title, e.section, e.text ?? ''].join(' ').toLo
     </a>
     <nav class="nav" aria-label="Primary">
       <ul>
-        {primaryNav.map((item) => <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>)}
+        {nav.map((item) => <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>)}
       </ul>
     </nav>
     <button class="search-btn" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="site-search"><Icon name="search" /></button>
@@ -52,7 +57,7 @@ const haystack = (e: Entry) => [e.title, e.section, e.text ?? ''].join(' ').toLo
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Primary (mobile)" hidden>
     <ul class="container">
-      {primaryNav.map((item) => <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>)}
+      {nav.map((item) => <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>)}
     </ul>
   </nav>
 </header>

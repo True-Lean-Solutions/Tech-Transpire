@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import GuidePrompt from '../components/GuidePrompt.astro';
 import { guideEnabled } from '../data/guide';
+import { usingFixtures, hasVideos } from '../lib/media';
 import { isReview, showMarkers, SITE_NAME, location, isStaticHost, pagePath } from '../lib/site';
 import { logo } from '../lib/images';
 import { getImage } from 'astro:assets';
@@ -19,13 +20,17 @@ interface Props {
   jsonLd?: object[];
   draft?: string;
   heroHeader?: boolean;
+  /** og:type; defaults to "website" (a /media/<slug>/ page sets "video.other"). */
+  ogType?: string;
+  /** A ready-made 1200×630 image path, e.g. /og/media/<slug>.png; overrides ogImage. */
+  ogImagePath?: string;
 }
-const { title, description, ogImage, jsonLd = [], draft, heroHeader = false } = Astro.props;
+const { title, description, ogImage, jsonLd = [], draft, heroHeader = false, ogType = 'website', ogImagePath } = Astro.props;
 const canonical = isStaticHost
   ? new URL(pagePath(Astro.url.pathname), Astro.site).href
   : new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '') || Astro.site!.href;
 const og = await getImage({ src: ogImage ?? logo, width: 1200, format: 'jpg' });
-const ogUrl = new URL(og.src, Astro.site).href;
+const ogUrl = new URL(ogImagePath ?? og.src, Astro.site).href;
 const favicon = await getImage({ src: logo, width: 64, format: 'png' });
 const orgLogo = await getImage({ src: logo, width: 512, format: 'png' });
 const org = {
@@ -53,18 +58,27 @@ const org = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {isReview && <meta name="robots" content="noindex, nofollow" />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
+    {ogImagePath && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    {usingFixtures && <meta name="tt-media-fixtures" content="sample videos: local QA build, never deploy" />}
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/png" href={favicon.src} />
     <slot name="head" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify([org, ...jsonLd])} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* Media player (D-57): registered before the ClientRouter's own popstate listener, so Back and
+        Forward between /media/ and a video's URL open or close the player instead of re-rendering
+        the page. scripts/media-player.ts sets window.__ttMediaPop and returns true when it handled the event. */}
+    {hasVideos && <script is:inline>window.addEventListener('popstate',function(e){if(window.__ttMediaPop&&window.__ttMediaPop(e))e.stopImmediatePropagation();});</script>}
     <ClientRouter fallback="animate" />
   </head>
   <body class:list={{ 'has-hero-header': heroHeader }}>

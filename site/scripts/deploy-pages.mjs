@@ -11,6 +11,10 @@ const out = path.join(site, 'dist-pages');
 for (const f of ['index.html', 'CNAME', '.nojekyll']) {
   if (!existsSync(path.join(out, f))) throw new Error(`dist-pages/${f} missing: run npm run build:pages`);
 }
+// A build made from the media test fixtures (MEDIA_FIXTURES, sample videos) must never go live.
+if (readFileSync(path.join(out, 'index.html'), 'utf8').includes('tt-media-fixtures')) {
+  throw new Error('dist-pages was built from media test fixtures (MEDIA_FIXTURES). Rebuild without it: npm run build:pages');
+}
 const domain = readFileSync(path.join(out, 'CNAME'), 'utf8').trim();
 
 const git = (args, cwd = out) => execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim();

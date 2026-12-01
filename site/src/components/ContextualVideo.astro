@@ -1,0 +1,21 @@
+---
+// Service-page contextual video, Phase 2 (D-57). Renders the first published film whose
+// `services` list includes this service's slug, as one inline card that opens the shared player;
+// renders nothing when no film maps to the service. Not placed on any page until Hemang maps
+// videos to services. Don't use it on a page that also has the homepage band or /media/ content.
+import MediaPoster from './MediaPoster.astro';
+import MediaLightbox from './MediaLightbox.astro';
+import { filmForService } from '../lib/media';
+interface Props { service: string }
+const video = filmForService(Astro.props.service);
+---
+{video && (
+  <aside class="media-context" aria-label="Related video">
+    <button class="media-card media-play" type="button" data-video-slug={video.slug} aria-label={`Play: ${video.data.title}`} aria-describedby={`ctx-${video.slug}`}>
+      <MediaPoster video={video} />
+      <span class="media-card-title">{video.data.title}</span>
+      <span class="media-card-summary" id={`ctx-${video.slug}`}>{video.data.summary}</span>
+    </button>
+  </aside>
+)}
+{video && <MediaLightbox history="none" />}

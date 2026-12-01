@@ -1,0 +1,11 @@
+# Test fixture: sample data for local QA, not real content.
+title: "Sample film 8: placeholder title for layout testing"
+summary: "Sample summary 8. Placeholder text that stands in for a one-line card summary."
+description: "Sample description 8. Placeholder text for the player and the page description. Real titles and descriptions come from Hemang."
+collection: "healthcare"
+format: "film"
+durationSeconds: 196
+provider: "vimeo"
+providerId: "sample8"
+order: 1
+publishedAt: 2026-12-01

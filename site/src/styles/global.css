@@ -31,6 +31,14 @@
   --green-bg: #E1F2E6;
   --green-ink: #1B5530;
   --danger: #B42318;
+  /* Media title-card posters (D-57): three tones cycled by position (the first is --ink), the
+     line motif, and eyebrows on dark grounds. The lightest tone takes a lighter eyebrow:
+     #9FD3FF on #245A9A is 4.41:1, under AA; #C9E6FF is 5.41:1. */
+  --poster-2: #16365E;
+  --poster-3: #245A9A;
+  --poster-line: #57B8FF;
+  --eyebrow-on-dark: #9FD3FF;
+  --eyebrow-on-poster-3: #C9E6FF;
 
   /* Gradients */
   --grad-primary: linear-gradient(135deg, #1A61C2 0%, #1452A6 100%);

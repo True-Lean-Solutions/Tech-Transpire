@@ -8,10 +8,12 @@ Astro 5 rebuild of www.techtranspire.com (Tech Transpire, a DBA of Akhani LLC, D
 - Claims publish only when verified in `site/src/data/publication.json`. Never invent achievements, credentials, clients, testimonials or metrics.
 - Never show a success message the server did not confirm. Two deliberate exceptions: a filled honeypot (below), and the field-guide card, whose "Your guide is downloading." describes the visitor's own download, not the lead being saved (D-56).
 - Do not deploy to production without explicit authorization.
+- **Never commit video files** (`.mp4`, `.mov`, `.webm`, `.m4v` are gitignored): GitHub blocks files over 100 MB and Pages has bandwidth limits. Videos play from Vimeo, Bunny Stream or YouTube (D-57).
 
 ## Builds (run from `site/`)
 - Review: `astro build` → `dist` · Public: `SITE_MODE=public` → `dist-public` · Production (GitHub Pages): `PAGES=1 SITE_MODE=public` → `dist-pages`, then `scripts/pages-finalize.mjs dist-pages`, then `scripts/deploy-pages.mjs`.
-- Tests: `node --experimental-strip-types --no-warnings --test tests/inquiry.test.ts`.
+- Tests: `node --experimental-strip-types --no-warnings --test tests/inquiry.test.ts tests/media.test.ts` (`npm test`).
+- Stack: Astro 5 (static; Node adapter off on Pages), ClientRouter view transitions (scripts wire on `astro:page-load`), vanilla TS, no UI framework. Tokens and type in `site/src/styles/global.css` (Newsreader display, Libre Franklin body).
 
 ## Forms
 Two forms: the Contact form below, and the field-guide card (D-56), whose contract is the next section.
@@ -43,3 +45,13 @@ Operating manual: [docs/guide-leads.md](docs/guide-leads.md). One guide, set in 
 - No consent checkbox (Hemang's decision): the notice line under the button is the disclosure. The Contact form keeps its checkbox.
 - Server: `docs/apps-script/guide-leads.gs`, a standalone Apps Script project (script.google.com, never Extensions → Apps Script in the sheet, which opens the TLS script) writing to "TLS LEADS From Website" by ID; tabs "TT Guide Leads" and "TT Guide Leads Rejected" only. Always answers `ok`.
 - Glass: transparent over the live page (`backdrop-filter` blur + saturate), plus SVG rim refraction (`#gd-refract`) in Chromium only. Not the WebGL engine: it cannot refract live DOM. Tone (`clear` / `dense` / `dark`) follows what is behind the card so text keeps WCAG AA; re-measure contrast if the fills or text colours change. The home section rail fades out while the card is open.
+
+## Media section (D-57)
+Operating manual: [docs/media.md](docs/media.md). One YAML per video in `site/src/content/videos/` (schema: `site/src/content.config.ts`; rules: `site/src/lib/media-core.ts`). **The file name is the permanent URL** `/media/<slug>/` that we send to clients: lowercase kebab-case, never renamed or reused.
+- **Do not invent video content.** Titles, summaries, descriptions, durations and provider IDs come only from Hemang.
+- **Captions are required:** don't publish an entry (`draft: false`) unless its host has an English caption track.
+- **Host on a Tech Transpire account, never the TLS channel:** YouTube and Vimeo players show the uploader's name and logo, and covering them breaks their terms.
+- No player iframe or provider request before a click. No autoplay with sound. At most one video above the fold. Films (16:9) and shorts (9:16) never share a grid.
+- The build fails on: more than one featured video, a featured short, a duplicate `order` within a collection, or a file name that isn't kebab-case. No published video means no Media link, no homepage band, and `/media/` is a 404 (`hasVideos` in `site/src/lib/media.ts`).
+- Share images (`/og/media/<slug>.png`) are rendered at build time with sharp and the OFL TTFs in `site/src/assets/og-fonts`.
+- `MEDIA_FIXTURES=<set>` builds from `site/tests/fixtures/<set>` (sample entries, local QA only). Such a build carries `tt-media-fixtures`, and `scripts/deploy-pages.mjs` refuses to deploy it.

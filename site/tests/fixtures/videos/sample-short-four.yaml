@@ -1,0 +1,11 @@
+# Test fixture: sample data for local QA, not real content.
+title: "Sample short 4: placeholder"
+summary: "Sample short summary 4."
+description: "Sample short description 4. Placeholder text."
+collection: "start-here"
+format: "short"
+durationSeconds: 34
+provider: "youtube"
+providerId: "sampleShort4"
+order: 104
+publishedAt: 2026-12-01

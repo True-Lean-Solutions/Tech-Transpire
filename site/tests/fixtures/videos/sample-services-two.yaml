@@ -1,0 +1,11 @@
+# Test fixture: sample data for local QA, not real content.
+title: "Sample film 6: placeholder title for layout testing"
+summary: "Sample summary 6. Placeholder text that stands in for a one-line card summary."
+description: "Sample description 6. Placeholder text for the player and the page description. Real titles and descriptions come from Hemang."
+collection: "services"
+format: "film"
+durationSeconds: 162
+provider: "youtube"
+providerId: "sample0006"
+order: 2
+publishedAt: 2026-12-01

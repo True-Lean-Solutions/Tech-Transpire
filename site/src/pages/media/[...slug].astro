@@ -1,0 +1,159 @@
+---
+// Media (D-57): /media/ and one page per published video, /media/<slug>/ — the URLs we send to
+// clients. Each video page is the full /media/ page with that video's player open on arrival,
+// plus its own title, description, canonical, Open Graph image and VideoObject markup.
+// No published video: no route at all, so /media/ is the site's 404 (lib/media.ts hasVideos).
+import Base from '../../layouts/Base.astro';
+import MediaPoster from '../../components/MediaPoster.astro';
+import MediaLightbox from '../../components/MediaLightbox.astro';
+import { videos, films, shorts, featured, filmCollections, COLLECTION_LABEL, ogImagePath, type Video } from '../../lib/media';
+import { getEmbed, watchUrl, isoDuration } from '../../lib/media-core';
+import { contact, SITE_NAME } from '../../lib/site';
+
+export function getStaticPaths() {
+  if (!videos.length) return [];
+  return [{ params: { slug: undefined } }, ...videos.map((v) => ({ params: { slug: v.slug } }))];
+}
+
+const slug = Astro.params.slug;
+const video: Video | undefined = slug ? videos.find((v) => v.slug === slug) : undefined;
+const site = Astro.site!.href.replace(/\/$/, '');
+
+const intro = 'Short films on how Tech Transpire finds the real problem, builds the plan, and stays accountable through execution.';
+const title = video ? `${video.data.title} — ${SITE_NAME}` : `Media | ${SITE_NAME}`;
+const description = video ? video.data.description : intro;
+
+const jsonLd: object[] = video
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: video.data.title,
+      description: video.data.description,
+      thumbnailUrl: `${site}${ogImagePath(video)}`,
+      uploadDate: video.data.publishedAt.toISOString().slice(0, 10),
+      duration: isoDuration(video.data.durationSeconds),
+      embedUrl: getEmbed(video.data, { autoplay: false }).src,
+      url: video.url,
+      publisher: { '@id': new URL('/#organization', Astro.site).href, '@type': 'Organization', name: SITE_NAME },
+    }]
+  : [{
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Tech Transpire media',
+      itemListElement: [...(featured ? [featured] : []), ...videos.filter((v) => v !== featured)].map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: v.url, name: v.data.title })),
+    }];
+
+// Library: films only, featured first in its collection order. Shorts get their own rail.
+const onlyShorts = films.length === 0;
+// The featured film isn't repeated under "All", so with no other film the library would be empty.
+const showLibrary = films.some((v) => v !== featured);
+const tones = (i: number) => (i % 3) + 1;
+---
+<Base title={title} description={description} jsonLd={jsonLd} ogType={video ? 'video.other' : undefined} ogImagePath={video ? ogImagePath(video) : undefined}>
+  <section class="media-intro">
+    <div class="container">
+      <div class="media-intro-inner">
+        <p class="eyebrow">Media</p>
+        <h1>See how we think <em>before we ever meet.</em></h1>
+        <p class="lead">{intro}</p>
+      </div>
+    </div>
+  </section>
+
+  {video && (
+    // Without JavaScript the player can't open: this is the video, plainly, with a link to watch it.
+    <section class="media-direct" aria-labelledby="direct-h">
+      <div class="container">
+        <p class="eyebrow">{video.label}</p>
+        <h2 id="direct-h">{video.data.title}</h2>
+        <p>{video.data.description}</p>
+        <a class="btn btn-primary" href={watchUrl(video.data)} rel="noopener"><span>Watch the video ({video.duration})</span></a>
+      </div>
+    </section>
+  )}
+
+  {featured && !onlyShorts && (
+    <section class="media-featured" aria-labelledby="featured-h">
+      <div class="container media-featured-grid">
+        <button class="media-play media-featured-poster" type="button" data-video-slug={featured.slug} aria-label={`Play: ${featured.data.title}`}>
+          <MediaPoster video={featured} variant="featured" />
+        </button>
+        <div class="media-featured-copy">
+          <p class="media-meta">Featured film · {featured.duration}</p>
+          <h2 id="featured-h">{featured.data.title}</h2>
+          <p>{featured.data.description}</p>
+          <div class="media-actions">
+            <button class="btn btn-primary" type="button" data-video-slug={featured.slug}><span>Watch the film</span></button>
+            {showLibrary && <a class="btn btn-outline" href="#library">Browse the library</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {showLibrary && (
+    <section class="media-library" id="library" aria-labelledby="library-h" data-media-library>
+      <div class="container">
+        <div class="media-library-head">
+          <h2 id="library-h">The library</h2>
+          <div class="media-chips" role="group" aria-label="Filter by collection">
+            <button class="chip" type="button" data-media-chip="all" aria-pressed="true">All</button>
+            {filmCollections.map((c) => <button class="chip" type="button" data-media-chip={c} aria-pressed="false">{COLLECTION_LABEL[c]}</button>)}
+          </div>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-media-status></p>
+        <ul class="media-grid" data-media-grid>
+          {films.map((v, i) => (
+            <li data-media-card data-collection={v.data.collection} data-featured={v === featured ? '' : undefined} hidden={v === featured || undefined}>
+              <button class="media-card media-play" type="button" data-video-slug={v.slug} aria-label={`Play: ${v.data.title}`} aria-describedby={`sum-${v.slug}`}>
+                <MediaPoster video={v} tone={tones(i)} />
+                <span class="media-card-title">{v.data.title}</span>
+                <span class="media-card-summary" id={`sum-${v.slug}`}>{v.data.summary}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button class="media-more" type="button" data-media-more hidden></button>
+      </div>
+    </section>
+  )}
+
+  {shorts.length > 0 && (
+    <section class="media-rail-wrap" aria-labelledby="rail-h" data-media-rail data-always={onlyShorts ? '' : undefined}>
+      <div class="container">
+        <div class="media-rail">
+          <div class="media-rail-head">
+            <div>
+              <p class="eyebrow">Short takes</p>
+              <h2 id="rail-h">Sound familiar?</h2>
+              <p class="muted">Under-a-minute reels on the problems we hear most.</p>
+            </div>
+            <div class="media-rail-arrows" data-media-arrows hidden>
+              <button class="media-arrow" type="button" data-media-scroll="-1" aria-label="Previous short takes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg></button>
+              <button class="media-arrow" type="button" data-media-scroll="1" aria-label="Next short takes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" /></svg></button>
+            </div>
+          </div>
+          <ul class="media-rail-row" data-media-row>
+            {shorts.map((v, i) => (
+              <li>
+                <button class="media-short media-play" type="button" data-video-slug={v.slug} aria-label={`Play: ${v.data.title}`}>
+                  <MediaPoster video={v} variant="short" tone={tones(i)} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="media-cta" aria-labelledby="media-cta-h">
+    <div class="container">
+      <h2 id="media-cta-h">Seen enough to talk it through?</h2>
+      <p>A short intro call. Bring the problem; we'll tell you honestly whether we're the right fit.</p>
+      <a class="btn btn-navy" href={contact.booking} target="_blank" rel="noopener"><span>Book your intro call</span></a>
+    </div>
+  </section>
+
+  <MediaLightbox history="push" open={video?.slug} />
+</Base>

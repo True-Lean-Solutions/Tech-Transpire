@@ -18,3 +18,10 @@ dist-pages/
 # Company Word documents dropped in the root for review: internal (one contains pricing);
 # their text is already archived in docs/website-architecture. This repository is public.
 /*.docx
+
+# Video files never go in the repo (D-57): GitHub blocks files over 100 MB and Pages has
+# bandwidth limits. Videos live on the video host (Vimeo, Bunny Stream or YouTube).
+*.mp4
+*.mov
+*.webm
+*.m4v

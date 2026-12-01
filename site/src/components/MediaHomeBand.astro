@@ -1,0 +1,27 @@
+---
+// Homepage featured-film band (D-57), between "Hi, I'm Mack Akhani." and "Our Method".
+// Renders only when a film is featured. The poster is HTML (no image request) with a fixed
+// aspect ratio, so the band never shifts layout; the player loads only after a click.
+import MediaPoster from './MediaPoster.astro';
+import MediaLightbox from './MediaLightbox.astro';
+import { featured, MEDIA_HREF } from '../lib/media';
+---
+{featured && (
+  <section class="media-band" id="see-how-we-work" aria-labelledby="band-h">
+    <div class="container media-band-grid">
+      <div class="media-band-copy">
+        <p class="eyebrow">See how we work</p>
+        <h2 id="band-h">Watch the method before you book the call.</h2>
+        <p>A short film on how we find the real problem, build the plan, and stay accountable through execution.</p>
+        <div class="media-actions">
+          <button class="btn btn-primary" type="button" data-video-slug={featured.slug}><span>Watch the film</span></button>
+          <a class="link-arrow" href={MEDIA_HREF}>All videos <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <button class="media-play media-band-poster" type="button" data-video-slug={featured.slug} aria-label={`Play: ${featured.data.title}`}>
+        <MediaPoster video={featured} variant="featured" />
+      </button>
+    </div>
+  </section>
+)}
+{featured && <MediaLightbox history="none" />}

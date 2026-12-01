@@ -14,6 +14,7 @@ import FaultLines from '../components/FaultLines.astro';
 import FitList from '../components/FitList.astro';
 import FlipStatement from '../components/FlipStatement.astro';
 import ProblemIcon from '../components/ProblemIcon.astro';
+import MediaHomeBand from '../components/MediaHomeBand.astro';
 import { block, lines, cards, steps, callout, fitlist, carouselPairs, ctas, team } from '../lib/content';
 import { insightById, insightHref, visibleInsights, visibleById } from '../lib/insights';
 import { isVisibleInsight, CASE_STUDIES } from '../lib/routes';
@@ -208,6 +209,9 @@ const [first, second] = ['Clarity Before Change.', 'Confidence Through Execution
       </div>
     </div>
   </section>
+
+  <!-- 3b · Featured film (D-57): renders only when a video is featured -->
+  <MediaHomeBand />
 
   <!-- 4 · Explain the approach: signature method graphic -->
   <section class="section section--sky" id="method" aria-labelledby="method-h" data-glow>

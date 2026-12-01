@@ -1,0 +1,12 @@
+# Test fixture: sample data for local QA, not real content.
+title: "Sample featured film: how a placeholder finds the real problem"
+summary: "Sample summary 1. Placeholder text that stands in for a one-line card summary."
+description: "Sample description 1. Placeholder text for the player and the page description. Real titles and descriptions come from Hemang."
+collection: "start-here"
+format: "film"
+durationSeconds: 77
+provider: "vimeo"
+providerId: "sample1"
+order: 1
+publishedAt: 2026-12-01
+featured: true

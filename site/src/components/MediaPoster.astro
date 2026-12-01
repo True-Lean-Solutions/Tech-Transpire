@@ -1,0 +1,22 @@
+---
+// A video's title-card poster (D-57): HTML on a solid tone with the line motif. No image request,
+// no gradient, no frame grab. `variant`: card (library), featured (/media/ and homepage), short (9:16 rail).
+import { motifPaths } from '../lib/media-core';
+import type { Video } from '../lib/media';
+interface Props { video: Video; variant?: 'card' | 'featured' | 'short'; tone?: number }
+const { video, variant = 'card', tone = 1 } = Astro.props;
+const tall = variant === 'short';
+const [w, h] = tall ? [90, 160] : [160, 90];
+const paths = motifPaths(w, h, tall ? 9 : 11);
+---
+<span class:list={['mposter', `mposter--${variant}`]} data-tone={variant === 'featured' ? 1 : tone}>
+  <svg class="mposter-lines" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    {paths.map((d) => <path d={d} />)}
+  </svg>
+  {variant !== 'short' && <span class="mposter-eyebrow">{video.label}</span>}
+  <span class="mposter-title">{video.data.title}</span>
+  <span class="mposter-play" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+  </span>
+  {variant === 'card' && <span class="mposter-dur">{video.duration}</span>}
+</span>
