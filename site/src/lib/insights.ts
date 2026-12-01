@@ -96,7 +96,7 @@ export const insights: Insight[] = parseCsv(sheetCsv)
       cardTitle: correctSheetField(id, 'Title', r.Title),
       h1,
       standfirst,
-      excerpt: r.Excerpt,
+      excerpt: correctSheetField(id, 'Excerpt', r.Excerpt),
       author: r.Author,
       category: r.Category,
       readTime: r['Read Time'],

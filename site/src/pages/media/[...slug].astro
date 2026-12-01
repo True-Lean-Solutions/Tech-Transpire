@@ -21,7 +21,7 @@ const video: Video | undefined = slug ? videos.find((v) => v.slug === slug) : un
 const site = Astro.site!.href.replace(/\/$/, '');
 
 const intro = 'Short films on how Tech Transpire finds the real problem, builds the plan, and stays accountable through execution.';
-const title = video ? `${video.data.title} — ${SITE_NAME}` : `Media | ${SITE_NAME}`;
+const title = video ? `${video.data.title} | ${SITE_NAME}` : `Media | ${SITE_NAME}`;
 const description = video ? video.data.description : intro;
 
 const jsonLd: object[] = video

@@ -28,15 +28,15 @@ Approval basis:
 | F-03b | TT-PG-001-B05 | Punctuation | `actually delivered then we` | `actually delivered, then we` |
 | F-04a | TT-PG-001-B07 | Punctuation | `bring clarity not simply` | `bring clarity, not simply` |
 | F-04b | TT-PG-002-B06 | Punctuation | `bring clarity not simply` | `bring clarity, not simply` |
-| F-07a | TT-INS-008-B01 | Punctuation | `Handoffs - Not the Steps` | `Handoffs — Not the Steps` |
-| F-07b | TT-INS-008-B02 (heading) | Punctuation | `Handoffs - Not the Steps` | `Handoffs — Not the Steps` |
-| F-07c | Insights Sheet, TT-INS-008 Title | Punctuation | `Handoffs - Not the Steps` | `Handoffs — Not the Steps` |
+| F-07a | TT-INS-008-B01 | Punctuation | `Handoffs - Not the Steps` | `Handoffs, Not the Steps` (an em dash until D-58, 2026-12-02) |
+| F-07b | TT-INS-008-B02 (heading) | Punctuation | `Handoffs - Not the Steps` | `Handoffs, Not the Steps` (an em dash until D-58) |
+| F-07c | Insights Sheet, TT-INS-008 Title | Punctuation | `Handoffs - Not the Steps` | `Handoffs, Not the Steps` (an em dash until D-58) |
 
 **Not changed:** the Microsoft Bookings URL contains `IntroCallwithTechTranspire`. It is a link target, not text, and stays exactly as it is.
 
 ### Why commas, not dashes (F-01 to F-04)
 
-The design-review flags suggested dashes. The raw Google Doc export shows the pages' dashes were **deliberately removed** in the source documents: a double space remains where each dash was (for example `deep discovery &nbsp;understanding`, TT-PG-002). An earlier May 2026 draft has the dashes. Re-inserting them would reverse a choice someone made in the source. A comma is the smallest grammatical fix that keeps the meaning, so the page corrections use commas. Articles keep their own em-dash style, so F-07 uses an em dash.
+The design-review flags suggested dashes. The raw Google Doc export shows the pages' dashes were **deliberately removed** in the source documents: a double space remains where each dash was (for example `deep discovery &nbsp;understanding`, TT-PG-002). An earlier May 2026 draft has the dashes. Re-inserting them would reverse a choice someone made in the source. A comma is the smallest grammatical fix that keeps the meaning, so the page corrections use commas. Articles kept their own em-dash style, so F-07 first used an em dash; since D-58 (2026-12-02) the site uses no em dashes, and F-07 is a comma.
 
 ### Withdrawn 2026-10-30
 
@@ -143,3 +143,37 @@ Approved by the company after the external review: "Approved. Apply 'Sound Famil
 | V-09 | TT-PG-004-B03 | `Quality is the baseline, not an aspiration. No unverified or half-baked output. Think before sending. Represent excellence in every interaction.` | `We hold every recommendation, decision, and deliverable to a higher standard.` |
 | V-10 | TT-PG-004-B03 | `Honesty, Integrity, and Transparency` | `Truth. Even When It’s Hard.` |
 | V-11 | TT-PG-004-B03 | `We operate with complete openness, especially when it is uncomfortable. No hidden work, no hidden intent.` | `Straight answers. Risks surfaced early. No hidden agendas.` |
+
+## Applied 2026-12-02 (D-58): no em dashes
+
+Approved by Hemang Dwivedi ("remove m dash which looks like ai generated, make it professionally"). Each em dash becomes the punctuation the sentence needs; the meaning is unchanged. M-25 adds "but" so the sentence reads as one clause.
+
+| ID | Where | Before (exact) | After (exact) |
+|---|---|---|---|
+| M-01 | TT-PG-003-B02 | `disciplined Execution—and measurable` | `disciplined Execution and measurable` |
+| M-02 | TT-PG-005-B05 | `Thank you — we have received` | `Thank you. We have received` |
+| M-03 | TT-INS-001-B11 | `confidence in Kaizen—making it harder` | `confidence in Kaizen, making it harder` |
+| M-04 | TT-INS-004-B07 | `1,938 hours per month — 612 from backend` | `1,938 hours per month: 612 from backend` |
+| M-05 | TT-INS-004-B08 | `becomes overhead — a queue point` | `becomes overhead: a queue point` |
+| M-06 | TT-INS-005-B06 | `engineering investment — mandatory field completion` | `engineering investment: mandatory field completion` |
+| M-07 | TT-INS-006-B02 | `reasonable timelines — and still ended up` | `reasonable timelines, and still ended up` |
+| M-08 | TT-INS-006-B03 | `produces motion — not progress.` | `produces motion, not progress.` |
+| M-09 | TT-INS-006-B04 | `undo the first — these are expensive` | `undo the first. These are expensive` |
+| M-10 | TT-INS-006-B05 | `don't fail in execution — they fail before` | `don't fail in execution. They fail before` |
+| M-11 | TT-INS-006-B05 | `Solving the wrong problem — perfectly — is still a failure.` | `Solving the wrong problem perfectly is still a failure.` |
+| M-12 | TT-INS-006-B06 | `actually is — not what leadership` | `actually is, not what leadership` |
+| M-13 | TT-INS-006-B06 | `Clarity first — then speed.` | `Clarity first, then speed.` |
+| M-14 | TT-INS-007-B02 | `comes from pressure — tighter deadlines` | `comes from pressure: tighter deadlines` |
+| M-15 | TT-INS-007-B05 | `QA specialists — the people who` | `QA specialists: the people who` |
+| M-16 | TT-INS-007-B05 | `over three days — no emails` | `over three days: no emails` |
+| M-17 | TT-INS-007-B07 | `present and focused — no escalation chains` | `present and focused: no escalation chains` |
+| M-18 | TT-INS-008-B02 | `the handoffs between them — the moments` | `the handoffs between them: the moments` |
+| M-19 | TT-INS-008-B03 | `no structured response — just firefighting.` | `no structured response, just firefighting.` |
+| M-20 | TT-INS-009-B07 | `not bureaucracy — it is leverage.` | `not bureaucracy. It is leverage.` |
+| M-21 | TT-INS-010-B04 (heading) | `What We Did Differently — And What It Produced` | `What We Did Differently and What It Produced` |
+| M-22 | Insights Sheet, TT-INS-002 Excerpt | `two quarters' worth — without adding` | `two quarters' worth, without adding` |
+| M-23 | Insights Sheet, TT-INS-003 Excerpt | `closed it — two years ahead` | `closed it, two years ahead` |
+| M-24 | Insights Sheet, TT-INS-006 Excerpt | `reasonable timeline — and a failed implementation anyway.` | `reasonable timeline. And a failed implementation anyway.` |
+| M-25 | Insights Sheet, TT-INS-007 Excerpt | `pressure or heroics — through the conditions` | `pressure or heroics, but through the conditions` |
+
+Outside the archive (site files, same approval): advisor titles `Advisor — …` → `Advisor, …` (advisors.json); Mack's founder message on Home `consequences—for people` → `consequences for people` and `better—and struggling` → `better, and struggling` (also the planned "Meet Mack Akhani" video draft); page titles `Tech Transpire — Clarity Before Change…` and `{video} — Tech Transpire` use `|`, as every other page does. Not visible and unchanged: the archive's unused "Tech Transpire — Insights/Contact" label lines, code comments, and the Node-host email subject.

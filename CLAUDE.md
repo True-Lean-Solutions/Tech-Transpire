@@ -5,6 +5,7 @@ Astro 5 rebuild of www.techtranspire.com (Tech Transpire, a DBA of Akhani LLC, D
 ## Rules
 - The repository is public: no secrets, no Word files (gitignored), no residential address, no pricing.
 - Content is verbatim from the source documents; wording changes only through [17-approved-corrections-log.md](docs/website-architecture/17-approved-corrections-log.md).
+- No em dashes (—) in anything visitors see, including titles and alt text (D-58). Use a comma, colon or full stop; page titles use `|`. Archive text gets a logged correction (M-xx) in `site/src/lib/corrections.ts`.
 - Claims publish only when verified in `site/src/data/publication.json`. Never invent achievements, credentials, clients, testimonials or metrics.
 - Never show a success message the server did not confirm. Two deliberate exceptions: a filled honeypot (below), and the field-guide card, whose "Your guide is downloading." describes the visitor's own download, not the lead being saved (D-56).
 - Do not deploy to production without explicit authorization.

@@ -13,6 +13,8 @@ export type Correction = {
   approval: string;
 };
 
+const D58 = 'D-58: Hemang Dwivedi, 2026-12-02 (no em dashes on the site)';
+
 export const corrections: Correction[] = [
   { id: 'E-01', block: 'TT-INS-002-B06', before: 'rexactlyan reverting', after: 'rather than reverting', kind: 'spelling', approval: 'D-11' },
   { id: 'E-02', block: 'TT-INS-004-B02', before: 'buil9work', after: 'busywork', kind: 'spelling', approval: 'D-11; intended word confirmed by the company' },
@@ -79,13 +81,43 @@ export const corrections: Correction[] = [
   { id: 'V-11', block: 'TT-PG-004-B03', before: 'We operate with complete openness, especially when it is uncomfortable. No hidden work, no hidden intent.', after: 'Straight answers. Risks surfaced early. No hidden agendas.', kind: 'content update', approval: 'D-52: Mack Akhani, 2026-11-01' },
   { id: 'H-05a', block: 'TT-PG-005-B05', before: 'and we will respond within one business day.', after: 'and we aim to respond within one business day.', kind: 'content update', approval: 'D-46: review 2026-11-01 (a firm promise softened while C-17 is unconfirmed)' },
   { id: 'F-13b', block: 'TT-PG-005-B04', before: 'If not - Honest redirect', after: 'If not: honest redirect', kind: 'punctuation', approval: 'D-43 (punctuation and capitalization)' },
-  { id: 'F-07a', block: 'TT-INS-008-B01', before: 'Handoffs - Not the Steps', after: 'Handoffs — Not the Steps', kind: 'punctuation', approval: 'F-01–F-07 approval (punctuation only)' },
-  { id: 'F-07b', block: 'TT-INS-008-B02', field: 'heading', before: 'Handoffs - Not the Steps', after: 'Handoffs — Not the Steps', kind: 'punctuation', approval: 'F-01–F-07 approval (punctuation only)' },
+  // F-07: originally an em dash; a comma since D-58 (2026-12-02).
+  { id: 'F-07a', block: 'TT-INS-008-B01', before: 'Handoffs - Not the Steps', after: 'Handoffs, Not the Steps', kind: 'punctuation', approval: 'F-01–F-07 approval; comma per D-58' },
+  { id: 'F-07b', block: 'TT-INS-008-B02', field: 'heading', before: 'Handoffs - Not the Steps', after: 'Handoffs, Not the Steps', kind: 'punctuation', approval: 'F-01–F-07 approval; comma per D-58' },
+  // D-58: no em dashes anywhere on the site (Hemang Dwivedi, 2026-12-02). Each one becomes the
+  // punctuation the sentence needs: a comma, a colon or a full stop. Meaning unchanged.
+  { id: 'M-01', block: 'TT-PG-003-B02', before: 'disciplined Execution—and measurable', after: 'disciplined Execution and measurable', kind: 'punctuation', approval: D58 },
+  { id: 'M-02', block: 'TT-PG-005-B05', before: 'Thank you — we have received', after: 'Thank you. We have received', kind: 'punctuation', approval: D58 },
+  { id: 'M-03', block: 'TT-INS-001-B11', before: 'confidence in Kaizen—making it harder', after: 'confidence in Kaizen, making it harder', kind: 'punctuation', approval: D58 },
+  { id: 'M-04', block: 'TT-INS-004-B07', before: '1,938 hours per month — 612 from backend', after: '1,938 hours per month: 612 from backend', kind: 'punctuation', approval: D58 },
+  { id: 'M-05', block: 'TT-INS-004-B08', before: 'becomes overhead — a queue point', after: 'becomes overhead: a queue point', kind: 'punctuation', approval: D58 },
+  { id: 'M-06', block: 'TT-INS-005-B06', before: 'engineering investment — mandatory field completion', after: 'engineering investment: mandatory field completion', kind: 'punctuation', approval: D58 },
+  { id: 'M-07', block: 'TT-INS-006-B02', before: 'reasonable timelines — and still ended up', after: 'reasonable timelines, and still ended up', kind: 'punctuation', approval: D58 },
+  { id: 'M-08', block: 'TT-INS-006-B03', before: 'produces motion — not progress.', after: 'produces motion, not progress.', kind: 'punctuation', approval: D58 },
+  { id: 'M-09', block: 'TT-INS-006-B04', before: 'undo the first — these are expensive', after: 'undo the first. These are expensive', kind: 'punctuation', approval: D58 },
+  { id: 'M-10', block: 'TT-INS-006-B05', before: "don't fail in execution — they fail before", after: "don't fail in execution. They fail before", kind: 'punctuation', approval: D58 },
+  { id: 'M-11', block: 'TT-INS-006-B05', before: 'Solving the wrong problem — perfectly — is still a failure.', after: 'Solving the wrong problem perfectly is still a failure.', kind: 'punctuation', approval: D58 },
+  { id: 'M-12', block: 'TT-INS-006-B06', before: 'actually is — not what leadership', after: 'actually is, not what leadership', kind: 'punctuation', approval: D58 },
+  { id: 'M-13', block: 'TT-INS-006-B06', before: 'Clarity first — then speed.', after: 'Clarity first, then speed.', kind: 'punctuation', approval: D58 },
+  { id: 'M-14', block: 'TT-INS-007-B02', before: 'comes from pressure — tighter deadlines', after: 'comes from pressure: tighter deadlines', kind: 'punctuation', approval: D58 },
+  { id: 'M-15', block: 'TT-INS-007-B05', before: 'QA specialists — the people who', after: 'QA specialists: the people who', kind: 'punctuation', approval: D58 },
+  { id: 'M-16', block: 'TT-INS-007-B05', before: 'over three days — no emails', after: 'over three days: no emails', kind: 'punctuation', approval: D58 },
+  { id: 'M-17', block: 'TT-INS-007-B07', before: 'present and focused — no escalation chains', after: 'present and focused: no escalation chains', kind: 'punctuation', approval: D58 },
+  { id: 'M-18', block: 'TT-INS-008-B02', before: 'the handoffs between them — the moments', after: 'the handoffs between them: the moments', kind: 'punctuation', approval: D58 },
+  { id: 'M-19', block: 'TT-INS-008-B03', before: 'no structured response — just firefighting.', after: 'no structured response, just firefighting.', kind: 'punctuation', approval: D58 },
+  { id: 'M-20', block: 'TT-INS-009-B07', before: 'not bureaucracy — it is leverage.', after: 'not bureaucracy. It is leverage.', kind: 'punctuation', approval: D58 },
+  { id: 'M-21', block: 'TT-INS-010-B04', field: 'heading', before: 'What We Did Differently — And What It Produced', after: 'What We Did Differently and What It Produced', kind: 'punctuation', approval: D58 },
 ];
 
-// Corrections to Insights Sheet fields (card title), keyed by insight ID.
-export const sheetCorrections: Record<string, { id: string; field: 'Title'; before: string; after: string }[]> = {
-  'TT-INS-008': [{ id: 'F-07c', field: 'Title', before: 'Handoffs - Not the Steps', after: 'Handoffs — Not the Steps' }],
+// Corrections to Insights Sheet fields (card title, excerpt), keyed by insight ID.
+type SheetField = 'Title' | 'Excerpt';
+export const sheetCorrections: Record<string, { id: string; field: SheetField; before: string; after: string }[]> = {
+  'TT-INS-008': [{ id: 'F-07c', field: 'Title', before: 'Handoffs - Not the Steps', after: 'Handoffs, Not the Steps' }],
+  // D-58: excerpts shown on the Insights cards and as page descriptions.
+  'TT-INS-002': [{ id: 'M-22', field: 'Excerpt', before: "two quarters' worth — without adding", after: "two quarters' worth, without adding" }],
+  'TT-INS-003': [{ id: 'M-23', field: 'Excerpt', before: 'closed it — two years ahead', after: 'closed it, two years ahead' }],
+  'TT-INS-006': [{ id: 'M-24', field: 'Excerpt', before: 'reasonable timeline — and a failed implementation anyway.', after: 'reasonable timeline. And a failed implementation anyway.' }],
+  'TT-INS-007': [{ id: 'M-25', field: 'Excerpt', before: 'pressure or heroics — through the conditions', after: 'pressure or heroics, but through the conditions' }],
 };
 
 function countOccurrences(haystack: string, needle: string) {
@@ -112,7 +144,7 @@ export function applyTo<T extends { block_id: string; heading: string; text: str
   return { ...block, heading, text };
 }
 
-export function correctSheetField(insightId: string, field: 'Title', value: string) {
+export function correctSheetField(insightId: string, field: SheetField, value: string) {
   for (const c of sheetCorrections[insightId] ?? []) {
     if (c.field !== field) continue;
     if (countOccurrences(value, c.before) !== 1) throw new Error(`${c.id}: expected one match in ${insightId} ${field}`);
