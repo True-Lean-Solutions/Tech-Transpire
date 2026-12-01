@@ -11,6 +11,6 @@ format: film
 durationSeconds: 120
 provider: youtube
 providerId: "TBD"
-order: 1
+order: 2
 publishedAt: 2026-12-01
 draft: true

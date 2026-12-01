@@ -16,7 +16,7 @@
   background: radial-gradient(46% 70% at var(--gx, 76%) var(--gy, 46%), rgba(87, 184, 255, .2), transparent 72%),
               radial-gradient(rgba(159, 211, 255, .14) .7px, transparent .8px) 0 0 / 12px 12px; }
 .mposter[data-kind='short']::before { --gx: 50%; --gy: 34%; background-size: auto, 11px 11px; }
-.mposter[data-kind='healthcare']::before { --gx: 78%; --gy: 36%; }
+.mposter[data-kind='healthcare']::before { --gx: 78%; --gy: 26%; }
 .mposter[data-kind='services']::before { --gx: 78%; --gy: 38%; }
 
 /* ---------- Poster art (MediaArt.astro) ----------
