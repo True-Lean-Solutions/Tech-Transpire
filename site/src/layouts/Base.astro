@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import GuidePrompt from '../components/GuidePrompt.astro';
 import { guideEnabled } from '../data/guide';
-import { usingFixtures, hasVideos } from '../lib/media';
+import { localOnlyBuild, hasVideos } from '../lib/media';
 import { isReview, showMarkers, SITE_NAME, location, isStaticHost, pagePath } from '../lib/site';
 import { logo } from '../lib/images';
 import { getImage } from 'astro:assets';
@@ -69,7 +69,7 @@ const org = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
-    {usingFixtures && <meta name="tt-media-fixtures" content="sample videos: local QA build, never deploy" />}
+    {localOnlyBuild && <meta name="tt-media-fixtures" content="sample or draft videos: local review build, never deploy" />}
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/png" href={favicon.src} />
     <slot name="head" />

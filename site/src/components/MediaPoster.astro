@@ -1,13 +1,15 @@
 ---
 // A video's title-card poster (D-57): HTML on a solid tone with the line motif. No image request,
 // no gradient, no frame grab. `variant`: card (library), featured (/media/ and homepage), short (9:16 rail).
-import { motifPaths } from '../lib/media-core';
+import { motifPaths, isPlanned } from '../lib/media-core';
 import type { Video } from '../lib/media';
 interface Props { video: Video; variant?: 'card' | 'featured' | 'short'; tone?: number }
 const { video, variant = 'card', tone = 1 } = Astro.props;
 const tall = variant === 'short';
 const [w, h] = tall ? [90, 160] : [160, 90];
 const paths = motifPaths(w, h, tall ? 9 : 11);
+// Only visible in a MEDIA_SHOW_DRAFTS build: drafts never reach a normal build.
+const badge = video.data.draft ? (isPlanned(video.data) ? 'To create' : 'Draft') : undefined;
 ---
 <span class:list={['mposter', `mposter--${variant}`]} data-tone={variant === 'featured' ? 1 : tone}>
   <svg class="mposter-lines" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -19,4 +21,5 @@ const paths = motifPaths(w, h, tall ? 9 : 11);
     <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg>
   </span>
   {variant === 'card' && <span class="mposter-dur">{video.duration}</span>}
+  {badge && <span class="mposter-badge">{badge}</span>}
 </span>

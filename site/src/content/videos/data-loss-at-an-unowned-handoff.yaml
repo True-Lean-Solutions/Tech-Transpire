@@ -1,0 +1,16 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: The healthcare handoff story.
+# Wording: existing site copy, TT-INS-008-B04 (Insight: When Processes Break Down, Look at the Handoffs). Replace with the final video's own title and text.
+# Possible existing footage: akhani-healthcare_16x9_master.mp4 (3:05) and akhani-healthcare-full-16x9.mp4 (1:43) may already cover this: check them.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "Data loss at an unowned handoff"
+summary: "A healthcare client was experiencing data loss that was causing patients to miss Medicare reimbursements."
+description: "A healthcare client was experiencing data loss that was causing patients to miss Medicare reimbursements. The failure was happening at the transition between the legacy intake method and the new automated platform."
+collection: healthcare
+format: film
+durationSeconds: 120
+provider: youtube
+providerId: "TBD"
+order: 1
+publishedAt: 2026-12-01
+draft: true

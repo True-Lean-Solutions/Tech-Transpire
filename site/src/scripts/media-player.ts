@@ -11,7 +11,7 @@
 
 type ClientVideo = {
   slug: string; title: string; description: string; label: string; format: 'film' | 'short';
-  href: string; url: string; display: string; embed: string; embedMuted: string; watch: string; origin: string;
+  href: string; url: string; display: string; embed: string; embedMuted: string; watch: string; origin: string; planned: boolean;
 };
 
 const LIMIT = 6;
@@ -43,6 +43,7 @@ function init() {
 
   const player = dlg.querySelector<HTMLElement>('[data-media-player]')!;
   const errorBox = dlg.querySelector<HTMLElement>('[data-media-error]')!;
+  const plannedBox = dlg.querySelector<HTMLElement>('[data-media-planned]');
   const watchLink = dlg.querySelector<HTMLAnchorElement>('[data-media-watch]')!;
   const unmute = dlg.querySelector<HTMLButtonElement>('[data-media-unmute]')!;
   const copyBtn = dlg.querySelector<HTMLButtonElement>('[data-media-copy]')!;
@@ -94,7 +95,9 @@ function init() {
     field('display').textContent = v.display;
     copyBtn.textContent = copyLabel;
     unmute.hidden = !opts.muted;
-    if (!navigator.onLine) { mount('about:blank'); fail(); } else mount(opts.muted ? v.embedMuted : v.embed);
+    if (plannedBox) plannedBox.hidden = !v.planned;
+    if (v.planned) { player.querySelector('iframe')?.remove(); errorBox.hidden = true; unmute.hidden = true; }
+    else if (!navigator.onLine) { mount('about:blank'); fail(); } else mount(opts.muted ? v.embedMuted : v.embed);
     if (!dlg.open) dlg.showModal();
     openedAt = performance.now();
     if ((opts.history ?? (pushMode ? 'push' : 'none')) === 'push' && location.pathname !== v.href) {

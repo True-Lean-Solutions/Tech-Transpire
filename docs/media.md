@@ -66,6 +66,43 @@ Every title, summary, description and duration comes from Hemang. Never write th
 - **Back and Forward:** on `/media/`, opening a video pushes `/media/<slug>/`, and Back closes it. `Base.astro` registers a small `popstate` listener ahead of Astro's router, so this doesn't re-render the page.
 - **Analytics:** the player fires `video_open`, `video_close` (with seconds open) and `video_link_copied` only if a gtag-style tag is ever added. The site has none today, and none was added.
 
+## The video plan
+
+The videos still to make are draft entries with `providerId: "TBD"`. The build refuses to publish a `TBD` entry. Each one's wording is existing site copy, and the file cites its source block. Replace that wording with the final video's own title and text when the video is made.
+
+To see the whole plan as it would look, build with drafts shown. Planned videos carry a "To create" badge, and a draft that already exists carries "Draft". This build is local only: `deploy-pages.mjs` refuses it.
+
+```sh
+MEDIA_SHOW_DRAFTS=1 PAGES=1 SITE_MODE=public node node_modules/astro/astro.js build
+```
+
+| Collection | Slug (permanent URL) | Video | Format, target length | Status |
+|---|---|---|---|---|
+| Our Method | `business-transformation-in-5-stages` | Business Transformation Consulting in 5 Stages (featured) | Film, 4:32 | Made. Draft until re-hosted off the TLS YouTube channel |
+| Start here | `meet-mack-akhani` | Hi, I'm Mack Akhani. | Film, ~1:30 | To create |
+| Start here | `clarity-before-change` | Clarity Before Change. Confidence Through Execution. | Film, ~1:15 | To create. Check `akhani-explainer-16x9.mp4` (1:21) |
+| Our Method | `deep-discovery` | Deep discovery | Film, ~1:00 | To create |
+| Our Method | `uncover-the-truth` | Uncover the truth | Film, ~1:00 | To create |
+| Our Method | `quick-wins-and-momentum` | Quick wins and momentum | Film, ~1:00 | To create |
+| Our Method | `execution-blueprint` | Execution blueprint | Film, ~1:00 | To create |
+| Our Method | `guided-execution` | Guided execution | Film, ~1:00 | To create |
+| Services | `implementation-clarity-execution-blueprint` | Implementation Clarity & Execution Blueprint | Film, ~2:00 | To create |
+| Services | `transformation-recovery` | Transformation Recovery | Film, ~1:30 | To create |
+| Healthcare | `data-loss-at-an-unowned-handoff` | Data loss at an unowned handoff | Film, ~2:00 | To create. Check `akhani-healthcare_16x9_master.mp4` (3:05) |
+| Short takes | `hidden-misalignment` | Hidden misalignment | Short 9:16, ~0:45 | To create |
+| Short takes | `executing-the-wrong-plan` | Executing the wrong plan | Short 9:16, ~0:45 | To create |
+| Short takes | `stalled-or-failing-implementations` | Stalled or failing implementations | Short 9:16, ~0:45 | To create |
+| Short takes | `high-stakes-decisions-under-pressure` | High-stakes decisions under pressure | Short 9:16, ~0:45 | To create |
+| Short takes | `root-causes-masked-as-symptoms` | Root causes masked as symptoms | Short 9:16, ~0:45 | To create |
+| Short takes | `no-clear-ownership` | No clear ownership | Short 9:16, ~0:45 | To create |
+
+Short takes are the six problems from the home page. Their entries use the `start-here` collection; the rail ignores collections.
+
+To publish a planned video:
+1. Upload it to a Tech Transpire account, with English captions.
+2. Set `provider`, `providerId`, the real `durationSeconds` and `publishedAt`, and the final title, summary and description.
+3. Delete `draft: true`.
+
 ## Testing without real videos
 
 `site/tests/fixtures/` holds sample entries ("Sample film 1", placeholder IDs that don't play). Build with one set:

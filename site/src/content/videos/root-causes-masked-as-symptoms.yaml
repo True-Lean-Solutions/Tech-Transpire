@@ -1,0 +1,15 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: A vertical short (9:16) on one problem: root causes masked as symptoms.
+# Wording: existing site copy, TT-PG-001-B03 (home: the problems we hear most). Replace with the final video's own title and text.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "Root causes masked as symptoms"
+summary: "Organizations solving for the wrong problem because they never got to the real one."
+description: "Organizations solving for the wrong problem because they never got to the real one. Speed-to-execution with no clarity upfront."
+collection: start-here
+format: short
+durationSeconds: 45
+provider: youtube
+providerId: "TBD"
+order: 105
+publishedAt: 2026-12-01
+draft: true

@@ -54,4 +54,5 @@ Operating manual: [docs/media.md](docs/media.md). One YAML per video in `site/sr
 - No player iframe or provider request before a click. No autoplay with sound. At most one video above the fold. Films (16:9) and shorts (9:16) never share a grid.
 - The build fails on: more than one featured video, a featured short, a duplicate `order` within a collection, or a file name that isn't kebab-case. No published video means no Media link, no homepage band, and `/media/` is a 404 (`hasVideos` in `site/src/lib/media.ts`).
 - Share images (`/og/media/<slug>.png`) are rendered at build time with sharp and the OFL TTFs in `site/src/assets/og-fonts`.
+- Planned videos are drafts with `providerId: "TBD"` (the build refuses to publish one); the plan is the table in docs/media.md. `MEDIA_SHOW_DRAFTS=1` shows drafts locally ("To create" / "Draft" badges), and deploy-pages.mjs refuses that build too.
 - `MEDIA_FIXTURES=<set>` builds from `site/tests/fixtures/<set>` (sample entries, local QA only). Such a build carries `tt-media-fixtures`, and `scripts/deploy-pages.mjs` refuses to deploy it.

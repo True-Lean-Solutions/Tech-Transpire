@@ -36,6 +36,10 @@ export interface VideoData {
 }
 export interface VideoEntry { id: string; filePath?: string; data: VideoData }
 
+/** providerId of a planned video that hasn't been made yet. Only allowed on drafts. */
+export const PLANNED_ID = 'TBD';
+export const isPlanned = (d: Pick<VideoData, 'providerId'>) => d.providerId === PLANNED_ID;
+
 /** Slugs are the URLs we send to clients: lowercase kebab-case, permanent, never reused. */
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -51,6 +55,9 @@ export function validateVideos(entries: VideoEntry[]): string[] {
     const base = (e.filePath ?? '').split(/[\\/]/).pop()?.replace(/\.(ya?ml|md)$/i, '');
     if (!SLUG_RE.test(e.id) || (base && base !== e.id)) {
       errors.push(`${file(e)}: the file name is the video's URL and must be lowercase kebab-case (e.g. how-we-work.yaml).`);
+    }
+    if (isPlanned(e.data) && !e.data.draft) {
+      errors.push(`${file(e)}: a planned video (providerId "${PLANNED_ID}") must stay draft: true until it's uploaded.`);
     }
     if (e.data.featured && e.data.format === 'short') {
       errors.push(`${file(e)}: a short can't be featured. Only a 16:9 film can.`);

@@ -16,6 +16,7 @@ const { history = 'none', open } = Astro.props;
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
     <div class="mlb-player" data-media-player>
+      <p class="mlb-error" data-media-planned hidden>Planned video: not made yet.</p>
       <p class="mlb-error" data-media-error hidden>This video couldn't load. <a data-media-watch href="#" target="_blank" rel="noopener">Watch it on the video host</a>.</p>
       <button class="mlb-unmute" type="button" data-media-unmute hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>

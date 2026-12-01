@@ -1,0 +1,15 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: A vertical short (9:16) on one problem: high-stakes decisions under pressure.
+# Wording: existing site copy, TT-PG-001-B03 (home: the problems we hear most). Replace with the final video's own title and text.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "High-stakes decisions under pressure"
+summary: "ERP selections, vendor contracts, process redesigns made without full confidence."
+description: "ERP selections, vendor contracts, process redesigns made without full confidence in the problem definition or the plan."
+collection: start-here
+format: short
+durationSeconds: 45
+provider: youtube
+providerId: "TBD"
+order: 104
+publishedAt: 2026-12-01
+draft: true

@@ -1,0 +1,15 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: One method step: execution blueprint.
+# Wording: existing site copy, TT-PG-001-B05 (Our Method steps). Replace with the final video's own title and text.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "Execution blueprint"
+summary: "We design a clear, structured plan that aligns business processes, systems, and technology."
+description: "We design a clear, structured plan that aligns business processes, systems, and technology. Actionable. Adaptable. Built so your team understands it not dependent on us to explain it."
+collection: our-method
+format: film
+durationSeconds: 60
+provider: youtube
+providerId: "TBD"
+order: 5
+publishedAt: 2026-12-01
+draft: true

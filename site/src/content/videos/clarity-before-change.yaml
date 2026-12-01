@@ -1,0 +1,16 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: What Tech Transpire does, in under 90 seconds.
+# Wording: existing site copy, Home page title and description; TT-PG-001-B04. Replace with the final video's own title and text.
+# Possible existing footage: akhani-explainer-16x9.mp4 (1:21) may already cover this: check it.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "Clarity Before Change. Confidence Through Execution."
+summary: "We bring clarity before execution and stay with you until the outcome is delivered."
+description: "We bring clarity to complex systems before execution, so mid-sized organizations at high-stakes transformation points move forward with confidence."
+collection: start-here
+format: film
+durationSeconds: 75
+provider: youtube
+providerId: "TBD"
+order: 2
+publishedAt: 2026-12-01
+draft: true

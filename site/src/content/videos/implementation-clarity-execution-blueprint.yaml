@@ -1,0 +1,16 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: The signature engagement: what it is and what a client receives.
+# Wording: existing site copy, TT-PG-002-B02, TT-PG-002-B03 (Services). Replace with the final video's own title and text.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "Implementation Clarity & Execution Blueprint"
+summary: "We start with deep discovery understanding your business model, current state, and the real drivers behind the need for change."
+description: "Most transformation initiatives fail not because of poor execution but because the wrong problem was defined, the wrong path was chosen, or the plan was never fully validated before work began."
+collection: services
+format: film
+durationSeconds: 120
+provider: youtube
+providerId: "TBD"
+order: 1
+publishedAt: 2026-12-01
+services: [services]
+draft: true

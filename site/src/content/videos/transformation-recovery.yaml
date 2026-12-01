@@ -1,0 +1,16 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: For a stalled initiative: how a recovery works.
+# Wording: existing site copy, TT-PG-002-B04 (Our Engagement). Replace with the final video's own title and text.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "Transformation Recovery"
+summary: "If an initiative is already stalled or underperforming, we step in mid-stream."
+description: "If an initiative is already stalled or underperforming, we step in mid-stream. We diagnose what went wrong, reset the plan, realign stakeholders, and drive the initiative to completion."
+collection: services
+format: film
+durationSeconds: 90
+provider: youtube
+providerId: "TBD"
+order: 2
+publishedAt: 2026-12-01
+services: [transformation-recovery]
+draft: true

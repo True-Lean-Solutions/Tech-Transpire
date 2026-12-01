@@ -32,6 +32,11 @@ test('drafts are ignored by the featured and order rules', () => {
   assert.deepEqual(validateVideos([entry('a', { featured: true }), entry('b', { featured: true, draft: true, order: 1 })]), []);
 });
 
+test('a planned video (providerId TBD) must stay a draft', () => {
+  assert.match(validateVideos([entry('a', { providerId: 'TBD' })])[0], /must stay draft: true/);
+  assert.deepEqual(validateVideos([entry('a', { providerId: 'TBD', draft: true })]), []);
+});
+
 test('file names must be kebab-case slugs', () => {
   assert.match(validateVideos([{ id: 'how-we-work', filePath: 'src/content/videos/How We Work.yaml', data: base }])[0], /kebab-case/);
   assert.match(validateVideos([entry('Bad_Slug')])[0], /kebab-case/);

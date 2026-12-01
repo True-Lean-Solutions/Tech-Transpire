@@ -1,0 +1,15 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: One method step: uncover the truth.
+# Wording: existing site copy, TT-PG-001-B05 (Our Method steps). Replace with the final video's own title and text.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "Uncover the truth"
+summary: "We separate symptoms from root causes."
+description: "We separate symptoms from root causes. We find what is actually broken, identify the hidden gaps between your processes and teams, and get to the real problem before design begins."
+collection: our-method
+format: film
+durationSeconds: 60
+provider: youtube
+providerId: "TBD"
+order: 3
+publishedAt: 2026-12-01
+draft: true

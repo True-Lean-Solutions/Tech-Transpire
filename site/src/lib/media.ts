@@ -5,15 +5,20 @@ import { getCollection } from 'astro:content';
 import { pagePath } from './site';
 import {
   COLLECTIONS, COLLECTION_LABEL, sortVideos, validateVideos, getEmbed, watchUrl, formatDuration,
-  PLAYER_ORIGIN, type Collection, type VideoEntry,
+  PLAYER_ORIGIN, isPlanned, type Collection, type VideoEntry,
 } from './media-core';
 
 const all = (await getCollection('videos')) as unknown as VideoEntry[];
 const errors = validateVideos(all);
 if (errors.length) throw new Error(`Media videos collection:\n  - ${errors.join('\n  - ')}`);
 
-/** True when this build was made from tests/fixtures (local QA). deploy-pages.mjs refuses those builds. */
-export const usingFixtures = Boolean(process.env.MEDIA_FIXTURES);
+/**
+ * MEDIA_SHOW_DRAFTS=1 shows drafts too (planned videos marked "To create"), to review the video
+ * plan locally. Like a fixtures build, such a build is local only: Base.astro marks it and
+ * deploy-pages.mjs refuses to deploy it.
+ */
+const showDrafts = process.env.MEDIA_SHOW_DRAFTS === '1';
+export const localOnlyBuild = Boolean(process.env.MEDIA_FIXTURES) || showDrafts;
 
 export type Video = VideoEntry & { slug: string; href: string; url: string; label: string; duration: string };
 
@@ -25,7 +30,7 @@ const decorate = (e: VideoEntry): Video => {
 };
 
 /** Published videos (drafts never reach any build output), in display order. */
-export const videos: Video[] = sortVideos(all.filter((e) => !e.data.draft)).map(decorate);
+export const videos: Video[] = sortVideos(all.filter((e) => showDrafts || !e.data.draft)).map(decorate);
 export const hasVideos = videos.length > 0;
 export const films = videos.filter((v) => v.data.format === 'film');
 export const shorts = videos.filter((v) => v.data.format === 'short');
@@ -52,6 +57,7 @@ export const clientVideo = (v: Video) => ({
   embedMuted: getEmbed(v.data, { muted: true }).src,
   watch: watchUrl(v.data),
   origin: PLAYER_ORIGIN[v.data.provider],
+  planned: isPlanned(v.data),
 });
 export type ClientVideo = ReturnType<typeof clientVideo>;
 

@@ -21,6 +21,7 @@
 .mposter-play svg { width: 20px; height: 20px; margin-left: 2px; fill: currentColor; }
 .mposter--featured .mposter-play { top: 50%; left: 50%; right: auto; width: 76px; height: 76px; transform: translate(-50%, -50%); }
 .mposter--featured .mposter-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.mposter-badge { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); padding: 3px 10px; border-radius: 999px; background: var(--amber-bg); color: var(--amber-ink); font: 700 11px/1.4 var(--f-body); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .mposter-dur { position: absolute; right: 14px; bottom: 14px; padding: 3px 9px; border-radius: 999px; background: rgba(11, 26, 47, .72); color: #fff; font: 600 12px/1.4 var(--f-body); font-variant-numeric: tabular-nums; }
 
 /* Every play target is a real button; strip the browser's button look. */

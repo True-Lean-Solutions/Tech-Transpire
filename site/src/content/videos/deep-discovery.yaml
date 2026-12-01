@@ -1,0 +1,15 @@
+# PLANNED VIDEO, not made yet. Stays a draft until it's uploaded to a Tech Transpire account (D-57).
+# Idea: One method step: deep discovery.
+# Wording: existing site copy, TT-PG-001-B05 (Our Method steps). Replace with the final video's own title and text.
+# durationSeconds is a target length: set the real one. Replace provider and providerId when uploaded.
+title: "Deep discovery"
+summary: "We go beyond the surface."
+description: "We go beyond the surface. We understand your business model, your current state, the real drivers behind the need for change and we challenge every assumption along the way."
+collection: our-method
+format: film
+durationSeconds: 60
+provider: youtube
+providerId: "TBD"
+order: 2
+publishedAt: 2026-12-01
+draft: true
