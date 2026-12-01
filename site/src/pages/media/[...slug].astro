@@ -6,6 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import MediaPoster from '../../components/MediaPoster.astro';
 import MediaLightbox from '../../components/MediaLightbox.astro';
+import MediaHero from '../../components/MediaHero.astro';
 import { videos, films, shorts, featured, filmCollections, COLLECTION_LABEL, ogImagePath, type Video } from '../../lib/media';
 import { getEmbed, watchUrl, isoDuration } from '../../lib/media-core';
 import { contact, SITE_NAME } from '../../lib/site';
@@ -50,15 +51,7 @@ const showLibrary = films.some((v) => v !== featured);
 const tones = (i: number) => (i % 3) + 1;
 ---
 <Base title={title} description={description} jsonLd={jsonLd} ogType={video ? 'video.other' : undefined} ogImagePath={video ? ogImagePath(video) : undefined}>
-  <section class="media-intro">
-    <div class="container">
-      <div class="media-intro-inner">
-        <p class="eyebrow">Media</p>
-        <h1>See how we think <em>before we ever meet.</em></h1>
-        <p class="lead">{intro}</p>
-      </div>
-    </div>
-  </section>
+  <MediaHero intro={intro} />
 
   {video && (
     // Without JavaScript the player can't open: this is the video, plainly, with a link to watch it.
@@ -119,7 +112,7 @@ const tones = (i: number) => (i % 3) + 1;
   )}
 
   {shorts.length > 0 && (
-    <section class="media-rail-wrap" aria-labelledby="rail-h" data-media-rail data-always={onlyShorts ? '' : undefined}>
+    <section class="media-rail-wrap" id="short-takes" aria-labelledby="rail-h" data-media-rail data-always={onlyShorts ? '' : undefined}>
       <div class="container">
         <div class="media-rail">
           <div class="media-rail-head">

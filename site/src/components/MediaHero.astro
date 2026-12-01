@@ -1,0 +1,79 @@
+---
+// /media/ intro (D-57): the page title beside a "screening" player. The screen streams the brand's
+// line field into the chevron; its control bar is the library itself: one chapter per collection,
+// sized by that collection's running time, each linking to the library filtered to it
+// (/media/?c=<collection>#library). Counts and times come from the published videos. Decorative
+// parts are aria-hidden; the chapter links are real links. Motion only without reduced motion.
+import LineField from './LineField.astro';
+import { videos, MEDIA_HREF, COLLECTION_LABEL } from '../lib/media';
+import { formatDuration } from '../lib/media-core';
+interface Props { intro: string }
+const { intro } = Astro.props;
+
+const films = videos.filter((v) => v.data.format === 'film');
+const shorts = videos.filter((v) => v.data.format === 'short');
+const total = videos.reduce((s, v) => s + v.data.durationSeconds, 0);
+const minutes = Math.max(1, Math.round(total / 60));
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const counts = [films.length && plural(films.length, 'film', 'films'), shorts.length && plural(shorts.length, 'short', 'shorts'), `about ${plural(minutes, 'minute', 'minutes')} in all`].filter(Boolean);
+
+// Chapters: films by collection (filterable), then shorts as one chapter (the rail).
+const chapters = [
+  ...(['start-here', 'our-method', 'services', 'healthcare'] as const)
+    .map((c) => ({ key: c, label: COLLECTION_LABEL[c], list: films.filter((v) => v.data.collection === c) }))
+    .filter((c) => c.list.length),
+  ...(shorts.length ? [{ key: 'shorts', label: 'Short takes', list: shorts }] : []),
+].map((c) => ({ ...c, secs: c.list.reduce((s, v) => s + v.data.durationSeconds, 0) }));
+const href = (key: string) => (key === 'shorts' ? `${MEDIA_HREF}#short-takes` : `${MEDIA_HREF}?c=${key}#library`);
+
+const flow = Array.from({ length: 11 }, (_, i) => {
+  const y = 4 + i * 9.2;
+  const bend = (i - 5) * 3;
+  return `M -4 ${y.toFixed(1)} C 52 ${(y + bend).toFixed(1)}, 86 ${(48 + bend * 0.4).toFixed(1)}, 118 48`;
+});
+---
+<section class="media-hero">
+  <div class="media-hero-art" aria-hidden="true"><LineField tone="light" /></div>
+  <div class="container media-hero-grid">
+    <div class="media-hero-copy">
+      <p class="eyebrow">Media</p>
+      <h1>See how we think <em>before we ever meet.</em></h1>
+      <p class="lead">{intro}</p>
+      {videos.length > 0 && <p class="media-hero-count">{counts.join(' · ')}</p>}
+    </div>
+
+    <div class="media-screen-wrap">
+      <div class="media-screen">
+        <svg class="ms-field" viewBox="0 0 160 96" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+          {flow.map((d) => <path class="ms-line" d={d} />)}
+          {flow.map((d, i) => <path class="ms-flow" d={d} pathLength="100" style={`--d:${(i * 0.31).toFixed(2)}s`} />)}
+          <g transform="translate(118 48) scale(.21)">
+            <g class="ms-chev">
+              <polygon class="ms-chev-a" points="0,-46 54,-46 86,0 54,46 0,46 32,0" />
+              <polygon class="ms-chev-b" points="62,-46 116,-46 148,0 116,46 62,46 94,0" />
+            </g>
+          </g>
+        </svg>
+        <div class="ms-chrome" aria-hidden="true">
+          <span class="ms-live"><i></i>Clarity before change</span>
+          <span class="ms-pills"><b>CC</b><b>HD</b></span>
+        </div>
+        <span class="ms-motto" aria-hidden="true">Clarity. Alignment. Execution.</span>
+        {chapters.length > 0 && (
+          <nav class="ms-bar" aria-label="Chapters of the library">
+            <div class="ms-track">
+              {chapters.map((c) => (
+                <a class="ms-chapter" href={href(c.key)} style={`flex:${c.secs} 1 0`}>
+                  <span class="ms-seg"></span>
+                  <span class="ms-label">{c.label}<small>{plural(c.list.length, c.key === 'shorts' ? 'short' : 'film', c.key === 'shorts' ? 'shorts' : 'films')} · {formatDuration(c.secs)}</small></span>
+                </a>
+              ))}
+              <span class="ms-head" aria-hidden="true"></span>
+            </div>
+            <span class="ms-time" aria-hidden="true">{formatDuration(total)}</span>
+          </nav>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
