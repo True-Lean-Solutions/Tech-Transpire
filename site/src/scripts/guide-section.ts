@@ -41,6 +41,7 @@ function init() {
   io.observe(form);
   io.observe(section);
   signal.addEventListener('abort', () => { io.disconnect(); document.documentElement.classList.remove('pb-in-view'); });
+  book(section, signal);
 
   const fail = (field: HTMLInputElement, message: string) => {
     field.setAttribute('aria-invalid', 'true');
@@ -92,5 +93,158 @@ function init() {
     form.hidden = true;
     done.hidden = false;
     done.focus({ preventScroll: true });
+  }, { signal });
+}
+
+// The playbook as a 3D model (markup and faces in GuideSection.astro). Drag to turn it (with a little
+// inertia), click or tap to open the cover, arrow keys and Enter from the keyboard. A mouse hovering
+// over it tilts it slightly. Left alone, it settles back to its resting pose. Under reduced motion it
+// moves only while it is dragged: no coasting, no easing, the cover opens at once. On phones (760px and
+// narrower) it stays a still picture: not focusable, no hint, and touches only scroll the page.
+const POSE = { closed: { ry: -26, rx: 8 }, open: { ry: -8, rx: 10 } };
+const IDLE_MS = 2600;
+const WIDE = '(min-width: 761px)';
+
+function book(section: HTMLElement, signal: AbortSignal) {
+  const stage = section.querySelector<HTMLElement>('[data-pb-book]');
+  if (!stage) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clampX = (v: number) => Math.max(-28, Math.min(38, v));
+  const wide = matchMedia(WIDE);
+  let on = false;
+
+  let ry = POSE.closed.ry, rx = POSE.closed.rx, vy = 0, vx = 0;
+  let open = 0, wantOpen = false;
+  let tiltY = 0, tiltX = 0;
+  let dragging = false, moved = 0, lastX = 0, lastY = 0, lastT = 0;
+  let idleAt = 0, raf = 0, timer = 0;
+
+  const write = () => {
+    stage.style.setProperty('--ry', ry.toFixed(2));
+    stage.style.setProperty('--rx', rx.toFixed(2));
+    stage.style.setProperty('--open', open.toFixed(3));
+  };
+  const kick = () => { clearTimeout(timer); if (!raf) raf = requestAnimationFrame(tick); };
+  signal.addEventListener('abort', () => { cancelAnimationFrame(raf); clearTimeout(timer); });
+
+  // Interactive only on wide screens; narrowing the window puts it back to the still, closed pose.
+  const mode = () => {
+    if (wide.matches === on && stage.hasAttribute('aria-hidden') !== on) return;
+    on = wide.matches;
+    stage.classList.toggle('is-interactive', on);
+    if (on) {
+      stage.removeAttribute('aria-hidden');
+      stage.setAttribute('tabindex', '0');
+      stage.setAttribute('role', 'group');
+      stage.setAttribute('aria-roledescription', '3D model');
+      stage.setAttribute('aria-label', stage.dataset.label ?? '');
+    } else {
+      for (const a of ['tabindex', 'role', 'aria-roledescription', 'aria-label']) stage.removeAttribute(a);
+      stage.setAttribute('aria-hidden', 'true');
+      dragging = false; stage.classList.remove('is-dragging');
+      wantOpen = false; vy = vx = tiltX = tiltY = 0;
+      ry = POSE.closed.ry; rx = POSE.closed.rx; open = 0;
+      cancelAnimationFrame(raf); raf = 0; clearTimeout(timer);
+      for (const p of ['--ry', '--rx', '--open']) stage.style.removeProperty(p);
+    }
+  };
+  mode();
+  wide.addEventListener('change', mode, { signal });
+
+  function tick(now: number) {
+    raf = 0;
+    let busy = false;
+    const target = wantOpen ? 1 : 0;
+    if (still || Math.abs(target - open) < 0.002) open = target;
+    else { open += (target - open) * 0.11; busy = true; }
+
+    if (!dragging) {
+      if (!still && (Math.abs(vy) > 0.04 || Math.abs(vx) > 0.04)) {
+        // Coasting after a flick.
+        ry += vy; rx = clampX(rx + vx); vy *= 0.94; vx *= 0.88;
+        idleAt = now + IDLE_MS; busy = true;
+      } else if (now < idleAt) {
+        timer = window.setTimeout(kick, idleAt - now);
+      } else {
+        // Back to the resting pose, the short way round.
+        const pose = wantOpen ? POSE.open : POSE.closed;
+        const ty = pose.ry + tiltY + 360 * Math.round((ry - pose.ry - tiltY) / 360);
+        const tx = pose.rx + tiltX;
+        if (still || (Math.abs(ty - ry) < 0.05 && Math.abs(tx - rx) < 0.05)) { ry = ty - 360 * Math.round((ty - pose.ry) / 360); rx = tx; }
+        else { ry += (ty - ry) * 0.085; rx += (tx - rx) * 0.085; busy = true; }
+      }
+    }
+    write();
+    if (busy) raf = requestAnimationFrame(tick);
+  }
+
+  const toggle = (to = !wantOpen) => { wantOpen = to; vy = vx = 0; idleAt = 0; tiltX = tiltY = 0; kick(); };
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (!on || e.button !== 0) return;
+    dragging = true; moved = 0; vy = vx = 0;
+    lastX = e.clientX; lastY = e.clientY; lastT = e.timeStamp;
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add('is-dragging');
+  }, { signal });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!on) return;
+    if (!dragging) {
+      // A mouse resting over the book tilts it a little towards the pointer.
+      if (e.pointerType !== 'mouse' || performance.now() < idleAt) return;
+      const r = stage.getBoundingClientRect();
+      tiltY = ((e.clientX - r.left) / r.width - 0.5) * 16;
+      tiltX = -((e.clientY - r.top) / r.height - 0.5) * 10;
+      kick();
+      return;
+    }
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    const dt = Math.max(8, e.timeStamp - lastT);
+    lastX = e.clientX; lastY = e.clientY; lastT = e.timeStamp;
+    moved += Math.abs(dx) + Math.abs(dy);
+    ry += dx * 0.5;
+    // Touch keeps vertical drags for scrolling the page (touch-action: pan-y), so only a mouse or pen tips it.
+    if (e.pointerType !== 'touch') rx = clampX(rx - dy * 0.32);
+    // Velocity in degrees per frame (~16 ms), for the coast after release.
+    vy = (dx * 0.5 * 16) / dt;
+    vx = e.pointerType !== 'touch' ? (-dy * 0.32 * 16) / dt : 0;
+    write();
+  }, { signal });
+
+  const release = (e: PointerEvent, cancelled: boolean) => {
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove('is-dragging');
+    if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+    if (!cancelled && moved < 6) return toggle();
+    // A drag that stopped before letting go does not coast.
+    if (cancelled || e.timeStamp - lastT > 90) vy = vx = 0;
+    idleAt = performance.now() + IDLE_MS;
+    kick();
+  };
+  stage.addEventListener('pointerup', (e) => release(e, false), { signal });
+  stage.addEventListener('pointercancel', (e) => release(e, true), { signal });
+  stage.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !dragging && (tiltX || tiltY)) { tiltX = tiltY = 0; kick(); }
+  }, { signal });
+
+  stage.addEventListener('keydown', (e) => {
+    if (!on) return;
+    const step = still ? 0 : 1.6;
+    switch (e.key) {
+      case 'ArrowLeft': ry -= still ? 25 : 0; vy = -step; break;
+      case 'ArrowRight': ry += still ? 25 : 0; vy = step; break;
+      case 'ArrowUp': rx = clampX(rx + (still ? 10 : 0)); vx = step * 0.6; break;
+      case 'ArrowDown': rx = clampX(rx - (still ? 10 : 0)); vx = -step * 0.6; break;
+      case 'Enter': case ' ': toggle(); e.preventDefault(); return;
+      case 'Escape': if (wantOpen) { toggle(false); e.preventDefault(); } return;
+      case 'Home': toggle(false); e.preventDefault(); return;
+      default: return;
+    }
+    e.preventDefault();
+    idleAt = performance.now() + IDLE_MS;
+    write();
+    kick();
   }, { signal });
 }
