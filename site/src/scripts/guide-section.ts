@@ -109,7 +109,7 @@ function book(section: HTMLElement, signal: AbortSignal) {
   const stage = section.querySelector<HTMLElement>('[data-pb-book]');
   if (!stage) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clampX = (v: number) => Math.max(-28, Math.min(38, v));
+  const clampX = (v: number) => Math.max(-16, Math.min(24, v));
   const wide = matchMedia(WIDE);
   let on = false;
 
@@ -120,7 +120,10 @@ function book(section: HTMLElement, signal: AbortSignal) {
   let idleAt = 0, raf = 0, timer = 0;
 
   const write = () => {
-    stage.style.setProperty('--ry', ry.toFixed(2));
+    // The angle goes to CSS folded into -180..180, so the sheen and shadow never drift however often it spins.
+    const fold = ((((ry + 180) % 360) + 360) % 360) - 180;
+    stage.style.setProperty('--ry', fold.toFixed(2));
+    stage.style.setProperty('--foot', (0.4 + 0.6 * Math.abs(Math.cos((fold * Math.PI) / 180))).toFixed(3));
     stage.style.setProperty('--rx', rx.toFixed(2));
     stage.style.setProperty('--open', open.toFixed(3));
   };
@@ -145,11 +148,21 @@ function book(section: HTMLElement, signal: AbortSignal) {
       wantOpen = false; vy = vx = tiltX = tiltY = 0;
       ry = POSE.closed.ry; rx = POSE.closed.rx; open = 0;
       cancelAnimationFrame(raf); raf = 0; clearTimeout(timer);
-      for (const p of ['--ry', '--rx', '--open']) stage.style.removeProperty(p);
+      for (const p of ['--ry', '--rx', '--open', '--foot']) stage.style.removeProperty(p);
     }
   };
   mode();
   wide.addEventListener('change', mode, { signal });
+
+  // How far the open spread may scale: two pages wide, within the visual column.
+  const column = stage.parentElement!;
+  const fit = () => {
+    const room = column.clientWidth * 0.96, w = stage.offsetWidth;
+    if (w) stage.style.setProperty('--fit', Math.min(0.78, room / (2 * w)).toFixed(3));
+  };
+  const ro = new ResizeObserver(fit);
+  ro.observe(column);
+  signal.addEventListener('abort', () => ro.disconnect());
 
   function tick(now: number) {
     raf = 0;

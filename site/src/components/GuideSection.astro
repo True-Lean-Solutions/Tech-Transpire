@@ -150,16 +150,18 @@ const traces = [
 
   /* The playbook as a 3D model. --ry / --rx (degrees, unitless) and --open (0..1) are driven by
      scripts/guide-section.ts; these defaults are the resting three-quarter pose. */
-  .pb-visual { display: grid; justify-items: center; gap: clamp(26px, 3.5vw, 40px); }
+  .pb-visual { display: grid; justify-items: center; gap: clamp(62px, 6vw, 72px); }
   .pb-stage { --ry: -26; --rx: 8; --open: 0; --t: clamp(12px, 1.4vw, 18px); --w: min(100%, 340px);
     position: relative; width: var(--w); aspect-ratio: 8.5 / 11; perspective: 1500px; perspective-origin: 50% 40%;
     touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
   .pb-stage.is-interactive { cursor: grab; }
   .pb-stage.is-dragging { cursor: grabbing; }
   .pb-stage:focus-visible::after { content: ""; position: absolute; inset: -14px; border-radius: 18px; outline: 2px solid var(--blue); outline-offset: 2px; pointer-events: none; }
+  /* Open, the book turns around its spine, which sits at the middle of the stage, and shrinks to --fit
+     (set by the script from the column width) so the spread never reaches the text beside it. */
   .pb-book { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform;
-    /* Opening slides the book right so the spread stays centred in its column. */
-    transform: translateX(calc(var(--open) * 38%)) scale(calc(1 - var(--open) * .14)) rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg)); }
+    transform-origin: calc(50% - var(--open) * 50%) 50%;
+    transform: translateX(calc(var(--open) * 50%)) scale(calc(1 - var(--open) * (1 - var(--fit, .72)))) rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg)); }
   .pb-face, .pb-front, .pb-cover, .pb-cover-in { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .pb-face { inset: 0; }
 
@@ -210,7 +212,8 @@ const traces = [
 
   .pb-shadow { position: absolute; left: 6%; right: 6%; bottom: -7%; height: 12%; border-radius: 50%; pointer-events: none;
     background: radial-gradient(closest-side, rgba(8, 23, 43, .34), transparent); filter: blur(6px);
-    transform: translateX(calc(var(--open) * 30% + var(--ry) * -.25%)) scaleX(calc(1 + var(--open) * .7)); }
+    /* Stays centred; only its width follows the book: narrower edge-on (--foot), wider when open. */
+    transform: scaleX(calc(var(--foot, 1) * (1 + var(--open) * (2 * var(--fit, .72) - 1)))); }
 
   /* Cover art */
   .pb-circuit { position: absolute; inset: 0 0 auto auto; width: 100%; height: 72%; }
@@ -262,7 +265,7 @@ const traces = [
 
   @media (max-width: 980px) {
     .pb-layout { grid-template-columns: minmax(0, 1fr); }
-    .pb-stage { --w: min(64%, 300px); margin-bottom: 8px; }
+    .pb-stage { --w: min(64%, 300px); margin-bottom: 16px; }
   }
   @media (max-width: 560px) {
     .pb-fields { grid-template-columns: minmax(0, 1fr); }
