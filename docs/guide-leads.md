@@ -13,6 +13,7 @@ The behavior is ported from the True Lean Solutions site (`True-Lean-Solutions/T
 | PDF | `site/public/guides/solve-the-right-problem-playbook.pdf` (the Tech Transpire playbook "Solve the Right Problem", 18 pages, supplied 2026-11-25) | Served from the site itself. The card also stays off while this file is missing |
 | Tab, card and form | `site/src/components/GuidePrompt.astro` | Markup and styles. Rendered by `site/src/layouts/Base.astro` only while the guide is enabled |
 | Behavior | `site/src/scripts/guide.ts` | The tab, when it nudges, the form, the download, the glass. Re-wired on every page, including client-side navigations |
+| Home section | `site/src/components/GuideSection.astro`, `site/src/scripts/guide-section.ts` | The "Free playbook" section after the method on Home (D-59): cover, the five steps, timings and an inline form. Same contract as the card, sent with `source=home-section`. While it is on screen the corner tab folds away, and the tab never nudges on Home |
 | Footer link | `site/src/components/Footer.astro` | "Free field guide" in the legal bar opens the card on any page |
 | Glass | `GuidePrompt.astro` (CSS and an SVG filter) and `scripts/guide.ts` | Transparent glass over the live page. See "The glass" below |
 | Script | `docs/apps-script/guide-leads.gs` | Checks for spam and writes the lead to the sheet. This file is the copy of record |

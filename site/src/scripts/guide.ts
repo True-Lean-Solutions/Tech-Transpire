@@ -370,6 +370,8 @@ function init() {
 
   // The offer is the nudge: once per browser session, at most 3 sessions in 14 days, never after
   // a download, and not for 14 days after the visitor folded the card away unanswered.
+  // One offer at a time: a page with the inline playbook section (D-59) keeps the tab still.
+  if (document.querySelector('[data-guide-section]')) return;
   const nudgeable = !num(DONE_KEY) && loadedAt - num(DISMISSED_KEY) > QUIET_MS && !session.get(SESSION_KEY) && shows().length < MAX_SHOWS;
   if (!nudgeable) return;
 

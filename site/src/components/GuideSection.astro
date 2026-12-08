@@ -1,0 +1,209 @@
+---
+// Home "playbook" section (D-59): the same guide as the field-guide card (D-56, data/guide.ts), offered
+// inline after the method, with its own lead form. Same contract as the card: the PDF downloads
+// inside the submit handler, then a fire-and-forget URLSearchParams POST with source=home-section.
+// Copy is the playbook's own (cover, page 2 timings, page 3 "five steps at a glance").
+// Rendered by index.astro only while the guide is enabled. Behavior: scripts/guide-section.ts.
+import { guide } from '../data/guide';
+import { GUIDE_ENDPOINT, showPrivacy, contact } from '../lib/site';
+
+// Page 3, "The five steps at a glance"; the phase is each step's own eyebrow (STEP 1 · CLARITY …).
+const steps = [
+  { n: 1, name: 'Name it', phase: 'Clarity', q: 'What is actually wrong, for whom?' },
+  { n: 2, name: 'Map it', phase: 'Clarity', q: 'Where does the work break?' },
+  { n: 3, name: 'Price it', phase: 'Clarity', q: 'What does it cost us today?' },
+  { n: 4, name: 'Align on it', phase: 'Alignment', q: 'Do the people who decide agree?' },
+  { n: 5, name: 'Fix it lightly', phase: 'Execution', q: 'What is the smallest fix that will hold?' },
+];
+// Page 2, "How long it takes".
+const times = [
+  ['20 minutes', 'to read it on your own'],
+  ['90 minutes', 'with the people who decide and do the work'],
+  ['30 days', 'to prove one fix'],
+];
+// Cover art: circuit traces running into the lens, as on the PDF cover.
+const traces = [
+  'M 300 40 H 236 V 92', 'M 300 70 H 252 V 112 H 214', 'M 300 128 H 214', 'M 300 150 H 248 V 196',
+  'M 300 186 H 262 V 236 H 230', 'M 196 0 V 70', 'M 172 0 V 40 H 150', 'M 196 186 V 300', 'M 214 220 V 300',
+];
+---
+<section class="section playbook" id="playbook" aria-labelledby="playbook-h" data-guide-section
+  data-endpoint={GUIDE_ENDPOINT} data-guide={guide.id} data-file={guide.file} data-file-name={guide.downloadName} data-source="home-section">
+  <div class="pb-grid-bg" aria-hidden="true"></div>
+  <div class="container pb-layout">
+    <div class="pb-visual" aria-hidden="true">
+      <div class="pb-stack">
+        <div class="pb-sheet pb-sheet--b"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pb-sheet pb-sheet--a"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pb-cover">
+          <svg class="pb-circuit" viewBox="0 0 300 300" preserveAspectRatio="xMaxYMin slice" focusable="false">
+            {traces.map((d) => <path class="pb-trace" d={d} />)}
+            {traces.map((d, i) => <path class="pb-pulse" d={d} pathLength="100" style={`--d:${(i * 0.45).toFixed(2)}s`} />)}
+            <circle class="pb-halo" cx="196" cy="128" r="46" />
+            <circle class="pb-lens" cx="196" cy="128" r="30" />
+            <circle class="pb-lens-ring" cx="196" cy="128" r="24" />
+            <circle class="pb-core" cx="196" cy="128" r="4.5" />
+          </svg>
+          <span class="pb-brand">
+            <svg viewBox="0 0 150 92" width="22" height="14" focusable="false"><polygon fill="#3E9FDE" points="0,0 54,0 86,46 54,92 0,92 32,46" /><polygon fill="#2A73D9" points="62,0 116,0 148,46 116,92 62,92 94,46" /></svg>
+            Tech Transpire
+          </span>
+          <span class="pb-pill">The Tech Transpire Playbook</span>
+          <span class="pb-title">Solve the right problem.<em>Clarity before change.</em></span>
+          <span class="pb-foot">5 steps · 5 printable worksheets · one 30-day plan</span>
+        </div>
+      </div>
+      <p class="pb-pages">PDF · 18 pages</p>
+    </div>
+
+    <div class="pb-copy">
+      <p class="eyebrow">Free playbook</p>
+      <h2 id="playbook-h" data-split>Good teams. Wrong problem.</h2>
+      <p class="lead">{guide.promise}</p>
+
+      <ol class="pb-steps">
+        {steps.map((s) => (
+          <li data-phase={s.phase.toLowerCase()}>
+            <span class="pb-n">{s.n}</span>
+            <span class="pb-step"><b>{s.name}</b><span>{s.q}</span></span>
+            <span class="pb-phase">{s.phase}</span>
+          </li>
+        ))}
+      </ol>
+
+      <ul class="pb-times">
+        {times.map(([t, d]) => <li><b>{t}</b> {d}</li>)}
+      </ul>
+
+      <form class="pb-form" novalidate data-guide-section-form>
+        <div class="pb-fields">
+          <div class="field"><label for="pb-name">Name</label><input id="pb-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="pb-err" /></div>
+          <div class="field"><label for="pb-email">Work email</label><input id="pb-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="pb-err pb-notice" /></div>
+          <div class="hp" aria-hidden="true"><label for="pb-website">Leave this field empty</label><input id="pb-website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <button class="btn btn-primary pb-submit" type="submit">
+            <span>Download the playbook</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg>
+          </button>
+        </div>
+        <p class="pb-err" id="pb-err" role="alert" hidden></p>
+        <p class="pb-notice" id="pb-notice">The guide downloads right away. We may email you to follow up about it. See our {showPrivacy ? <a href="/privacy-policy">Privacy Policy</a> : 'Privacy Policy'}.</p>
+      </form>
+
+      <div class="pb-done" data-guide-section-done role="status" tabindex="-1" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+        <div>
+          <p class="pb-done-title">Your guide is downloading.</p>
+          <p>Look for it in your downloads. If it did not start, <a href={guide.file} download={guide.downloadName}>download the PDF here</a>. Bring your completed worksheets to <a href={contact.booking} target="_blank" rel="noopener">an intro call</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Inside the section, so the next section stays its sibling (.playbook + .section). -->
+  <script>
+    import '../scripts/guide-section.ts';
+  </script>
+</section>
+
+<style>
+  .playbook { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, #F7FAFE 0%, var(--paper) 55%); border-top: 1px solid var(--line); }
+  /* Close to the next section, and no hard edge: the band's glow fades out into the page. */
+  .playbook { padding-bottom: clamp(48px, 5vw, 72px); }
+  .playbook::after { content: ""; position: absolute; inset: auto 0 0; height: clamp(120px, 14vw, 200px); z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--paper)); }
+  :global(.playbook + .section) { padding-top: clamp(40px, 4.5vw, 64px); }
+  .pb-grid-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgba(24, 89, 179, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 89, 179, .055) 1px, transparent 1px);
+    background-size: 44px 44px; mask-image: radial-gradient(ellipse 70% 80% at 22% 45%, #000 20%, transparent 75%); }
+  .pb-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+
+  /* The playbook: cover over two worksheets */
+  .pb-visual { display: grid; justify-items: center; gap: clamp(30px, 4vw, 44px); }
+  .pb-stack { position: relative; width: min(100%, 380px); aspect-ratio: 8.5 / 11; perspective: 1400px; }
+  .pb-cover, .pb-sheet { position: absolute; inset: 0; border-radius: 10px; transition: transform var(--t-card) var(--ease-emph), box-shadow var(--t-card); }
+  .pb-sheet { background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 12% 7% 0; display: flex; flex-direction: column; overflow: hidden; }
+  .pb-sheet--a { transform: translate(-7%, 3%) rotate(-5deg); }
+  .pb-sheet--b { transform: translate(8%, 5%) rotate(5deg); }
+  .pb-sheet b { display: block; height: 3px; width: 100%; margin-bottom: 9%; background: var(--sky-soft); border-radius: 2px; }
+  .pb-sheet i { display: block; height: 9%; border-bottom: 1px solid var(--line); }
+  .pb-cover { z-index: 2; overflow: hidden; padding: 9%; container-type: inline-size; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; color: #fff;
+    background: radial-gradient(circle at 66% 30%, #12345F 0%, var(--navy) 46%, var(--navy-2) 100%);
+    box-shadow: 0 2px 4px rgba(8, 23, 43, .2), 0 40px 70px -30px rgba(8, 23, 43, .65), inset 0 0 0 1px rgba(255, 255, 255, .06);
+    transform: rotateY(-8deg) rotateX(2deg); transform-origin: left center; }
+  .pb-cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4%; background: linear-gradient(90deg, rgba(0, 0, 0, .35), transparent); }
+  .pb-circuit { position: absolute; inset: 0 0 auto auto; width: 100%; height: 72%; }
+  .pb-trace { fill: none; stroke: #2C6FC0; stroke-width: 1; opacity: .5; }
+  .pb-pulse { fill: none; stroke: #9FD3FF; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 9 91; stroke-dashoffset: 100; opacity: 0; }
+  .pb-halo { fill: rgba(62, 159, 222, .12); stroke: rgba(62, 159, 222, .25); }
+  .pb-lens { fill: #071427; stroke: #3E9FDE; stroke-width: 1.6; }
+  .pb-lens-ring { fill: none; stroke: rgba(159, 211, 255, .35); stroke-dasharray: 1.5 4.5; }
+  .pb-core { fill: #DCEDFA; filter: drop-shadow(0 0 6px #57B8FF); }
+  .pb-brand { position: absolute; top: 8%; left: 9%; display: inline-flex; align-items: center; gap: 2cqw; font: 600 4cqw/1 var(--f-body); letter-spacing: .01em; }
+  .pb-brand svg { width: 7cqw; height: auto; }
+  .pb-pill { align-self: flex-start; font: 700 2.6cqw/1 var(--f-body); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; padding: 2.2cqw 3.4cqw; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; }
+  .pb-title { font: var(--display-weight) 9.6cqw/1.02 var(--f-display); letter-spacing: var(--display-track); }
+  .pb-title em { display: block; font-style: italic; color: #9FD3FF; }
+  .pb-foot { margin-top: 10%; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .18); font: 600 3cqw/1.4 var(--f-body); color: var(--on-navy-muted); }
+  .pb-pages { font: 600 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  @media (hover: hover) {
+    .pb-visual:hover .pb-cover, .playbook:focus-within .pb-cover { transform: rotateY(-2deg) translateY(-6px); }
+    .pb-visual:hover .pb-sheet--a, .playbook:focus-within .pb-sheet--a { transform: translate(-16%, 2%) rotate(-9deg); }
+    .pb-visual:hover .pb-sheet--b, .playbook:focus-within .pb-sheet--b { transform: translate(17%, 4%) rotate(9deg); }
+  }
+
+  /* Copy */
+  .pb-copy { display: grid; gap: 22px; min-width: 0; }
+  .pb-copy h2 { margin: 0; }
+  .pb-copy .lead { margin: 0; max-width: 34em; }
+  .pb-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  .pb-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .pb-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 15px/1 var(--f-display); color: var(--blue); background: var(--sky-soft); }
+  .pb-step { display: grid; gap: 2px; min-width: 0; }
+  .pb-step b { font: 600 15.5px/1.3 var(--f-body); color: var(--ink); }
+  .pb-step span { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .pb-phase { font: 700 10.5px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--blue); padding: 6px 9px; border-radius: 999px; background: var(--mist); border: 1px solid var(--line); }
+  .pb-steps li[data-phase="alignment"] .pb-n { background: #CFE3F8; }
+  .pb-steps li[data-phase="execution"] .pb-n { background: var(--blue); color: #fff; }
+  .pb-times { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .pb-times li { display: grid; align-content: start; gap: 2px; padding-left: 12px; border-left: 2px solid var(--sky-soft); }
+  .pb-times b { font: var(--display-weight) 21px/1.15 var(--f-display); color: var(--ink); }
+
+  /* Form */
+  .pb-form { display: grid; gap: 10px; margin-top: 6px; padding: clamp(18px, 2.2vw, 24px); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .pb-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; align-items: end; }
+  .pb-submit { grid-column: 1 / -1; justify-self: start; min-height: 50px; white-space: nowrap; gap: 9px; padding-inline: 26px; }
+  .pb-err { margin: 0; font-size: 14px; font-weight: 600; color: var(--danger); }
+  .pb-notice { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .pb-notice a, .pb-done a { color: var(--blue); }
+  .pb-done { display: flex; gap: 14px; align-items: flex-start; padding: clamp(18px, 2.2vw, 24px); background: var(--green-bg); color: var(--green-ink); border-radius: var(--radius-lg); outline: none; }
+  .pb-done svg { flex: none; margin-top: 2px; }
+  .pb-done p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+  .pb-done .pb-done-title { font: 600 17px/1.3 var(--f-body); color: var(--green-ink); margin-bottom: 4px; }
+
+  @media (max-width: 980px) {
+    .pb-layout { grid-template-columns: minmax(0, 1fr); }
+    .pb-stack { width: min(72%, 320px); }
+  }
+  @media (max-width: 560px) {
+    .pb-fields { grid-template-columns: minmax(0, 1fr); }
+    .pb-submit { justify-self: stretch; justify-content: center; }
+    .pb-times { gap: 10px; }
+    .pb-times b { font-size: 18px; }
+    .pb-phase { display: none; }
+    .pb-steps li { grid-template-columns: 34px minmax(0, 1fr); }
+  }
+
+  /* Motion: signals run along the traces into the lens while the section is on screen. */
+  @media (prefers-reduced-motion: no-preference) {
+    .playbook.is-live .pb-pulse { animation: pb-pulse 3.6s var(--ease-out) var(--d) infinite; }
+    .playbook.is-live .pb-core { animation: pb-core 3.6s ease-in-out infinite; }
+    @keyframes pb-pulse { 0% { stroke-dashoffset: 100; opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes pb-core { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pb-cover, .pb-sheet { transition: none; }
+  }
+
+  /* One offer at a time: the field-guide tab (GuidePrompt) steps aside while this section is on screen. */
+  :global(html.pb-in-view .guide[data-state="tab"]) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--t-hover), visibility 0s linear var(--t-hover); }
+</style>
+

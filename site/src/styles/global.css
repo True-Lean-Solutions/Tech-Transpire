@@ -1242,7 +1242,9 @@ a.v:hover { color: var(--blue); }
 }
 
 /* Ambience: soft pools of light blue behind Home sections, so glass reads as glass. */
-.has-hero-header main > .section:not(.section--sky):not(.section--navy) { background-image: radial-gradient(38% 34% at 88% 18%, rgba(124, 196, 240, .24), transparent 70%), radial-gradient(34% 30% at 6% 80%, rgba(42, 115, 217, .11), transparent 70%), radial-gradient(26% 22% at 55% 100%, rgba(124, 196, 240, .16), transparent 70%); }
+.has-hero-header main > .section:not(.section--sky):not(.section--navy):not(.playbook) { background-image: radial-gradient(38% 34% at 88% 18%, rgba(124, 196, 240, .24), transparent 70%), radial-gradient(34% 30% at 6% 80%, rgba(42, 115, 217, .11), transparent 70%), radial-gradient(26% 22% at 55% 100%, rgba(124, 196, 240, .16), transparent 70%); }
+/* After the playbook band (D-59) the top-right glow sits lower, so it never starts at a hard edge. */
+.has-hero-header main > .playbook + .section:not(.section--sky):not(.section--navy) { background-image: radial-gradient(38% 34% at 88% 42%, rgba(124, 196, 240, .22), transparent 70%), radial-gradient(34% 30% at 6% 80%, rgba(42, 115, 217, .11), transparent 70%), radial-gradient(26% 22% at 55% 100%, rgba(124, 196, 240, .16), transparent 70%); }
 
 /* Glass surfaces: cards, panels, columns, profile and caption plates. */
 /* Every card uses the outcome-dock recipe (company request, 2026-10-30): light-catching gradient rim,
