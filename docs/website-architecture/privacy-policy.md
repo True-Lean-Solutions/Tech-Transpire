@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** November 2, 2026
+**Last updated:** December 9, 2026
 
 Tech Transpire ("Tech Transpire," "we," "us") is a trade name (DBA) of Akhani LLC, based in Dallas–Fort Worth, Texas. This policy explains what personal information we collect through **www.techtranspire.com** (the "Site"), how we use it, and the choices you have.
 
@@ -27,7 +27,7 @@ Please do not include sensitive information, such as health information, financi
 
 **Information collected automatically.** The Site is hosted on GitHub Pages, a service of GitHub, Inc. GitHub records technical information about each visit, including your IP address, to deliver the Site and protect it from abuse. We do not receive or use these records.
 
-We do not use analytics, advertising or tracking cookies.
+**Analytics.** We use Google Tag Manager to load Google Analytics, a service of Google LLC. When you visit the Site, Google Analytics uses cookies to collect information about your visit, such as the pages you view, how long you stay, how you reached the Site, your device and browser type, and your approximate location (city level, derived from your IP address). Google Analytics does not give us your IP address, and we do not use it to identify you. We do not use advertising cookies.
 
 ## 2. How we use your information
 
@@ -37,6 +37,7 @@ We do not use analytics, advertising or tracking cookies.
 | Recording your inquiry so we can follow up and keep a history of our conversations | Contact form details |
 | Notifying our team that a new inquiry has arrived | Contact form details, sent by internal email |
 | Understanding how people find us | "How you heard about us" |
+| Measuring how the Site is used, so we can improve it | Analytics information (section 1) |
 | Keeping the contact form free of spam | Form timing and other anti-spam signals |
 | Meeting legal obligations | As required |
 
@@ -53,6 +54,7 @@ We use service providers that process information on our behalf and under our in
 | Provider | Role |
 |---|---|
 | Google LLC (Google Apps Script and Google Sheets) | Receives contact form submissions and stores them |
+| Google LLC (Google Tag Manager and Google Analytics) | Measures how the Site is used |
 | Microsoft Corporation (Microsoft 365 and Microsoft Bookings) | Hosts our mailbox, delivers inquiry notifications to our team and runs intro-call scheduling |
 | Zoho Corporation (Zoho CRM) | Stores inquiries we follow up on in our customer relationship management system |
 | GitHub, Inc. (GitHub Pages) | Hosts the Site |
@@ -63,7 +65,7 @@ We may also disclose information if required by law, to protect our rights, or a
 
 ## 5. Cookies
 
-The Site does not set cookies. Services we link to, such as Microsoft Bookings and LinkedIn, may set their own cookies when you visit them, under their own policies.
+The Site uses Google Analytics cookies (named "_ga" and "_ga_" followed by an ID) to tell visits apart and to measure how the Site is used. They last up to two years. You can block or delete cookies in your browser settings, or stop Google Analytics from collecting your visits with Google's opt-out browser add-on at tools.google.com/dlpage/gaoptout. The Site works without these cookies. Services we link to, such as Microsoft Bookings and LinkedIn, may set their own cookies when you visit them, under their own policies.
 
 ## 6. Where information is processed
 
@@ -76,6 +78,7 @@ Our service providers process information in the United States and may process i
 | Inquiries that do not lead to an engagement | Deleted within 24 months of our last contact with you |
 | Inquiries from clients | For the length of the relationship, plus any period required for legal, tax or accounting records |
 | Submissions identified as spam | Deleted |
+| Analytics information | Kept in Google Analytics for 14 months, then deleted automatically |
 | Hosting records | Kept by GitHub under its own policies |
 
 ## 8. Security
@@ -94,7 +97,7 @@ The Site is intended for business audiences and is not directed to children unde
 
 ## 11. Links to other sites
 
-The Site links to other services, such as LinkedIn and Microsoft Bookings. Their own privacy policies govern how they handle your information.
+The Site links to other services, such as LinkedIn and Microsoft Bookings. Their own privacy policies govern how they handle your information. Google's use of Google Analytics information is described at policies.google.com/technologies/partner-sites.
 
 ## 12. Changes to this policy
 

@@ -1,4 +1,6 @@
-# Privacy Policy: analytics changes (draft for D-60)
+# Privacy Policy: analytics changes (D-60)
+
+**Status:** approved by Hemang Dwivedi and applied 2026-12-09 (P-01 date: December 9, 2026). Kept as the record of the change.
 
 Changes to [privacy-policy.md](../privacy-policy.md) needed before Google Tag Manager goes live. When approved: apply every row below, set `approvals.analytics = true` in `site/src/lib/site.ts`, and record the approval in D-60. Code and wording ship in the same deploy.
 
