@@ -30,10 +30,16 @@ export const approvals = {
   akhaniParagraph: false, // N-06, legal wording
   newFormOptions: false, // N-16 "Event or presentation", "Existing client or colleague"
   advisors: true, // D-38–D-40: approved by company 2026-11-12; Leighton Anderson added same date (C-21)
+  analytics: false, // D-60: Google Tag Manager; flips with the Privacy Policy wording in drafts/privacy-policy-analytics-draft.md
 };
 
 // The Privacy Policy is published once approved (N-07); before that only an approval session showed it.
 export const showPrivacy = showMarkers || approvals.privacyPolicy;
+
+// Google Tag Manager (D-60): the production build only (GitHub Pages, public mode), so review,
+// local and Node-host builds never send visits to the container.
+export const GTM_ID = 'GTM-N75TBC5N';
+export const loadTagManager = isStaticHost && MODE === 'public' && approvals.analytics;
 
 export const showIndustries = isReview || approvals.healthcarePage;
 
