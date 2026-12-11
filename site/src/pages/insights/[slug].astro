@@ -12,6 +12,7 @@ import { visibleInsights, visibleById, TYPE_LABEL, type Insight } from '../../li
 import { blockingClaims, omittedBlocks } from '../../lib/claims';
 import { isReview, pagePath } from '../../lib/site';
 import { asset } from '../../lib/images';
+import { takeawaysFor } from '../../lib/takeaways';
 
 export function getStaticPaths() {
   return visibleInsights.map((i) => ({ params: { slug: i.slug }, props: { insight: i } }));
@@ -53,6 +54,25 @@ function quotePairs(b: Block) {
 }
 
 const sameAsTitle =(h: string) => h.trim().toLowerCase() === i.h1.trim().toLowerCase();
+
+// Article sidebar (D-62): "The 30-second read" (verbatim sentences, lib/takeaways) and "In this article",
+// built from the h2 headings the body renders, in order, plus the closing heading of the CTA panel.
+const takeaways = takeawaysFor(i.id);
+const H2_TYPES = new Set(['section', 'cards', 'steps', 'fitlist']);
+const anchors = new Map<string, string>();
+const toc: { id: string; label: string }[] = [];
+const used = new Set(['cta-h', 'tldr-h', 'toc-h', 'article-title', 'rel-h']);
+for (const { block: b } of items) {
+  if (!H2_TYPES.has(b.block_type) || !b.heading || sameAsTitle(b.heading)) continue;
+  const base = b.heading.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'section';
+  let id = base;
+  for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+  used.add(id);
+  anchors.set(b.block_id, id);
+  toc.push({ id, label: b.heading });
+}
+if (closing && actions.length > 0) toc.push({ id: 'cta-h', label: closing.heading });
+const showToc = toc.length > 1;
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights' }, ...(i.type === 'case-study' ? [{ label: 'Case studies', href: '/insights/case-studies' }] : [])];
 const related = visibleById(i.related);
 const reviewNotes: Record<string, string> = {
@@ -102,12 +122,32 @@ const jsonLd = [
   </header>
 
   <article class="article-body" aria-labelledby="article-title" data-reading>
-    <div class="container flow">
+    <div class="container article-layout">
+      {(takeaways.length > 0 || showToc) && (
+        <aside class="article-aside" aria-label="Article summary and contents">
+          {takeaways.length > 0 && (
+            <section class="tldr" aria-labelledby="tldr-h">
+              <h2 class="tldr-h" id="tldr-h"><Icon name="clock" /> The 30-second read</h2>
+              <ol>{takeaways.map((t, n) => <li><span class="tldr-n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span><span>{t}</span></li>)}</ol>
+            </section>
+          )}
+          {showToc && (
+            <nav class="toc" aria-labelledby="toc-h" data-toc>
+              <details open>
+                <summary id="toc-h">In this article</summary>
+                <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+              </details>
+            </nav>
+          )}
+        </aside>
+      )}
+      <div class="flow">
       {items.map(({ block: b, extraCard }) => {
         const heading = b.heading && !sameAsTitle(b.heading) ? b.heading : '';
+        const hid = anchors.get(b.block_id);
         switch (b.block_type) {
           case 'section':
-            return <section>{heading && <h2>{heading}</h2>}<div class="prose">{b.text.map((p) => <p>{p}</p>)}</div></section>;
+            return <section>{heading && <h2 id={hid}>{heading}</h2>}<div class="prose">{b.text.map((p) => <p>{p}</p>)}</div></section>;
           case 'stats':
             return (
               <section class="glance">
@@ -118,7 +158,7 @@ const jsonLd = [
           case 'cards':
             return (
               <section>
-                {heading && <h2>{heading}</h2>}
+                {heading && <h2 id={hid}>{heading}</h2>}
                 <ul class="grid grid-2">
                   {[...cards(b), ...(extraCard ? [extraCard] : [])].map((c) => <li class="card card--plain"><span class="icon-tile"><Icon name={c.icon} /></span><h3>{c.title}</h3><p>{c.body}</p></li>)}
                 </ul>
@@ -126,7 +166,7 @@ const jsonLd = [
               </section>
             );
           case 'steps':
-            return <section>{heading && <h2>{heading}</h2>}<ol class="numbered">{steps(b).map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol></section>;
+            return <section>{heading && <h2 id={hid}>{heading}</h2>}<ol class="numbered">{steps(b).map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol></section>;
           case 'callout': {
             const c = callout(b);
             return (
@@ -143,7 +183,7 @@ const jsonLd = [
           case 'carousel':
             return <section class="quote-list">{quotePairs(b).map((x) => <blockquote>{x.q}{x.by && <cite>{x.by}</cite>}</blockquote>)}</section>;
           case 'fitlist':
-            return <section>{heading && <h2>{heading}</h2>}<FitList items={fitlist(b)} /></section>;
+            return <section>{heading && <h2 id={hid}>{heading}</h2>}<FitList items={fitlist(b)} /></section>;
           default:
             return <section class="prose">{lines(b).map((p) => <p>{p}</p>)}</section>;
         }
@@ -159,6 +199,7 @@ const jsonLd = [
           </div>
         </section>
       )}
+      </div>
     </div>
   </article>
 
@@ -171,4 +212,7 @@ const jsonLd = [
       {related.length > 0 && <ul class:list={['grid', related.length < 3 ? 'grid-2' : 'grid-3']}>{related.map((r) => <InsightCard insight={r} />)}</ul>}
     </div>
   </section>
+  <script>
+    import '../../scripts/article-toc.ts';
+  </script>
 </Base>

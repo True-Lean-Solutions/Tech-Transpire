@@ -714,6 +714,37 @@ html:not(.js) .search-btn { display: none; }
 .article-body .flow { max-width: 780px; margin-inline: auto; display: grid; gap: clamp(38px, 4vw, 54px); }
 .article-body h2 { font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.15rem); margin-bottom: 16px; }
 .article-body .prose p { font-size: 1.125rem; line-height: 1.78; color: var(--ink-2); }
+
+/* Article sidebar (D-62): "The 30-second read" and "In this article". Beside the text from 1100px,
+   sticky under the header; above the text on narrower screens, with the list folded. */
+.article-layout { display: grid; gap: 28px; }
+.article-aside { display: grid; gap: 20px; align-content: start; width: 100%; max-width: 780px; margin-inline: auto; }
+.tldr { position: relative; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; box-shadow: 0 1px 2px rgba(11, 26, 47, .04), 0 10px 28px -14px rgba(11, 26, 47, .16); }
+.tldr::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--grad-primary); }
+.article-body .tldr-h { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font: 700 12.5px/1.4 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.tldr-h svg { width: 17px; height: 17px; flex: none; color: var(--blue); }
+.tldr ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.tldr li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; font-size: .925rem; line-height: 1.55; color: var(--muted); }
+.tldr-n { font: 700 12px/1.75 var(--f-body); letter-spacing: .04em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.toc details { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.toc summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; font: 600 12px/1.4 var(--f-body); letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--t-card, .2s) var(--ease-out, ease); }
+.toc details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.toc ol { list-style: none; margin: 14px 0 2px; padding: 0; display: grid; border-left: 1px solid var(--line); }
+.toc a { display: block; margin-left: -1px; padding: 7px 0 7px 14px; border-left: 2px solid transparent; font-size: .9rem; line-height: 1.42; color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s; }
+.toc a:hover { color: var(--ink); }
+.toc a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 2px; }
+.toc a.is-active { color: var(--ink); font-weight: 600; border-left-color: var(--blue); }
+@media (min-width: 1100px) {
+  .article-layout { grid-template-columns: 272px minmax(0, 780px); justify-content: center; align-items: start; gap: 0 clamp(40px, 4.4vw, 64px); }
+  .article-layout .flow { margin-inline: 0; }
+  .article-aside { position: sticky; top: calc(var(--header-h) + 24px); max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; gap: 28px; margin: 0; padding: 2px 2px 8px; }
+  .toc details { background: none; border: 0; border-radius: 0; padding: 0 2px; }
+  .toc summary { cursor: default; }
+  .toc summary::after { display: none; }
+}
+@media print { .article-aside { display: none; } }
 .glance { background: var(--mist); border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 36px); }
 .glance dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin-top: 18px; }
 .glance dt { font: 500 2rem/1.05 var(--f-display); color: var(--blue-deep); letter-spacing: -0.02em; }
