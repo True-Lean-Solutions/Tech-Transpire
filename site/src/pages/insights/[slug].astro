@@ -69,7 +69,7 @@ const coverJpg = cover && (await getImage({ src: cover, width: 1200, format: 'jp
 const authorProfile = team(block('TT-PG-004-B04')).find((p) => p.name === i.author)?.linkedin;
 const jsonLd = [
   {
-    '@context': 'https://schema.org', '@type': 'Article', headline: i.h1, description: i.excerpt,
+    '@context': 'https://schema.org', '@type': 'Article', headline: i.h1, description: i.description ?? i.excerpt,
     ...(coverJpg ? { image: [new URL(coverJpg.src, Astro.site).href] } : {}),
     datePublished: i.dateIso, dateModified: i.dateIso,
     author: { '@type': 'Person', name: i.author, ...(authorProfile ? { url: authorProfile } : {}) },
@@ -79,7 +79,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [...crumbs, { label: i.cardTitle, href: `/insights/${i.slug}` }].map((c, n) => ({ '@type': 'ListItem', position: n + 1, name: c.label, item: `${site}${pagePath(c.href)}` })) },
 ];
 ---
-<Base title={`${i.cardTitle} | Tech Transpire`} description={i.excerpt} ogImage={asset(i.cover)} jsonLd={jsonLd}>
+<Base title={`${i.cardTitle} | Tech Transpire`} description={i.description ?? i.excerpt} ogImage={asset(i.cover)} jsonLd={jsonLd}>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="article-head">
     <div class="container">
@@ -97,7 +97,7 @@ const jsonLd = [
         {reviewNotes[i.id] && <Flag label={reviewNotes[i.id]} block />}
         {held.length > 0 && <Flag label={`Held from public build: ${held.length} unverified claims (${held.join(', ')}); see 19-article-claims-report`} block />}
       </div>
-      <div class="article-cover"><Image src={asset(i.cover)} alt="" widths={[600, 1000]} sizes="(max-width: 899px) 100vw, 480px" loading="eager" /></div>
+      <div class="article-cover"><Image src={asset(i.cover)} alt={i.coverAlt ?? ''} widths={[600, 1000]} sizes="(max-width: 899px) 100vw, 480px" loading="eager" /></div>
     </div>
   </header>
 

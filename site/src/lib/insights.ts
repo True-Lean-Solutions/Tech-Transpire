@@ -17,6 +17,10 @@ type Meta = {
   expertise: { label: string; href: string };
   related: string[];
   cover: string;
+  /** Meta description when the source gives one apart from the card excerpt. */
+  description?: string;
+  /** Alt text for the article cover when the source supplies one (the cover is otherwise decorative). */
+  coverAlt?: string;
 };
 
 // Expertise links point at /services anchors until a component has its own page.
@@ -34,6 +38,14 @@ const META: Record<string, Meta> = {
   'TT-INS-008': { slug: 'look-at-the-handoffs-not-the-steps', type: 'perspective', industry: 'Healthcare', outcomes: ['Efficient Operations'], expertise: svc('Clarity & Discovery'), related: ['TT-INS-002', 'TT-INS-005', 'TT-INS-006'], cover: 'TT-AS-015' },
   'TT-INS-009': { slug: 'decentralized-purchasing-destroys-margins', type: 'perspective', industry: 'Healthcare', outcomes: ['Efficient Operations'], expertise: svc('Execution & Delivery'), related: ['TT-INS-008', 'TT-INS-004', 'TT-INS-010'], cover: 'TT-AS-016' },
   'TT-INS-010': { slug: 'why-transformation-programs-fail-after-a-strong-start', type: 'perspective', industry: 'Healthcare', outcomes: ['Sustainable Transformation'], expertise: svc('Adoption & Outcomes'), related: ['TT-INS-005', 'TT-INS-001', 'TT-INS-009'], cover: 'TT-AS-017' },
+  // D-61: Case Study Pack, Business Rules Governance (Drive 1sIsudA4aMeDubpASok0TC2K80pkLVuNr). The doc's third related
+  // card, a perspective that "publishes with this page", does not exist yet; add it to `related` when it does.
+  'TT-INS-011': {
+    slug: 'business-rules-governance-rules-delivery-up-50', type: 'case-study', industry: 'Insurance and healthcare technology', outcomes: ['Improved Performance'],
+    expertise: { label: 'Implementation Clarity & Execution Blueprint', href: '/services' }, related: ['TT-INS-005', 'TT-INS-002'], cover: 'TT-AS-035',
+    description: 'How a cross-functional rules committee, twelve review gates and a weekly forum raised business rules delivery by 50% at a healthcare technology company.',
+    coverAlt: 'A blueprint of a business rule moving through four governance stages, Define, Build, Verify and Release, with an owner at each',
+  },
 };
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -102,7 +114,7 @@ export const insights: Insight[] = parseCsv(sheetCsv)
       readTime: r['Read Time'],
       dateIso: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
       dateLabel: `${MONTHS[m - 1]} ${d}, ${y}`,
-      hasAttribution: blocksOf(id).some((b) => b.text.some((t) => /prior to founding Tech Transpire/.test(t))),
+      hasAttribution: blocksOf(id).some((b) => b.text.some((t) => /prior to founding Tech Transpire|before he founded Tech Transpire/.test(t))),
     };
   })
   .sort((a, b) => b.dateIso.localeCompare(a.dateIso) || a.id.localeCompare(b.id));

@@ -41,6 +41,7 @@ const slugs = {
   'TT-INS-001': 'mastering-kaizen-events', 'TT-INS-002': 'two-quarters-of-migration-work-cleared-in-a-single-day', 'TT-INS-003': 'seven-year-migration-closed-in-19-hours',
   'TT-INS-004': 'weekend-scrum-to-kanban-migration-across-nine-teams', 'TT-INS-005': 'value-stream-mapping-9-5-hours-of-work-in-208-days', 'TT-INS-006': 'executing-the-wrong-plan',
   'TT-INS-007': 'the-19-hour-project-rapid-execution', 'TT-INS-008': 'look-at-the-handoffs-not-the-steps', 'TT-INS-009': 'decentralized-purchasing-destroys-margins', 'TT-INS-010': 'why-transformation-programs-fail-after-a-strong-start',
+  'TT-INS-011': 'business-rules-governance-rules-delivery-up-50',
 };
 const sources = { 'TT-PG-001': 'index.html', 'TT-PG-002': 'services.html', 'TT-PG-004': 'about-us.html' };
 for (const [id, slug] of Object.entries(slugs)) sources[id] = `insights/${slug}.html`;

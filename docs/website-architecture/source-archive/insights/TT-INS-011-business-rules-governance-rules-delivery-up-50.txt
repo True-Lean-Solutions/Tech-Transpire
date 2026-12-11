@@ -1,0 +1,67 @@
+SOURCE ID: TT-INS-011
+ORIGINAL URL: New page (D-61): /insights/business-rules-governance-rules-delivery-up-50
+SOURCE: Google Doc 1ngvSWZ-86Gv2xs6iF7wjtiPDJSEoOP4qswO32qRiClc ("TT Case Study – Business Rules Governance – Website Page Copy", Case Study Pack folder 1sIsudA4aMeDubpASok0TC2K80pkLVuNr)
+CAPTURED: 2026-12-11 (the doc's "Page copy" section, wording unmodified; set in the archive's block markers so it renders like TT-INS-002 to 005. Step numbers "1." to "6." dropped because the list is numbered. The doc's "Sources and claims (not for the page)" section is recorded in publication.json, not here.)
+CONVENTIONS: "> " = section heading; ALL-CAPS lines (BANNER, CARDS, STEPS...) and column labels (Title/Body/Tag...) are block markers; lowercase single words before card titles are icon keys (chosen for this page, the doc has none).
+==========================================================================
+BANNER
+Headline
+Subtext
+Background (optional)
+GDRIVE: 1eIJ28wTeyE5-jSD9FzWIvLLiPIVILFMz
+From Rules Nobody Owned to 50% More Rules Delivered
+A non-standard auto insurer and a healthcare technology company · one cross-functional rules committee · rules delivery up 50%
+> At a Glance
+STATS
+Label
+50%
+Increase in rules delivery at the healthcare company once the committee was in place
+12 gates
+The steps every new rule passes, from request to production
+1 hour a week
+The decision forum that keeps every gate moving
+9 layers
+The rules hierarchy at the auto insurer, by state, channel and age group
+> The Organizations
+Two organizations faced the same question from opposite ends: who owns a business rule, from the moment someone asks for it to the moment it runs? Organization A is a non-standard auto insurer, where every validation the company ran lived in one rules engine. Organization B is a healthcare technology company whose rules scrubbed incoming data, checked sample quality, filtered exports and decided eligibility.
+> The Challenge
+CARDS
+Title
+Body
+alert
+One wrong variable, a whole state
+At the auto insurer, rules fired by state, distribution channel and age group across a nine-layer hierarchy. One wrong variable could stop online sales across a state, and a missed rule could bring a regulator's fine. Every change had to be right the first time.
+people
+Requests that skipped the people who own the data
+At the healthcare company, rule requests went straight to developers without the data management owner knowing. Requirements were misunderstood, and rules already in production didn't meet them.
+shield
+One test, one reviewer, no trust
+There was no formal release process. Developers unit-tested and shipped; no database administrator reviewed the code, and the architect and the rule developer never held a technical review. Every request ran through one person. Over time, management and the business stopped trusting the rules.
+> What We Did
+STEPS
+Body
+Mapped how rule changes really happened
+At the healthcare company, Mack documented the real path of rule requests over about 18 months, so every department could see the same picture before anything changed.
+Cataloged every rule in production
+Each rule got an inventory entry: ID, name, type, object, description, version, rule set, rule group, dependencies and exclusions. The impact of a change became something to look up, not guess.
+Drew one lifecycle with twelve gates
+Every new rule follows the same twelve steps in four stages, Define, Build, Verify and Release, from qualifying the request to notifying the team that monitors the rule.
+Named an owner for every gate
+A rules business analyst owns requirements, QA owns testing, a database administrator reviews the code, the platform architect makes the code-or-database call, and a committee chair owns the go/no-go decision. An executive sponsor keeps the committee accountable.
+Brought every department into one committee
+A formal cross-functional rules management committee was established and run, meeting for one hour every week to approve requests, requirements and testing and to plan deployments. It is the same discipline the auto insurer applied to every change.
+Synchronized the work
+The design gives a new rule three weeks: requirements in week one; build, review, test and go/no-go in week two; deployment in week three, once the rule meets agreed stability criteria. Work runs side by side inside each week instead of waiting in a queue between people.
+> The Results
+At the auto insurer, every rule change went through the committee before it reached production, and Mack grew from business analyst to committee lead to owner of the whole operation.
+At the healthcare company, rules gained one path to production with an owner at every gate. Once the cross-functional committee was in place, rules delivery increased by 50%.
+CALLOUT
+Title
+Body
+Tag
+Why it worked
+Neither organization needed a new rules engine. They needed clarity about who does what, alignment across every department that touches a rule, and a rhythm of execution people could rely on. The technology was the smallest part.
+Business rules · Governance · Cross-functional alignment · Lean delivery
+Work led by Mack Akhani at two organizations before he founded Tech Transpire.
+CTA: Talk to Us About Your Business Rules > https://www.techtranspire.com/contact-us
+CTA2: Read More Case Studies > https://www.techtranspire.com/insights/case-studies

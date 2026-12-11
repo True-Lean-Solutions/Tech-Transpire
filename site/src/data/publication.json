@@ -28,7 +28,13 @@
     "AC-005-1": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-005-2": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-005-3": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-005-4": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-005-5": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-005-6": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-005-7": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" },
     "AC-007-1": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-007-2": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-007-3": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-007-4": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-007-5": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-007-6": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" },
     "AC-009-1": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-009-2": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-009-3": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-009-4": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" },
-    "AC-010-1": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-010-2": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }
+    "AC-010-1": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" }, "AC-010-2": { "status": "verified", "note": "Verified by Mack Akhani (D-54, 2026-11-05)" },
+    "AC-011-1": { "status": "verified", "note": "Two organizations, framed as Mack's work before Tech Transpire; names stay internal. Mack's answers of 2026-12-10 (TT-925), Case Study Pack register (D-61)" },
+    "AC-011-2": { "status": "verified", "note": "Rules delivery up 50% at the healthcare company. Documented in Mack's 2023 professional presentation (D-61). Never restate as lead time, defects or releases per month" },
+    "AC-011-3": { "status": "verified", "note": "Formal cross-functional rules management committee, established and run. Mack's 2023 presentation (D-61)" },
+    "AC-011-4": { "status": "verified", "note": "Insurer: 9-layer hierarchy, state-wide stakes, regulator fines, committee review of every change. Approved Business Rules content pack (D-61)" },
+    "AC-011-5": { "status": "verified", "note": "Healthcare: about 18 months of findings, 12-step lifecycle, gate owners, 1-hour weekly forum, 3-week design standard (a design standard, not a record). Approved content pack (D-61)" },
+    "AC-011-6": { "status": "verified", "note": "Deployment once a rule meets agreed stability criteria: stated as method, not as a record of either organization. Mack's answers, section 5 (D-61)" }
   },
   "articles": {
     "TT-INS-001": ["AC-001-1", "AC-001-2", "AC-001-3", "AC-001-4"],
@@ -40,9 +46,10 @@
     "TT-INS-007": ["AC-007-1", "AC-007-2", "AC-007-3", "AC-007-4", "AC-007-5", "AC-007-6"],
     "TT-INS-008": [],
     "TT-INS-009": ["AC-009-1", "AC-009-2", "AC-009-3", "AC-009-4"],
-    "TT-INS-010": ["AC-010-1", "AC-010-2"]
+    "TT-INS-010": ["AC-010-1", "AC-010-2"],
+    "TT-INS-011": ["AC-011-1", "AC-011-2", "AC-011-3", "AC-011-4", "AC-011-5", "AC-011-6"]
   },
-  "caseStudies": ["TT-INS-002", "TT-INS-003", "TT-INS-004", "TT-INS-005"],
+  "caseStudies": ["TT-INS-002", "TT-INS-003", "TT-INS-004", "TT-INS-005", "TT-INS-011"],
   "omissions": {
     "_example": { "blocks": ["TT-INS-009-B05"], "covers": ["AC-009-3"], "approval": "D-xx, date" }
   }

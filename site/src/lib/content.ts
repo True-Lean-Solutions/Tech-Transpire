@@ -57,7 +57,8 @@ export const stats = (b: Block) => pairs(lines(b), b.block_id).map(([value, labe
 export const fitlist = (b: Block) => pairs(lines(b), b.block_id).map(([kind, text]) => ({ fit: kind === 'yes', text }));
 
 export type Callout = { title: string; lead?: string; body: string[]; tag?: string; attribution?: string };
-const ATTRIBUTION = /^Engagement (led|facilitated) by /;
+// TT-INS-011 (D-61) words it "Work led by Mack Akhani at two organizations before he founded Tech Transpire."
+const ATTRIBUTION = /^(Engagement|Work) (led|facilitated) by /;
 export function callout(b: Block): Callout {
   const [title, ...rest] = lines(b);
   const out: Callout = { title, body: [] };
