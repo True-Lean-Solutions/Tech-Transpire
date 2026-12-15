@@ -1,0 +1,11 @@
+---
+// Section rail (desktop, 1280px and up): a dot per section on the right edge, the current one filled,
+// its label shown on hover. Wired by sectionRail() in scripts/interactions.ts, which drops any entry
+// whose section is not on the page (sections that only render when approved). Home, About,
+// Services, Transformation Recovery and Media use it (D-64).
+interface Props { items: { id: string; label: string }[] }
+const { items } = Astro.props;
+---
+<nav class="rail" aria-label="Sections on this page">
+  {items.map((i) => <a href={`#${i.id}`}><span>{i.label}</span></a>)}
+</nav>

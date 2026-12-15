@@ -7,6 +7,7 @@ import Base from '../../layouts/Base.astro';
 import MediaPoster from '../../components/MediaPoster.astro';
 import MediaLightbox from '../../components/MediaLightbox.astro';
 import MediaHero from '../../components/MediaHero.astro';
+import SectionRail from '../../components/SectionRail.astro';
 import { videos, films, shorts, featured, filmCollections, COLLECTION_LABEL, ogImagePath, type Video } from '../../lib/media';
 import { getEmbed, watchUrl, isoDuration } from '../../lib/media-core';
 import { contact, SITE_NAME } from '../../lib/site';
@@ -52,6 +53,12 @@ const tones = (i: number) => (i % 3) + 1;
 ---
 <Base title={title} description={description} jsonLd={jsonLd} ogType={video ? 'video.other' : undefined} ogImagePath={video ? ogImagePath(video) : undefined}>
   <MediaHero intro={intro} />
+  <SectionRail items={[
+    ...(featured && !onlyShorts ? [{ id: 'featured', label: 'Featured' }] : []),
+    ...(showLibrary ? [{ id: 'library', label: 'Library' }] : []),
+    ...(shorts.length > 0 ? [{ id: 'short-takes', label: 'Short takes' }] : []),
+    { id: 'conversation', label: 'Conversation' },
+  ]} />
 
   {video && (
     // Without JavaScript the player can't open: this is the video, plainly, with a link to watch it.
@@ -66,7 +73,7 @@ const tones = (i: number) => (i % 3) + 1;
   )}
 
   {featured && !onlyShorts && (
-    <section class="media-featured" aria-labelledby="featured-h">
+    <section class="media-featured" id="featured" aria-labelledby="featured-h">
       <div class="container media-featured-grid">
         <button class="media-play media-featured-poster" type="button" data-video-slug={featured.slug} aria-label={`Play: ${featured.data.title}`}>
           <MediaPoster video={featured} variant="featured" />
@@ -140,7 +147,7 @@ const tones = (i: number) => (i % 3) + 1;
     </section>
   )}
 
-  <section class="media-cta" aria-labelledby="media-cta-h">
+  <section class="media-cta" id="conversation" aria-labelledby="media-cta-h">
     <div class="container">
       <h2 id="media-cta-h">Seen enough to talk it through?</h2>
       <p>A short intro call. Bring the problem; we'll tell you honestly whether we're the right fit.</p>

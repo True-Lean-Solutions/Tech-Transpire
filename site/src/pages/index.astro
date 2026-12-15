@@ -25,6 +25,7 @@ import ResultViz from '../components/ResultViz.astro';
 import { isVerified, claims } from '../lib/claims';
 import { photo, asset } from '../lib/images';
 import { approvals, isReview, showMarkers, contact } from '../lib/site';
+import SectionRail from '../components/SectionRail.astro';
 
 const [, heroLead, heroSub] = lines(block('TT-PG-001-B02'));
 // Hero lead on two lines, breaking after "execution," (company request 2026-10-30). Words unchanged.
@@ -132,15 +133,15 @@ const [first, second] = ['Clarity Before Change.', 'Confidence Through Execution
   </div>
 
   <!-- Section rail (desktop): where you are on the page -->
-  <nav class="rail" aria-label="Sections on this page">
-    <a href="#challenge"><span>Challenge</span></a>
-    <a href="#experience"><span>Experience</span></a>
-    <a href="#method"><span>Method</span></a>
-    {guideEnabled && <a href="#playbook"><span>Playbook</span></a>}
-    <a href="#outcomes"><span>Outcomes</span></a>
-    <a href="#insights"><span>Insights</span></a>
-    <a href="#conversation"><span>Conversation</span></a>
-  </nav>
+  <SectionRail items={[
+    { id: 'challenge', label: 'Challenge' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'method', label: 'Method' },
+    ...(guideEnabled ? [{ id: 'playbook', label: 'Playbook' }] : []),
+    { id: 'outcomes', label: 'Outcomes' },
+    { id: 'insights', label: 'Insights' },
+    { id: 'conversation', label: 'Conversation' },
+  ]} />
 
   <!-- 2 · Understand the challenge -->
   <section class="section challenge" id="challenge" aria-labelledby="familiar-h" data-ambient>

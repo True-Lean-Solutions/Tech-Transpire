@@ -11,6 +11,7 @@ import { visibleById } from '../../lib/insights';
 import { contact } from '../../lib/site';
 import { CASE_STUDIES } from '../../lib/routes';
 import RecoveryPath from '../../components/RecoveryPath.astro';
+import SectionRail from '../../components/SectionRail.astro';
 
 const step = steps(block('TT-PG-002-B04')).find((s) => s.title === 'Transformation Recovery')!;
 const card = cards(block('TT-PG-002-B05')).find((c) => c.title === 'Transformation Recovery')!;
@@ -27,7 +28,14 @@ const cta = { label: 'Talk to Us About a Stalled Initiative', href: '/contact-us
     <div class="ctas" style="margin-top:8px"><a class="btn btn-primary" href={cta.href}>{cta.label}</a></div>
   </PageHeader>
 
-  <section class="section" aria-labelledby="scope-h">
+  <SectionRail items={[
+    { id: 'scope', label: 'Scope' },
+    { id: 'signs', label: 'Signs' },
+    { id: 'in-practice', label: 'In practice' },
+    { id: 'conversation', label: 'Conversation' },
+  ]} />
+
+  <section class="section" id="scope" aria-labelledby="scope-h">
     <div class="container two-col">
       <div class="section-head" style="margin:0">
         <p class="eyebrow">What it covers<Flag label="N-04 label" /></p>
@@ -40,7 +48,7 @@ const cta = { label: 'Talk to Us About a Stalled Initiative', href: '/contact-us
     </div>
   </section>
 
-  <section class="section section--mist" aria-labelledby="signs-h">
+  <section class="section section--mist" id="signs" aria-labelledby="signs-h">
     <div class="container">
       <div class="section-head"><h2 id="signs-h">Signs you may need it<Flag label="N-04 label" /></h2></div>
       <ul class="grid grid-3">
@@ -49,7 +57,7 @@ const cta = { label: 'Talk to Us About a Stalled Initiative', href: '/contact-us
     </div>
   </section>
 
-  <section class="section" aria-labelledby="ev-h">
+  <section class="section" id="in-practice" aria-labelledby="ev-h">
     <div class="container">
       {evidence.length > 0 && (
         <div class="section-head section-head--split">
@@ -65,7 +73,7 @@ const cta = { label: 'Talk to Us About a Stalled Initiative', href: '/contact-us
     </div>
   </section>
 
-  <CtaBand eyebrow="Stalled or underperforming?" line={cta.label} ctas={[cta, { label: 'Book a 30-minute intro call', href: contact.booking }]}>
+  <CtaBand id="conversation" eyebrow="Stalled or underperforming?" line={cta.label} ctas={[cta, { label: 'Book a 30-minute intro call', href: contact.booking }]}>
     <Flag slot="flag" label="Eyebrow new · approve" />
   </CtaBand>
 </Base>

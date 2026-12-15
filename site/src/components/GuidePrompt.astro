@@ -209,7 +209,7 @@ const quiet = (guide.quietPaths as readonly string[]).includes(path);
   /* The tab never leaves its corner, so the footer's last line ends above it instead of under it. */
   :global(html.guide-on .legal) { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 
-  /* The home page's section rail shares the right edge: it steps aside while the card is open. */
+  /* The section rail (D-64) shares the right edge: it steps aside while the card is open. */
   :global(html.guide-open .rail) { opacity: 0 !important; pointer-events: none !important; }
 
   /* Phones: the open card spans the width, still clear of the bottom edge. */

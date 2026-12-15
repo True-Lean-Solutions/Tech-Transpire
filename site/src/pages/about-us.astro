@@ -15,6 +15,7 @@ import { photo } from '../lib/images';
 import { isReview, approvals, location } from '../lib/site';
 import advisorData from '../data/advisors.json';
 import teamData from '../data/team.json';
+import SectionRail from '../components/SectionRail.astro';
 
 const [eyebrow, title, lead] = lines(block('TT-PG-004-B01'));
 const story = block('TT-PG-004-B02');
@@ -66,6 +67,16 @@ const people = roster.filter((p) => isReview || isVerified(...gates[p.name]));
     <AboutArt slot="art" />
     <p class="muted">Based in {location.label}.</p>
   </PageHeader>
+
+  <SectionRail items={[
+    { id: 'story', label: 'Story' },
+    { id: 'values', label: 'Values' },
+    ...(people.length > 0 ? [{ id: 'team', label: 'Team' }] : []),
+    ...(isReview || approvals.advisors ? [{ id: 'advisors', label: 'Advisors' }] : []),
+    { id: 'message', label: 'Message' },
+    ...(isReview || approvals.akhaniParagraph ? [{ id: 'relationships', label: 'Company' }] : []),
+    { id: 'conversation', label: 'Conversation' },
+  ]} />
 
   <section class="section about-story" id="story" aria-labelledby="story-h" data-sp>
     <div class="container two-col">
@@ -151,7 +162,7 @@ const people = roster.filter((p) => isReview || isVerified(...gates[p.name]));
     </section>
   )}
 
-  <CtaBand line={closingLine} ctas={[workWithUs, caseStudies]} />
+  <CtaBand id="conversation" line={closingLine} ctas={[workWithUs, caseStudies]} />
 </Base>
 
 <script>

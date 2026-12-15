@@ -314,11 +314,14 @@ function ambient() {
   observers.push(io);
 }
 
-/* ---------- Home section rail ---------- */
+/* ---------- Section rail (Home, About, Services, Recovery, Media: components/SectionRail.astro) ---------- */
 function sectionRail() {
   const rail = document.querySelector<HTMLElement>('.rail');
   if (!rail) return;
+  // Drop entries whose section is not on this page (approval-gated sections); no rail for fewer than two.
+  rail.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => { if (!document.getElementById(a.hash.slice(1))) a.remove(); });
   const links = [...rail.querySelectorAll<HTMLAnchorElement>('a')];
+  if (links.length < 2) { rail.hidden = true; return; }
   const targets = links.map((a) => document.querySelector<HTMLElement>(a.hash)).filter(Boolean) as HTMLElement[];
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) {

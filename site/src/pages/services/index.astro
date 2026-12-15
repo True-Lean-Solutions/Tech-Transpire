@@ -13,6 +13,7 @@ import { isReview } from '../../lib/site';
 import SystemNodes from '../../components/SystemNodes.astro';
 import ServicesArt from '../../components/ServicesArt.astro';
 import ScopeTimeline from '../../components/ScopeTimeline.astro';
+import SectionRail from '../../components/SectionRail.astro';
 
 const showTimeframe = isReview || isVerified('C-15');
 
@@ -44,7 +45,15 @@ const evidence: Record<string, string[]> = {
     <ServicesArt slot="art" />
   </PageHeader>
 
-  <section class="section svc-offer" aria-labelledby="offer-h">
+  <SectionRail items={[
+    { id: 'offer', label: 'Offer' },
+    { id: 'engagement', label: 'Engagement' },
+    { id: 'components', label: 'Components' },
+    { id: 'fit', label: 'Audience' },
+    { id: 'conversation', label: 'Conversation' },
+  ]} />
+
+  <section class="section svc-offer" id="offer" aria-labelledby="offer-h">
     <div class="container two-col">
       <div class="section-head" style="margin:0"><h2 id="offer-h" data-split>{offer.heading}</h2></div>
       <div class="prose">{offer.text.map((p) => <p>{p}</p>)}</div>
@@ -136,5 +145,5 @@ const evidence: Record<string, string[]> = {
     </div>
   </section>
 
-  <CtaBand eyebrow="Start the conversation" line={primary.label} ctas={[primary, secondary]} />
+  <CtaBand id="conversation" eyebrow="Start the conversation" line={primary.label} ctas={[primary, secondary]} />
 </Base>
