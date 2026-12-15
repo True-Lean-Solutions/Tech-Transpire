@@ -71,6 +71,8 @@ const META: Record<string, Meta> = {
     slug: 'who-actually-buys-healthcare-training', type: 'perspective', industry: 'Healthcare', outcomes: ['Better Decisions'],
     expertise: svc('Clarity & Discovery'), related: ['TT-INS-006', 'TT-INS-008', 'TT-INS-010'], cover: 'TT-AS-038',
     coverAlt: 'Illustrative diagram of six roles in a healthcare training buying committee',
+    // D-68: the pack's film, after "How to build personas", as the doc asks.
+    video: { slug: 'who-actually-buys', after: 'TT-INS-013-B07' },
   },
 };
 
