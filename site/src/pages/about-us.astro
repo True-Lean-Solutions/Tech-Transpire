@@ -14,6 +14,7 @@ import type { ImageMetadata } from 'astro';
 import { photo } from '../lib/images';
 import { isReview, approvals, location } from '../lib/site';
 import advisorData from '../data/advisors.json';
+import teamData from '../data/team.json';
 
 const [eyebrow, title, lead] = lines(block('TT-PG-004-B01'));
 const story = block('TT-PG-004-B02');
@@ -49,7 +50,16 @@ const focus: Record<string, string> = {
 const advisorPhotos = ([['Wally Potts', photo('wally potts'), '52% 30%'], ['Sanket Thakkar', photo('sanket thakkar'), '50% 34%'], ['Ketul Thakker', photo('ketul thakker'), '47% 32%'], ['Saurabh Kumar', photo('saurabh kumar'), '47% 34%'], ['Dharmendra Mistry', photo('dharmendra mistry'), '46% 34%'], ['Leighton Anderson', photo('leighton anderson'), '55% 25%']] as [string, ImageMetadata | undefined, string][]).filter(([, img]) => img);
 // Our Message pledges: the commitment (first sentence) leads, the reason follows. Same words, same order.
 const pledge = (s: string) => { const i = s.indexOf('. '); return i < 0 ? [s, ''] : [s.slice(0, i + 1), s.slice(i + 2)]; };
-const people = team(teamBlock).filter((p) => isReview || isVerified(...gates[p.name]));
+// Team cards supplied after the archived page (data/team.json, D-63): same gating, placed after a named member.
+const roster = team(teamBlock);
+for (const m of teamData.members) {
+  gates[m.name] = m.claims;
+  portraits[m.name] = photo(m.photo);
+  focus[m.name] = m.focus;
+  const at = roster.findIndex((p) => p.name === m.after);
+  roster.splice(at < 0 ? roster.length : at + 1, 0, { name: m.name, role: m.role, bio: m.bio, linkedin: m.linkedin, photoDriveId: '' });
+}
+const people = roster.filter((p) => isReview || isVerified(...gates[p.name]));
 ---
 <Base title="About | Tech Transpire" description="We built the company we always wanted to be part of: one that embraces complexity, challenges assumptions and refuses to execute without clarity.">
   <PageHeader eyebrow={eyebrow} title={title} lead={lead} crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]} art={false}>

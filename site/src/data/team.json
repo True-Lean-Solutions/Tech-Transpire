@@ -1,0 +1,19 @@
+{
+  "_readme": "Team cards supplied by the company after the archived About page (TT-PG-004-B04), word for word. Each joins Our Team after the person named in 'after', is gated by its claims in publication.json like the archived profiles (D-07), and uses the portrait in docs/phase-2-design/assets matched by 'photo'. Decision D-63.",
+  "members": [
+    {
+      "name": "Shankar Shanmugaswamy",
+      "role": "Senior Program Manager | Agile Delivery Lead",
+      "bio": [
+        "Shankar brings nearly three decades of program leadership to complex, multi-team implementations. He has directed a customer program implementation with weekly executive and steering-committee reporting, analyzed a $180M portfolio of 20+ active projects to expose over- and underperformance in utilization, quality, and profitability, and led a global clinical analytics platform rollout with teams across India, Europe, and North America.",
+        "He pairs structured governance, from risk registers and RACI matrices to milestone tracking, with hands-on Agile delivery across healthcare, pharma, fintech, and logistics. Shankar is at his best turning a sprawling program into a clear plan that teams can execute."
+      ],
+      "linkedin": "https://www.linkedin.com/in/shankar-shanmugaswamy-07a96b2",
+      "after": "Hemang Dwivedi",
+      "claims": ["C-22"],
+      "photo": "shankar shanmugaswamy",
+      "focus": "59% 22%",
+      "source": "Tech Transpire team card and portrait, supplied by the company in chat 2026-12-15 (TT-AS-036)"
+    }
+  ]
+}
