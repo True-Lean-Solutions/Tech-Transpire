@@ -44,6 +44,7 @@ const slugs = {
   'TT-INS-007': 'the-19-hour-project-rapid-execution', 'TT-INS-008': 'look-at-the-handoffs-not-the-steps', 'TT-INS-009': 'decentralized-purchasing-destroys-margins', 'TT-INS-010': 'why-transformation-programs-fail-after-a-strong-start',
   'TT-INS-011': 'business-rules-governance-rules-delivery-up-50',
   'TT-INS-012': 'map-client-onboarding-before-you-fix-it',
+  'TT-INS-013': 'who-actually-buys-healthcare-training',
 };
 const sources = { 'TT-PG-001': 'index.html', 'TT-PG-002': 'services.html', 'TT-PG-004': 'about-us.html' };
 for (const [id, slug] of Object.entries(slugs)) sources[id] = `insights/${slug}.html`;

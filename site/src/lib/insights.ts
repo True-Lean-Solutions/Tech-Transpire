@@ -63,6 +63,13 @@ const META: Record<string, Meta> = {
     },
     video: { slug: 'who-touches-onboarding', after: 'TT-INS-012-B13' },
   },
+  // D-66: Insight Pack, Healthcare Training Buying Committee (Drive 14b_MHl1VdMHYWLPI0VJSRBtyzPMTkFEv). Original thought
+  // leadership on general patterns: no client, employer or result, so no claims and no attribution line.
+  'TT-INS-013': {
+    slug: 'who-actually-buys-healthcare-training', type: 'perspective', industry: 'Healthcare', outcomes: ['Better Decisions'],
+    expertise: svc('Clarity & Discovery'), related: ['TT-INS-006', 'TT-INS-008', 'TT-INS-010'], cover: 'TT-AS-038',
+    coverAlt: 'Illustrative diagram of six roles in a healthcare training buying committee',
+  },
 };
 
 function parseCsv(text: string): Record<string, string>[] {

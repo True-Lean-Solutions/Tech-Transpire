@@ -1,0 +1,75 @@
+SOURCE ID: TT-INS-013
+ORIGINAL URL: New page (D-66): /insights/who-actually-buys-healthcare-training
+SOURCE: Google Doc 1WGMnRB5ac_WJNT9ioWuiwaoeQj0QLW5hOYcM01Z1CCg ("TT Insight – Healthcare Training Buying Committee – Website Page Copy", Insight Pack folder 14b_MHl1VdMHYWLPI0VJSRBtyzPMTkFEv)
+CAPTURED: 2026-12-15 (the doc's "The article" section, wording unmodified; set in the archive's block markers so it renders like TT-INS-008. Presentational departures only: the six roles render as cards with chosen icons (star, target, settings, tool, people, shield); the numbers "1." to "7." before the seven patterns are dropped because the list is numbered; the bold run-in heads of the roles, patterns and practices become titles without their closing full stop (a closing colon is kept); the italic "What this means:" lead-ins render in roman. The doc's page details, headline options, LinkedIn version, questions for Mack and guardrail check are not page copy and are not archived here.)
+CONVENTIONS: "> " = section heading; ALL-CAPS lines (BANNER, CARDS, STEPS...) and column labels (Title/Body...) are block markers; lowercase single words before card titles are icon keys; CONTINUED = the section's text resumes after a list, without a new heading.
+==========================================================================
+BANNER
+Headline
+Subtext
+Background (optional)
+GDRIVE: 17XTm2s30mO02dict_PlVnqsvBC_D2oao
+Who Actually Buys Healthcare Training? Mapping the Buying Committee Before You Build or Sell
+The person who signs the contract is almost never the person who logs in. Most healthcare training products are built for one and sold to the other.
+> Who Actually Buys Healthcare Training? Mapping the Buying Committee Before You Build or Sell
+Selling learning technology to a hospital or health system looks like one sale. It isn't. A purchase that ends with a nurse finishing a course between shifts starts with a director writing a business case. A manager decides whether the unit has time for it. An IT team decides whether it can run at all. Each of them can stop it, and few of them want the same thing.
+That's why buyer personas matter in healthcare education, and why so many of them change nothing. A persona that describes "the nurse" or "the hospital" can't tell you what to build first or who to call. A set of personas that shows who decides, who pays, who uses and who can say no changes the roadmap, the demo and the proposal.
+> The cast: six roles in a healthcare training decision
+Titles vary from one organization to the next. The roles don't.
+CARDS
+Title
+Body
+star
+Executive champion
+Leads a quality, accreditation or recognition program and has to prove the organization's standards every year. Sponsors a purchase that helps make that case.
+target
+Program owner
+Runs education or training for a function, such as clinical education or device training. Owns the annual goals and, usually, the budget line.
+settings
+Operator
+Runs the environment where training happens, such as a simulation center or a learning platform. Lives with scheduling, utilization and reporting to leadership.
+tool
+Power user
+Builds the content: scenarios, courses and assessments. Judges the product on whether it works as designed and whether content can move between tools.
+people
+End user
+The nurse or nursing assistant who completes the training around patient care. Judges the product on how quickly it gets out of the way.
+shield
+IT gatekeeper
+Barely uses the product, but decides whether it integrates, performs and reports properly.
+> Seven patterns, and what each means for your team
+STEPS
+Body
+The buyer is rarely the user
+Directors decide; frontline staff use. What this means: write two value stories. Directors hear outcomes and evidence. Users hear fewer steps and less time away from patients. A demo built for one loses the other.
+Compliance creates the need; outcomes justify the budget
+Licensure, accreditation, recognition programs, required competencies and life-support certification are why the training has to happen. Patient-safety results, such as fewer falls, infections, readmissions and cardiac arrests, are why a board funds a better way to do it. What this means: lead with the mandate to get the meeting, and with outcomes to get the budget.
+Evidence is the hidden job
+Program leaders are frustrated less by delivering training than by proving it happened and made a difference: to the board, to the accreditor, at the site visit. What this means: reporting isn't a feature for the end of the roadmap. For the buyer, it may be the product.
+Fragmentation is the shared pain
+Separate logins, scheduling in one place and records in another, content that won't move between tools, and no single view of what's happening. Each role feels it differently, but every role feels it. What this means: integration and single sign-on aren't IT details. They decide adoption.
+Time is everyone's binding constraint
+Clinicians on long shifts and directors with no spare hours apply the same test: does this add steps? What this means: measure your product in minutes taken from a shift, and design to give them back.
+Attitudes to technology split sharply
+Some leaders adopt early. Others are skeptical and value hands-on teaching and human interaction. What this means: one message won't reach both. Give the skeptic proof and peers; give the enthusiast a roadmap.
+IT is a quiet gatekeeper
+The data and infrastructure team rarely shows up in the sales cycle until it can stop it. What this means: bring IT in early, with answers on integration, security and reporting ready, before your champion has spent political capital.
+> How to build personas that change decisions
+Most persona work fails in one of two ways: it covers only the buyer, or it covers everyone in the same shallow way. A few practices fix both.
+STEPS
+Body
+Interview every role, not just the buyer
+Talk to the people who will use, operate, approve and support the product. The quietest roles often hold the veto.
+Capture three things for each role:
+the goal, the frustration and the evidence they need. The third is the one most persona templates leave out, and in healthcare it's often the one that decides.
+Tie every persona to a buying-stage role
+Who starts the conversation, who builds the case, who signs, who can block, and who has to live with the result.
+Skip the decoration
+Age, hobbies and a stock photo make a persona feel real without making it useful. Spend the space on what each role needs before they'll say yes.
+Refresh them as the technology changes
+Personas date quickly. Devices, systems and habits that were true a few years ago may not be true today, and a persona built on old tools designs for old problems.
+> What changes when you get this right
+Personas built this way stop being a marketing exercise and become a decision tool. They tell a product team which feature ships first and which workflow to simplify. They tell a sales team who gets the first demo, what goes in the proposal, and who needs to be in the room before anyone signs. Above all, they replace one imagined customer with the real committee, so every conversation is aimed at someone who can move the decision.
+> Exploring possibilities?
+If you're building or selling into hospitals and health systems and aren't sure who really decides, start by mapping the committee. Tech Transpire helps teams get clear on who's involved, align on what each role needs, and execute a plan that fits.
+CTA: Book a 30-minute intro call > https://www.techtranspire.com/contact-us

@@ -103,6 +103,8 @@ if (closing && actions.length > 0) toc.push({ id: 'cta-h', label: closing.headin
 const showToc = toc.length > 1;
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights' }, ...(i.type === 'case-study' ? [{ label: 'Case studies', href: '/insights/case-studies' }] : [])];
 const related = visibleById(i.related);
+// Where the source headline is the card title plus a subtitle (D-66), the subheading carries only the subtitle.
+const dek = i.h1 === i.cardTitle ? '' : i.h1.startsWith(i.cardTitle) ? i.h1.slice(i.cardTitle.length).trim() : i.h1;
 const reviewNotes: Record<string, string> = {
   'TT-INS-007': 'C-18 · confirm pre-founding attribution',
   'TT-INS-008': 'C-18 · confirm pre-founding attribution',
@@ -139,7 +141,7 @@ const jsonLd = [
         {/* The article opens with the same title as its card, tab and breadcrumb (review 2026-11-01); where the
             source headline differs it follows as the subheading, word for word. */}
         <h1 id="article-title">{i.cardTitle}</h1>
-        {i.h1 !== i.cardTitle && <p class="article-dek">{i.h1}</p>}
+        {dek && <p class="article-dek">{dek}</p>}
         {i.standfirst && <p class="standfirst">{i.standfirst}</p>}
         <p class="article-meta"><span>{i.author}</span><time datetime={i.dateIso}>{i.dateLabel}</time><span>{i.readTime}</span></p>
         {reviewNotes[i.id] && <Flag label={reviewNotes[i.id]} block />}

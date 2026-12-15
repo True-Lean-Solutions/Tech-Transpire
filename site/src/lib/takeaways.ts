@@ -89,6 +89,13 @@ const TAKEAWAYS: Record<string, string[]> = {
     'A map of the future is a proposal; a map of today is evidence.',
     'The drawing matters less than the conversations it forces.',
   ],
+  'TT-INS-013': [
+    'Each of them can stop it, and few of them want the same thing.',
+    'Directors decide; frontline staff use.',
+    'For the buyer, it may be the product.',
+    'The quietest roles often hold the veto.',
+    'Above all, they replace one imagined customer with the real committee, so every conversation is aimed at someone who can move the decision.',
+  ],
 };
 
 /** The article's takeaways, checked word for word against the text this build publishes. */
