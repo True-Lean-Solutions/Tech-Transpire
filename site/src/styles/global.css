@@ -870,10 +870,11 @@ a.v:hover { color: var(--blue); }
 /* Cards in a row share one height; while a bio is open, the others keep their own (company request 2026-11-01). */
 .people { list-style: none; padding: 0; display: grid; gap: clamp(18px, 2vw, 28px); align-items: stretch; }
 .people:has(.pc-bio[open]) { align-items: start; }
-/* Our Team wraps as a centred flex row, so a short last row sits in the middle (D-63: five people). */
-.people--team { --cols: 4; display: flex; flex-wrap: wrap; justify-content: center; }
+/* Our Team: all five in one row on desktop (D-63); on narrower screens it wraps as a centred flex row. */
+.people--team { --cols: 5; display: flex; flex-wrap: wrap; justify-content: center; }
 .people--team > li { flex: 0 1 calc((100% - (var(--cols) - 1) * clamp(18px, 2vw, 28px)) / var(--cols)); min-width: 0; }
 .people--advisors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1199px) { .people--team { --cols: 3; } }
 @media (max-width: 1099px) { .people--team { --cols: 2; } .people--advisors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .people--team { --cols: 1; } .people--advisors { grid-template-columns: minmax(0, 1fr); } }
 .card.pcard { padding: 0; gap: 0; border-radius: 20px; scroll-margin-top: calc(var(--header-h) + 16px); }
