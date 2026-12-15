@@ -49,6 +49,8 @@ const META: Record<string, Meta> = {
     expertise: { label: 'Implementation Clarity & Execution Blueprint', href: '/services' }, related: ['TT-INS-005', 'TT-INS-002'], cover: 'TT-AS-035',
     description: 'How a cross-functional rules committee, twelve review gates and a weekly forum raised business rules delivery by 50% at a healthcare technology company.',
     coverAlt: 'A blueprint of a business rule moving through four governance stages, Define, Build, Verify and Release, with an owner at each',
+    // D-67: the pack's film, after "What We Did" (the doc lists the case study page as a use but gives no position).
+    video: { slug: 'who-owns-the-rules', after: 'TT-INS-011-B05' },
   },
   // D-65: eSurvey Case Study Pack (Drive 1hYfxgzt399VvRpdmdh5esP7Yuwa_C2zH). The doc types it as an insight article, not a
   // case study: one current-state map, no results. Its video sits under "What to do with the map", as the doc asks.
