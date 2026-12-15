@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Flag from '../../components/Flag.astro';
 import FitList from '../../components/FitList.astro';
+import ContextualVideo from '../../components/ContextualVideo.astro';
 import InsightCard from '../../components/InsightCard.astro';
 import { block, team, blocksOf, cards, steps, stats, callout, fitlist, ctas, lines, ICON_KEYS, type Block, type Card } from '../../lib/content';
 import { visibleInsights, visibleById, TYPE_LABEL, type Insight } from '../../lib/insights';
@@ -43,7 +44,12 @@ for (let k = 0; k < blocks.length; k++) {
     continue;
   }
   items.push({ block: b });
+  // The article's own film (D-65), right after the block the source names; ContextualVideo renders nothing
+  // if the film is not published in this build.
+  if (i.video?.after === b.block_id) items.push({ block: { ...b, block_id: `${b.block_id}-video`, block_type: 'video', heading: '', text: [] } as Block });
 }
+
+if (i.video && !items.some(({ block: b }) => b.block_type === 'video')) throw new Error(`${i.id}: video.after ${i.video.after} is not a block of this article`);
 
 // Article carousels alternate statement and attribution.
 function quotePairs(b: Block) {
@@ -204,6 +210,8 @@ const jsonLd = [
           }
           case 'carousel':
             return <section class="quote-list">{quotePairs(b).map((x) => <blockquote>{x.q}{x.by && <cite>{x.by}</cite>}</blockquote>)}</section>;
+          case 'video':
+            return <ContextualVideo slug={i.video!.slug} label="Video" />;
           case 'fitlist':
             return <section>{heading && <h2 id={hid}>{heading}</h2>}<FitList items={fitlist(b)} /></section>;
           default:

@@ -23,6 +23,8 @@ type Meta = {
   coverAlt?: string;
   /** Inline links the source sets in body text: exact phrase → the insight it links to. */
   links?: Record<string, string>;
+  /** The article's own film (a /media/ slug), shown after the given block when that film is published. */
+  video?: { slug: string; after: string };
 };
 
 // Expertise links point at /services anchors until a component has its own page.
@@ -49,7 +51,7 @@ const META: Record<string, Meta> = {
     coverAlt: 'A blueprint of a business rule moving through four governance stages, Define, Build, Verify and Release, with an owner at each',
   },
   // D-65: eSurvey Case Study Pack (Drive 1hYfxgzt399VvRpdmdh5esP7Yuwa_C2zH). The doc types it as an insight article, not a
-  // case study: one current-state map, no results. The "Who Touches Onboarding?" video joins it once hosted (D-57).
+  // case study: one current-state map, no results. Its video sits under "What to do with the map", as the doc asks.
   'TT-INS-012': {
     slug: 'map-client-onboarding-before-you-fix-it', type: 'perspective', industry: 'Healthcare', outcomes: ['Efficient Operations'],
     expertise: svc('Clarity & Discovery'), related: ['TT-INS-005', 'TT-INS-003', 'TT-INS-002'], cover: 'TT-AS-037',
@@ -59,6 +61,7 @@ const META: Record<string, Meta> = {
       'a seven-year migration in 19 hours': 'TT-INS-003',
       'two quarters of migration work in a single day': 'TT-INS-002',
     },
+    video: { slug: 'who-touches-onboarding', after: 'TT-INS-012-B13' },
   },
 };
 

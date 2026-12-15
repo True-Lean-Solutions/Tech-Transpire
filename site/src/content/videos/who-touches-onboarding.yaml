@@ -1,0 +1,16 @@
+# Supplied by Hemang 2026-12-15: https://youtu.be/PdXXpPKadrU (unlisted, 1:21, 16:9 cut of TT-V-ESV from the
+# eSurvey Case Study Pack, Drive folder 1hYfxgzt399VvRpdmdh5esP7Yuwa_C2zH). The upload has no usable title or
+# description (title is the file name), so: title from the pack's video prompt ("Who Touches Onboarding?"),
+# summary = narration line 1 as spoken in the video, description = the companion article's meta description
+# (TT-INS-012, D-65). Like the healthcare film, it is on the TLS YouTube channel (TLS name in the player) and
+# has YouTube's auto-generated English captions only; the pack's .srt is not uploaded yet. Logged in D-65.
+title: "Who Touches Onboarding?"
+summary: "A signed contract feels like the finish line. For the client, it's the start of a wait."
+description: "Eight teams, three survey types, one onboarding process. What a swimlane map exposes that a checklist hides, and how to run the mapping."
+collection: healthcare
+format: film
+durationSeconds: 81
+provider: youtube
+providerId: "PdXXpPKadrU"
+order: 3
+publishedAt: 2026-12-15
