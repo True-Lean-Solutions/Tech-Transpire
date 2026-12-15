@@ -55,6 +55,28 @@ function quotePairs(b: Block) {
 
 const sameAsTitle =(h: string) => h.trim().toLowerCase() === i.h1.trim().toLowerCase();
 
+// Inline links the source sets in body text (META `links`, D-65). The phrase must be in the article; a linked
+// insight that is not in this build stays plain text.
+const links = Object.entries(i.links ?? {}).flatMap(([phrase, id]) => {
+  if (!blocks.some((b) => b.text.some((t) => t.includes(phrase)))) throw new Error(`${i.id}: link phrase not in the article: "${phrase}"`);
+  const target = visibleInsights.find((x) => x.id === id);
+  return target ? [{ phrase, href: `/insights/${target.slug}` }] : [];
+});
+type Seg = string | { text: string; href: string };
+function linked(p: string): Seg[] {
+  let segs: Seg[] = [p];
+  for (const { phrase, href } of links) {
+    segs = segs.flatMap((s) => {
+      if (typeof s !== 'string' || !s.includes(phrase)) return [s];
+      const at = s.indexOf(phrase);
+      return [s.slice(0, at), { text: phrase, href }, s.slice(at + phrase.length)].filter((x) => x !== '');
+    });
+  }
+  return segs;
+}
+// The source's closing attribution line renders as a note (D-65).
+const NOTE = /^Process map by .* before he founded Tech Transpire\./;
+
 // Article sidebar (D-62): "The 30-second read" (verbatim sentences, lib/takeaways) and "In this article",
 // built from the h2 headings the body renders, in order, plus the closing heading of the CTA panel.
 const takeaways = takeawaysFor(i.id);
@@ -147,7 +169,7 @@ const jsonLd = [
         const hid = anchors.get(b.block_id);
         switch (b.block_type) {
           case 'section':
-            return <section>{heading && <h2 id={hid}>{heading}</h2>}<div class="prose">{b.text.map((p) => <p>{p}</p>)}</div></section>;
+            return <section>{heading && <h2 id={hid}>{heading}</h2>}<div class="prose">{b.text.map((p) => <p class:list={[{ 'article-note': NOTE.test(p) }]}>{linked(p).map((s) => typeof s === 'string' ? s : <a href={s.href}>{s.text}</a>)}</p>)}</div></section>;
           case 'stats':
             return (
               <section class="glance">

@@ -82,6 +82,13 @@ const TAKEAWAYS: Record<string, string[]> = {
     'Neither organization needed a new rules engine.',
     'The technology was the smallest part.',
   ],
+  'TT-INS-012': [
+    'That is why the first move in fixing onboarding is not a new tool, template or team.',
+    'The problems only became visible once all eight lanes were on one wall.',
+    'A checklist tells you what has to happen. A map tells you who hands what to whom, and where the work sits still.',
+    'A map of the future is a proposal; a map of today is evidence.',
+    'The drawing matters less than the conversations it forces.',
+  ],
 };
 
 /** The article's takeaways, checked word for word against the text this build publishes. */

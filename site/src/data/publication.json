@@ -35,7 +35,11 @@
     "AC-011-3": { "status": "verified", "note": "Formal cross-functional rules management committee, established and run. Mack's 2023 presentation (D-61)" },
     "AC-011-4": { "status": "verified", "note": "Insurer: 9-layer hierarchy, state-wide stakes, regulator fines, committee review of every change. Approved Business Rules content pack (D-61)" },
     "AC-011-5": { "status": "verified", "note": "Healthcare: about 18 months of findings, 12-step lifecycle, gate owners, 1-hour weekly forum, 3-week design standard (a design standard, not a record). Approved content pack (D-61)" },
-    "AC-011-6": { "status": "verified", "note": "Deployment once a rule meets agreed stability criteria: stated as method, not as a record of either organization. Mack's answers, section 5 (D-61)" }
+    "AC-011-6": { "status": "verified", "note": "Deployment once a rule meets agreed stability criteria: stated as method, not as a record of either organization. Mack's answers, section 5 (D-61)" },
+    "AC-012-1": { "status": "verified", "note": "Mack's pre-founding map of new-client onboarding at an anonymized national healthcare patient-experience company (patient, physician and employee surveys; scope contract to first survey wave, email-only client). Hemang Dwivedi's eSurvey source pack of 2026-12-14, summarizing Mack's current-state map; publication approved by Hemang 2026-12-15 (D-65). Survey-type naming is Mack's open question 5 (TT-1020)" },
+    "AC-012-2": { "status": "verified", "note": "Counts drawn on the map: 8 lanes, 7 stages, 3 decision points, 4 client-dependency points; \"roughly ten\" email handoffs and \"dozens\" of activities stated as approximate, as the page says. Same source pack (D-65); Mack confirms the counts in TT-1021" },
+    "AC-012-3": { "status": "verified", "note": "The five findings (re-keyed contract data, email coordination, two intake channels, scattered checks, four client waits) describe the current-state map only: no redesign, no outcome is claimed. Same source pack (D-65)" },
+    "AC-012-4": { "status": "verified", "note": "Results quoted from published case studies TT-INS-005, TT-INS-003 and TT-INS-002 (AC-005, AC-003, AC-002, verified D-54), stated as separate engagements (D-65)" }
   },
   "articles": {
     "TT-INS-001": ["AC-001-1", "AC-001-2", "AC-001-3", "AC-001-4"],
@@ -48,7 +52,8 @@
     "TT-INS-008": [],
     "TT-INS-009": ["AC-009-1", "AC-009-2", "AC-009-3", "AC-009-4"],
     "TT-INS-010": ["AC-010-1", "AC-010-2"],
-    "TT-INS-011": ["AC-011-1", "AC-011-2", "AC-011-3", "AC-011-4", "AC-011-5", "AC-011-6"]
+    "TT-INS-011": ["AC-011-1", "AC-011-2", "AC-011-3", "AC-011-4", "AC-011-5", "AC-011-6"],
+    "TT-INS-012": ["AC-012-1", "AC-012-2", "AC-012-3", "AC-012-4"]
   },
   "caseStudies": ["TT-INS-002", "TT-INS-003", "TT-INS-004", "TT-INS-005", "TT-INS-011"],
   "omissions": {

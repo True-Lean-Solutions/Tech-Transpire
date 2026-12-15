@@ -714,6 +714,8 @@ html:not(.js) .search-btn { display: none; }
 .article-body .flow { max-width: 780px; margin-inline: auto; display: grid; gap: clamp(38px, 4vw, 54px); }
 .article-body h2 { font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.15rem); margin-bottom: 16px; }
 .article-body .prose p { font-size: 1.125rem; line-height: 1.78; color: var(--ink-2); }
+/* The source's closing attribution line (D-65): set as a note, not body copy. */
+.article-body .prose p.article-note { font-size: 0.95rem; line-height: 1.6; font-style: italic; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
 
 /* Article sidebar (D-62): "The 30-second read" and "In this article". Beside the text from 1100px,
    sticky under the header; above the text on narrower screens, with the list folded. */

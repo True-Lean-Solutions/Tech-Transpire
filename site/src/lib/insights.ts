@@ -21,6 +21,8 @@ type Meta = {
   description?: string;
   /** Alt text for the article cover when the source supplies one (the cover is otherwise decorative). */
   coverAlt?: string;
+  /** Inline links the source sets in body text: exact phrase → the insight it links to. */
+  links?: Record<string, string>;
 };
 
 // Expertise links point at /services anchors until a component has its own page.
@@ -45,6 +47,18 @@ const META: Record<string, Meta> = {
     expertise: { label: 'Implementation Clarity & Execution Blueprint', href: '/services' }, related: ['TT-INS-005', 'TT-INS-002'], cover: 'TT-AS-035',
     description: 'How a cross-functional rules committee, twelve review gates and a weekly forum raised business rules delivery by 50% at a healthcare technology company.',
     coverAlt: 'A blueprint of a business rule moving through four governance stages, Define, Build, Verify and Release, with an owner at each',
+  },
+  // D-65: eSurvey Case Study Pack (Drive 1hYfxgzt399VvRpdmdh5esP7Yuwa_C2zH). The doc types it as an insight article, not a
+  // case study: one current-state map, no results. The "Who Touches Onboarding?" video joins it once hosted (D-57).
+  'TT-INS-012': {
+    slug: 'map-client-onboarding-before-you-fix-it', type: 'perspective', industry: 'Healthcare', outcomes: ['Efficient Operations'],
+    expertise: svc('Clarity & Discovery'), related: ['TT-INS-005', 'TT-INS-003', 'TT-INS-002'], cover: 'TT-AS-037',
+    coverAlt: 'Illustrative swimlane map of a client onboarding process across eight teams',
+    links: {
+      'value stream mapping found 9.5 hours of actual work inside a 208-day process': 'TT-INS-005',
+      'a seven-year migration in 19 hours': 'TT-INS-003',
+      'two quarters of migration work in a single day': 'TT-INS-002',
+    },
   },
 };
 

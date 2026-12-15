@@ -1,0 +1,87 @@
+SOURCE ID: TT-INS-012
+ORIGINAL URL: New page (D-65): /insights/map-client-onboarding-before-you-fix-it
+SOURCE: Google Doc 12WRS4hsh6rj9MH1Tz2izL5GADGn8okHYB6v9wVThuQI ("TT Insight – eSurvey Client Onboarding – Website Page Copy", Case Study Pack folder 1hYfxgzt399VvRpdmdh5esP7Yuwa_C2zH)
+CAPTURED: 2026-12-15 (the doc's "The article" section, wording unmodified; set in the archive's block markers so it renders like TT-INS-008. Presentational departures only: the numbers "1." to "5." before the five findings are dropped because the list is numbered, and the bold run-in heads of the seven stages, the five findings and both bullet lists become step titles without their closing full stop (the last bullet keeps its comma: "Re-map after every change," then "so the picture stays honest."). The inline links in "Our published case studies…" are kept as links (META `links` in insights.ts). The doc's page details, headline options, LinkedIn version, questions for Mack, guardrail check and Jira table are not page copy and are not archived here.)
+CONVENTIONS: "> " = section heading; ALL-CAPS lines (BANNER, STEPS...) and column labels (Body...) are block markers; CONTINUED = the section's text resumes after a list, without a new heading.
+==========================================================================
+BANNER
+Headline
+Subtext
+Background (optional)
+GDRIVE: 1rtBqFvqDnPru5-U7OCofRl5-vp1erMwF
+Before You Fix Client Onboarding, Map Who Actually Touches It
+A signed contract feels like the finish line. For the client, it is the start of a wait, and most teams can't say how many hands that wait passes through.
+> Before You Fix Client Onboarding, Map Who Actually Touches It
+Client onboarding is where a new relationship earns trust or starts spending it. Sales has made promises. The client has signed. Now everyone is waiting for the first real proof that those promises hold.
+Yet onboarding is rarely designed. It accumulates. A step gets added after a mistake, a form after an audit, an email after someone was left out. Years later the process works, mostly, and nobody can draw it.
+That is why the first move in fixing onboarding is not a new tool, template or team. It is a map of who actually touches the work.
+> A worked example: eight teams, three survey types, one process
+Before founding Tech Transpire, Mack Akhani mapped the new-client onboarding process at a national healthcare patient-experience company. The company runs patient, physician and employee surveys for healthcare organizations. The scope was narrow on purpose: from the moment a contract is signed to the moment the first wave of survey emails goes out, for a client using email-only surveys.
+The map used swimlanes, one horizontal lane per team, and it needed eight of them: the client, sales, client success, start-up coordination, operations, survey design, the survey platform vendor's team and sample processing. Across those lanes, the work moved through seven broad stages:
+STEPS
+Body
+Sale and contract
+The deal closes and the contract details are entered into the company's systems.
+Start-up and kickoff
+The client receives a start-up package, followed by a client kickoff and a separate internal kickoff.
+Internal setup
+Coordinators build the project from the contract: a template, a survey cycle, task lists and checklists.
+Survey design and QA
+The survey is built, whether standard, extended or custom, and checked, including by the vendor.
+Demo and approval
+The client reviews the survey and signs off.
+Data or roster preparation
+Here the process splits. Patient surveys depend on data files from the client; physician and employee surveys depend on a roster.
+Go live
+The project opens and the first survey wave goes out.
+CONTINUED
+Three decision points shaped the route: whether the client was employee-only, whether they wanted additional survey items, and which survey type they had bought. Along the way the map held dozens of distinct activities.
+Nothing in that list is surprising, and that is the point. Each stage made sense on its own. The problems only became visible once all eight lanes were on one wall.
+> Five things the map exposed that a checklist hides
+STEPS
+Body
+The same data was keyed more than once
+Contract details went into the project system and the CRM, then were re-entered from the contract attachment into a start-up template. Every re-entry is a chance for a mismatch that someone downstream has to catch.
+Coordination ran on email
+Roughly ten handoffs between teams happened by email or notification. Each one is a queue nobody can see. The work waits in an inbox until the right person opens it.
+Work arrived through two doors
+Client data could come in by secure file transfer or by web upload. Two intake channels mean two sets of instructions, two things to monitor and two ways to miss a file.
+Quality checks were real but scattered
+There was a layout check on the test file, vendor QA on the survey and a buddy check on the roster path. Each check was sensible. Together they were manual, owned by different teams and never visible as one quality system.
+The client was on the critical path four times
+Contract, start-up package, test and live data files, demo approval: four points where internal work stopped until the client acted. A checklist lists these as tasks. A swimlane shows them as waits, and shows who is waiting.
+CONTINUED
+A checklist tells you what has to happen. A map tells you who hands what to whom, and where the work sits still.
+> How to run the mapping
+You don't need special software to do this. You need the right people in a room and the discipline to draw what is, not what should be.
+STEPS
+Body
+Give every role that touches the work a lane, including outside parties
+If a vendor or the client does a step, they get a lane. Vendor lanes are where hidden waits like to live.
+Map the exceptions, not just the happy path
+Decision points, such as which survey type or which add-ons, are where one process quietly becomes two or three.
+Count the handoffs
+Every arrow that crosses a lane is a handoff. Mark the ones that run on email.
+Mark every point where the client has to act
+The client experiences those moments as your speed.
+Keep it current state
+The temptation is to fix the map while you draw it. Don't. A map of the future is a proposal; a map of today is evidence.
+CONTINUED
+The drawing matters less than the conversations it forces. People who have worked side by side for years often see each other's part of the process for the first time.
+> What to do with the map
+A current-state map isn't the improvement. It is the shared picture that makes improvement possible. Once it exists, the next steps will be familiar to anyone who works in Lean:
+STEPS
+Body
+Turn it into a value stream map
+Add the time each step takes and the time work waits between steps, and see how much of the elapsed time is actual work.
+Pick one bottleneck and run a focused Kaizen on it
+One re-entry, one email loop, one intake channel.
+Re-map after every change,
+so the picture stays honest.
+CONTINUED
+Our published case studies show where that path can lead. In one, value stream mapping found 9.5 hours of actual work inside a 208-day process. In others, focused improvement events closed a seven-year migration in 19 hours and cleared two quarters of migration work in a single day. Those were separate engagements, but each one started in the same place: everyone looking at the same picture of the work.
+> Exploring possibilities?
+If your onboarding works but nobody can draw it, that is the place to start. Tech Transpire helps teams map how work actually moves, find the handoffs and waits that slow it down, and fix them with the people who do the work.
+CTA: Book a 30-minute intro call > https://www.techtranspire.com/contact-us
+CONTINUED
+Process map by Mack Akhani, LSSBB, created before he founded Tech Transpire. Company details are anonymized; counts are approximate.

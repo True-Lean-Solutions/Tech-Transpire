@@ -21,6 +21,7 @@ const publication = JSON.parse(readFileSync(path.join(root, 'src/data/publicatio
 
 const decode = (s) => s
   .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
+  .replace(/<\/?a\b[^>]*>/g, '') // inline links inside a sentence (D-65) add no space
   .replace(/<[^>]+>/g, ' ')
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
@@ -42,6 +43,7 @@ const slugs = {
   'TT-INS-004': 'weekend-scrum-to-kanban-migration-across-nine-teams', 'TT-INS-005': 'value-stream-mapping-9-5-hours-of-work-in-208-days', 'TT-INS-006': 'executing-the-wrong-plan',
   'TT-INS-007': 'the-19-hour-project-rapid-execution', 'TT-INS-008': 'look-at-the-handoffs-not-the-steps', 'TT-INS-009': 'decentralized-purchasing-destroys-margins', 'TT-INS-010': 'why-transformation-programs-fail-after-a-strong-start',
   'TT-INS-011': 'business-rules-governance-rules-delivery-up-50',
+  'TT-INS-012': 'map-client-onboarding-before-you-fix-it',
 };
 const sources = { 'TT-PG-001': 'index.html', 'TT-PG-002': 'services.html', 'TT-PG-004': 'about-us.html' };
 for (const [id, slug] of Object.entries(slugs)) sources[id] = `insights/${slug}.html`;
