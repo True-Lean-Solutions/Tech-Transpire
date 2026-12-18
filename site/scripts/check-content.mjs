@@ -45,6 +45,7 @@ const slugs = {
   'TT-INS-011': 'business-rules-governance-rules-delivery-up-50',
   'TT-INS-012': 'map-client-onboarding-before-you-fix-it',
   'TT-INS-013': 'who-actually-buys-healthcare-training',
+  'TT-INS-014': 'centralized-clinical-procurement-90-locations',
 };
 const sources = { 'TT-PG-001': 'index.html', 'TT-PG-002': 'services.html', 'TT-PG-004': 'about-us.html' };
 for (const [id, slug] of Object.entries(slugs)) sources[id] = `insights/${slug}.html`;
@@ -70,7 +71,10 @@ for (const b of blocks) {
   for (const line of contentLines(b)) {
     if (notVerbatim.has(`${b.block_id}:${line}`)) continue;
     checked++;
-    if (!html.includes(line)) failures.push(`${b.block_id} → ${file}: missing "${line.slice(0, 80)}…"`);
+    // A banner headline of "Card title: subtitle" renders as the H1 plus the subheading (D-66, D-69), so the
+    // colon that joined them is the one character allowed to be missing.
+    const split = b.block_type === 'banner' && /^[^:]+: /.test(line) ? line.replace(': ', ' ') : null;
+    if (!html.includes(line) && !(split && html.includes(split))) failures.push(`${b.block_id} → ${file}: missing "${line.slice(0, 80)}…"`);
   }
   // Button labels: "CTA: Label > url" must appear as the label of a link on the page.
   for (const l of b.text) {

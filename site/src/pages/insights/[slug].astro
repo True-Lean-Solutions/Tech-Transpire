@@ -23,7 +23,7 @@ const { insight: i } = Astro.props as { insight: Insight };
 // Approved editorial omissions are removed from the public build only (19, publication.json).
 const omitted = omittedBlocks(i.id);
 const held = blockingClaims(i.id);
-const blocks = blocksOf(i.id).filter((b) => b.block_id !== `${i.id}-B01` && (isReview || !omitted.has(b.block_id)));
+const blocks = blocksOf(i.id).filter((b) => b.block_id !== `${i.id}-B01` && b.block_type !== 'tldr' && (isReview || !omitted.has(b.block_id)));
 const ctaBlock = blocks.find((b) => b.block_type === 'cta');
 const actions = ctaBlock ? ctas(ctaBlock) : [];
 // A closing "Ready to …" section directly before the CTA becomes the CTA panel's text.
@@ -104,7 +104,7 @@ const showToc = toc.length > 1;
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights' }, ...(i.type === 'case-study' ? [{ label: 'Case studies', href: '/insights/case-studies' }] : [])];
 const related = visibleById(i.related);
 // Where the source headline is the card title plus a subtitle (D-66), the subheading carries only the subtitle.
-const dek = i.h1 === i.cardTitle ? '' : i.h1.startsWith(i.cardTitle) ? i.h1.slice(i.cardTitle.length).trim() : i.h1;
+const dek = i.h1 === i.cardTitle ? '' : i.h1.startsWith(i.cardTitle) ? i.h1.slice(i.cardTitle.length).replace(/^[\s:,.]+/, '') : i.h1;
 const reviewNotes: Record<string, string> = {
   'TT-INS-007': 'C-18 · confirm pre-founding attribution',
   'TT-INS-008': 'C-18 · confirm pre-founding attribution',
@@ -129,7 +129,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [...crumbs, { label: i.cardTitle, href: `/insights/${i.slug}` }].map((c, n) => ({ '@type': 'ListItem', position: n + 1, name: c.label, item: `${site}${pagePath(c.href)}` })) },
 ];
 ---
-<Base title={`${i.cardTitle} | Tech Transpire`} description={i.description ?? i.excerpt} ogImage={asset(i.cover)} jsonLd={jsonLd}>
+<Base title={i.metaTitle ?? `${i.cardTitle} | Tech Transpire`} description={i.description ?? i.excerpt} ogImage={asset(i.cover)} jsonLd={jsonLd}>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="article-head">
     <div class="container">

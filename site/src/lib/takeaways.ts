@@ -1,8 +1,9 @@
 // "The 30-second read" beside each article (D-62). Every takeaway is a sentence lifted word for word
 // from the article itself, in article order: nothing here is new wording. takeawaysFor() fails the
 // build if a line is not found in the article's (corrected) blocks, so an edit to the source or a
-// correction cannot leave a stale or reworded takeaway behind.
-import { blocksOf } from './content';
+// correction cannot leave a stale or reworded takeaway behind. A source that writes its own 30-second
+// read (a TLDR block in the archive) supplies the list itself.
+import { blocksOf, lines } from './content';
 import { omittedBlocks } from './claims';
 import { isReview } from './site';
 
@@ -100,8 +101,14 @@ const TAKEAWAYS: Record<string, string[]> = {
 
 /** The article's takeaways, checked word for word against the text this build publishes. */
 export function takeawaysFor(insightId: string): string[] {
-  const list = TAKEAWAYS[insightId] ?? [];
   const omitted = omittedBlocks(insightId);
+  // Where the source writes its own 30-second read (a TLDR block, D-69), that is the list, word for word.
+  const own = blocksOf(insightId).find((b) => b.block_type === 'tldr' && (isReview || !omitted.has(b.block_id)));
+  if (own) {
+    if (TAKEAWAYS[insightId]) throw new Error(`${insightId}: has a source 30-second read; remove its TAKEAWAYS entry`);
+    return lines(own);
+  }
+  const list = TAKEAWAYS[insightId] ?? [];
   const text = blocksOf(insightId)
     .filter((b) => isReview || !omitted.has(b.block_id))
     .flatMap((b) => b.text)

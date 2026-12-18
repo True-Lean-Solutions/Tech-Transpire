@@ -1,0 +1,76 @@
+SOURCE ID: TT-INS-014
+ORIGINAL URL: New page (D-69): /insights/centralized-clinical-procurement-90-locations
+SOURCE: Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA ("TT Case Study – Centralized Clinical Procurement – Website Page Copy", Case Study Pack folder 1i6clXmRsviRFSbZxueIfAF1SDs3dXfjG), approved by Mack Akhani (Hemang Dwivedi, 2026-12-19)
+CAPTURED: 2026-12-19 (the doc's "The page copy" section and its At a Glance table, wording unmodified; set in the archive's block markers so it renders like TT-INS-011. Removed as the doc instructs once Mack confirmed the figures: the note "(Remove this note once confirmed: figures pending Mack's confirmation.)" at the end of 30-second read item 5, and the line "Remove this line once Mack confirms the figures: …" at the top of The Results. Presentational departures only: the 30-second read is a TLDR block shown in the article sidebar (D-62); step numbers "1." to "6." are dropped because the list is numbered; the three Challenge subheads render as cards with chosen icons (process, clock, search); the italic Control, Consolidate and Cost savings render in roman; the bold figures in The Results render in roman, one paragraph per bullet. The doc's guardrails and page details are not page copy.)
+CONVENTIONS: "> " = section heading; ALL-CAPS lines (BANNER, TLDR, STATS, CARDS, STEPS, CALLOUT) and column labels (Title/Body/Tag/Label) are block markers; lowercase single words before card titles are icon keys.
+==========================================================================
+BANNER
+Headline
+Subtext
+Background (optional)
+GDRIVE: 1mrgD4ltqKJgJ_cScrDgGxqG5QD7Q-FPB
+Control, Consolidate, Then Save: Centralizing Procurement Across 80 Clinics and 10 Surgery Centers
+Ninety locations bought supplies ninety different ways, and no one at corporate could see the price paid. One platform, one sequence and a pilot-first rollout changed that.
+TLDR
+A fast-growing eye-care group bought clinical supplies separately at each of its 90+ locations, with no price check and no visibility at corporate.
+Mack Akhani led a program built on one rule: get control first, consolidate second, and only then negotiate.
+Every purchase order was checked against the contract price before it went out, and approved before anything shipped.
+A pilot of 4 clinics and 1 surgery center came first; every other location followed a nine-step readiness checklist.
+$89M a year of purchases moved onto one platform, with $3M a year in savings.
+> At a Glance
+STATS
+Label
+$89M
+Annual purchases centralized on one platform
+$3M
+Annual savings from pricing, consolidation, medicine use and inventory control
+80 + 10
+Clinics and ambulatory surgery centers onboarded
+9 steps
+Readiness checklist every location completed before go-live
+> The Organization
+A multi-state ophthalmology and optometry practice-management group, growing through acquisitions. It ran 80 clinics and 10 ambulatory surgery centers across several regions. The CFO was the executive owner of the program and the senior director of supply chain was the business owner. An outside procurement-management partner supplied the purchasing platform and maintained the contracts. Mack led the program as project manager and business analyst.
+> The Challenge
+CARDS
+Title
+Body
+process
+Every location bought its own way
+Each acquisition brought its own habits. Orders went to vendors by website, email, fax or a sales rep, differently at every site. Surgery centers and clinics differed widely in how well they could buy.
+clock
+Approval came after the goods arrived
+Invoices were approved only after delivery, by the practice, in a separate system. Nobody checked the price before an order went out, so the group couldn't use its total volume to negotiate.
+search
+No one could see what was bought, or trace it
+Corporate had little visibility into what was ordered, from whom and at what price. Inventory was hard to trace and hard to predict, perishable medicines were wasted, and payment and accounting problems drove operating costs up.
+> What We Did
+STEPS
+Body
+Agreed the sequence: control, consolidate, then save
+The program followed three steps in order. Control meant paying the right price before ordering: an item master of every approved item and vendor, every contract in one system, and a three-way match of purchase order, contract and invoice. Consolidate meant spending more with fewer vendors and standardizing on items under contract. Cost savings came last, once the data existed, by reducing waste and renegotiating major categories one or two at a time.
+Redesigned how an order is placed
+All ordering moved to one platform. Every purchase order was checked against the contract price before it went out. Vendors confirmed stock and quantity up front, backorders were tracked until filled, and comparable lower-priced items were suggested, with the clinic making the call. Orders were approved before anything shipped. Each invoice line was matched to the contract and the purchase order and sent electronically to accounts payable, so practices no longer approved invoices.
+Built support before signing
+More than 25 stakeholders saw demonstrations of the new process before the contract was signed in May 2019.
+Proved it in a pilot
+The pilot began with 2 clinics and 1 surgery center and grew to 4 clinics and 1 surgery center. It went live in August 2019.
+Made every location ready the same way
+Each location worked through nine steps, each with an owner and a dependency: vendor list, inventory data, user roles, a location questionnaire, general-ledger codes, data preparation, contracts loaded, platform setup, then training and go-live. Six months of invoices, the location hierarchy and vendors ranked by spend built the data foundation.
+Rolled out by spend, trained in person, retired the old way
+Locations went live in order of spend volume through late 2019 and into 2020. Staff were trained on site, with FAQs and guides for ordering from purchase history and approving on mobile. Weekly status meetings and a tracker showed every location's progress, and the legacy purchasing processes were deliberately phased out.
+> The Results
+$89M a year of purchases centralized on one platform.
+$3M a year in savings, from preferred pricing, cost reduction, better use of medicines and inventory control.
+80 clinics and 10 surgery centers onboarded, with product lines expanded to 5,000+ SKUs.
+80% improvement in the product-recall process, because every transaction could be traced.
+Corporate gained the visibility to improve financial reporting, with reporting and benchmarking shared across locations and integration with accounting, BI and third-party vendor systems.
+CALLOUT
+Title
+Body
+Tag
+Why it worked
+The order mattered. Negotiating before there was control would have meant negotiating without data. By fixing the price check, the approvals and the item data first, the group knew what it bought and where before it asked vendors for better terms, and then renegotiated one category at a time. The platform made the new process possible; the sequence, the pilot and the readiness checklist made it stick.
+Healthcare · Procurement · Process improvement · Change management
+Work led by Mack Akhani as project manager and business analyst at a multi-state eye-care group, before he founded Tech Transpire. The procurement partner supplied the platform and contract maintenance.
+> Exploring possibilities?
+CTA: Book a 30-minute intro call > https://www.techtranspire.com/contact-us

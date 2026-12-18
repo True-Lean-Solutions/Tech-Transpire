@@ -23,6 +23,8 @@ type Meta = {
   coverAlt?: string;
   /** Inline links the source sets in body text: exact phrase → the insight it links to. */
   links?: Record<string, string>;
+  /** Page title when the source gives one apart from "card title | Tech Transpire". */
+  metaTitle?: string;
   /** The article's own film (a /media/ slug), shown after the given block when that film is published. */
   video?: { slug: string; after: string };
 };
@@ -73,6 +75,15 @@ const META: Record<string, Meta> = {
     coverAlt: 'Illustrative diagram of six roles in a healthcare training buying committee',
     // D-68: the pack's film, after "How to build personas", as the doc asks.
     video: { slug: 'who-actually-buys', after: 'TT-INS-013-B07' },
+  },
+  // D-69: Case Study Pack, Centralized Clinical Procurement (Drive 1i6clXmRsviRFSbZxueIfAF1SDs3dXfjG), approved by Mack.
+  // Its film (TT-V-PRC) goes after "What We Did" once it is on YouTube: `video: { slug: …, after: 'TT-INS-014-B06' }`.
+  'TT-INS-014': {
+    slug: 'centralized-clinical-procurement-90-locations', type: 'case-study', industry: 'Healthcare operations', outcomes: ['Efficient Operations', 'Improved Performance'],
+    expertise: svc('Execution & Delivery'), related: ['TT-INS-011', 'TT-INS-003', 'TT-INS-012'], cover: 'TT-AS-039',
+    metaTitle: 'Control, Consolidate, Then Save: Centralizing Clinical Procurement | Tech Transpire',
+    description: 'How one platform, a contract-price check before every order and a pilot-first rollout brought purchasing for 80 clinics and 10 surgery centers under control.',
+    coverAlt: 'Illustrative diagram: many locations ordering separately, then one platform with a price check before every order',
   },
 };
 

@@ -39,7 +39,13 @@
     "AC-012-1": { "status": "verified", "note": "Mack's pre-founding map of new-client onboarding at an anonymized national healthcare patient-experience company (patient, physician and employee surveys; scope contract to first survey wave, email-only client). Hemang Dwivedi's eSurvey source pack of 2026-12-14, summarizing Mack's current-state map; publication approved by Hemang 2026-12-15 (D-65). Survey-type naming is Mack's open question 5 (TT-1020)" },
     "AC-012-2": { "status": "verified", "note": "Counts drawn on the map: 8 lanes, 7 stages, 3 decision points, 4 client-dependency points; \"roughly ten\" email handoffs and \"dozens\" of activities stated as approximate, as the page says. Same source pack (D-65); Mack confirms the counts in TT-1021" },
     "AC-012-3": { "status": "verified", "note": "The five findings (re-keyed contract data, email coordination, two intake channels, scattered checks, four client waits) describe the current-state map only: no redesign, no outcome is claimed. Same source pack (D-65)" },
-    "AC-012-4": { "status": "verified", "note": "Results quoted from published case studies TT-INS-005, TT-INS-003 and TT-INS-002 (AC-005, AC-003, AC-002, verified D-54), stated as separate engagements (D-65)" }
+    "AC-012-4": { "status": "verified", "note": "Results quoted from published case studies TT-INS-005, TT-INS-003 and TT-INS-002 (AC-005, AC-003, AC-002, verified D-54), stated as separate engagements (D-65)" },
+    "AC-014-1": { "status": "verified", "note": "Pre-founding attribution: work led by Mack Akhani as project manager and business analyst at an anonymized multi-state eye-care group; the procurement partner supplied the platform and contract maintenance. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69)" },
+    "AC-014-2": { "status": "verified", "note": "$89M a year of purchases centralized on one platform (same figure as site claim C-06). Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69)" },
+    "AC-014-3": { "status": "verified", "note": "$3M a year in savings, from preferred pricing, cost reduction, medicine use and inventory control. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69). Site-level C-03 stays as its own row" },
+    "AC-014-4": { "status": "verified", "note": "80 clinics and 10 ambulatory surgery centers (90+ locations) onboarded; product lines expanded to 5,000+ SKUs. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69). Site-level C-04 stays as its own row" },
+    "AC-014-5": { "status": "verified", "note": "Method and timeline: control, consolidate, then save; 25+ stakeholders shown demos before the May 2019 contract; pilot of 2 then 4 clinics and 1 surgery center, live August 2019; nine-step readiness checklist; rollout by spend through late 2019 into 2020. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69)" },
+    "AC-014-6": { "status": "verified", "note": "80% improvement in the product-recall process, attributed to full transaction traceability. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69)" }
   },
   "articles": {
     "TT-INS-001": ["AC-001-1", "AC-001-2", "AC-001-3", "AC-001-4"],
@@ -54,9 +60,10 @@
     "TT-INS-010": ["AC-010-1", "AC-010-2"],
     "TT-INS-011": ["AC-011-1", "AC-011-2", "AC-011-3", "AC-011-4", "AC-011-5", "AC-011-6"],
     "TT-INS-012": ["AC-012-1", "AC-012-2", "AC-012-3", "AC-012-4"],
-    "TT-INS-013": []
+    "TT-INS-013": [],
+    "TT-INS-014": ["AC-014-1", "AC-014-2", "AC-014-3", "AC-014-4", "AC-014-5", "AC-014-6"]
   },
-  "caseStudies": ["TT-INS-002", "TT-INS-003", "TT-INS-004", "TT-INS-005", "TT-INS-011"],
+  "caseStudies": ["TT-INS-002", "TT-INS-003", "TT-INS-004", "TT-INS-005", "TT-INS-011", "TT-INS-014"],
   "omissions": {
     "_example": { "blocks": ["TT-INS-009-B05"], "covers": ["AC-009-3"], "approval": "D-xx, date" }
   }
