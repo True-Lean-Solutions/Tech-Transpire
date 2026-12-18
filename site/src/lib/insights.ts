@@ -85,6 +85,15 @@ const META: Record<string, Meta> = {
     description: 'How one platform, a contract-price check before every order and a pilot-first rollout brought purchasing for 80 clinics and 10 surgery centers under control.',
     coverAlt: 'Illustrative diagram: many locations ordering separately, then one platform with a price check before every order',
   },
+  // D-70: Four Walls P&L Case Study Pack (Drive 1PqeWxg-ztaIzDCiMuj5GBvnRWFOdo36t), approved by Mack.
+  // Its film (TT-V-4W) goes after "What We Did" once it is on YouTube: `video: { slug: …, after: 'TT-INS-015-B06' }`.
+  'TT-INS-015': {
+    slug: 'four-walls-one-pl', type: 'case-study', industry: 'Healthcare finance', outcomes: ['Better Decisions', 'Improved Performance'],
+    expertise: svc('Clarity & Discovery'), related: ['TT-INS-014', 'TT-INS-011', 'TT-INS-003'], cover: 'TT-AS-040',
+    metaTitle: 'Four Walls, One P&L: Making Every Clinic Accountable | Tech Transpire',
+    description: 'An eye-care group could see its regions losing money but not which clinic. Here\'s how a written "four walls" definition, rent matched to space and a Facility dimension gave every location its own P&L.',
+    coverAlt: 'Illustrative diagram: one building split into clinic, optical and surgery-center spaces, each with its own P&L',
+  },
 };
 
 function parseCsv(text: string): Record<string, string>[] {

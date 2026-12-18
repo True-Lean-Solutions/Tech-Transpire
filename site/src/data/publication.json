@@ -45,7 +45,12 @@
     "AC-014-3": { "status": "verified", "note": "$3M a year in savings, from preferred pricing, cost reduction, medicine use and inventory control. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69). Site-level C-03 stays as its own row" },
     "AC-014-4": { "status": "verified", "note": "80 clinics and 10 ambulatory surgery centers (90+ locations) onboarded; product lines expanded to 5,000+ SKUs. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69). Site-level C-04 stays as its own row" },
     "AC-014-5": { "status": "verified", "note": "Method and timeline: control, consolidate, then save; 25+ stakeholders shown demos before the May 2019 contract; pilot of 2 then 4 clinics and 1 surgery center, live August 2019; nine-step readiness checklist; rollout by spend through late 2019 into 2020. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69)" },
-    "AC-014-6": { "status": "verified", "note": "80% improvement in the product-recall process, attributed to full transaction traceability. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69)" }
+    "AC-014-6": { "status": "verified", "note": "80% improvement in the product-recall process, attributed to full transaction traceability. Centralized Clinical Procurement Case Study Pack, Website Page Copy (Google Doc 1fnz-mSw074qHBPv6FYV_At5rKXap0iD8mQMETIivSfA), figures approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-69)" },
+    "AC-015-1": { "status": "verified", "note": "Pre-founding attribution: Mack Akhani as consulting program manager and business analyst, an employee of an anonymized multi-site eye-care group, alongside the CFO and outside financial specialists; scoping August to November 2019. Four Walls P&L Case Study Pack, Website Page Copy (Google Doc 1XxLgLjsY-GxZiUOGENfotekAWWhAU7DKldCvsOm5cjY), approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-70)" },
+    "AC-015-2": { "status": "verified", "note": "Organization: private-equity-backed (wording approved), roughly 100 optometry and ophthalmology practices, about 10 ambulatory surgery centers; about 80 clinic facilities inventoried. Four Walls P&L Case Study Pack, Website Page Copy (Google Doc 1XxLgLjsY-GxZiUOGENfotekAWWhAU7DKldCvsOm5cjY), approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-70)" },
+    "AC-015-3": { "status": "verified", "note": "Method: a written four-walls definition, 10 location categories aligned to the CMS provider taxonomy, rent reconciled to space by square footage (one surgery center's share from nothing to about a quarter), a Facility dimension in the BI and planning system. Four Walls P&L Case Study Pack, Website Page Copy (Google Doc 1XxLgLjsY-GxZiUOGENfotekAWWhAU7DKldCvsOm5cjY), approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-70)" },
+    "AC-015-4": { "status": "verified", "note": "Results stated qualitatively: processes and systems to produce a P&L per location, local performance measurable, 6–8 local clinics merged on the analysis, better inventory management. No outcome figure was supplied, so none is shown. Four Walls P&L Case Study Pack, Website Page Copy (Google Doc 1XxLgLjsY-GxZiUOGENfotekAWWhAU7DKldCvsOm5cjY), approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-70)" },
+    "AC-015-5": { "status": "verified", "note": "Completion stated accurately: rent analysis completed for all 10 surgery centers; cost allocation still in progress when scoping ended. Four Walls P&L Case Study Pack, Website Page Copy (Google Doc 1XxLgLjsY-GxZiUOGENfotekAWWhAU7DKldCvsOm5cjY), approved by Mack Akhani per Hemang Dwivedi 2026-12-19 (D-70)" }
   },
   "articles": {
     "TT-INS-001": ["AC-001-1", "AC-001-2", "AC-001-3", "AC-001-4"],
@@ -61,9 +66,10 @@
     "TT-INS-011": ["AC-011-1", "AC-011-2", "AC-011-3", "AC-011-4", "AC-011-5", "AC-011-6"],
     "TT-INS-012": ["AC-012-1", "AC-012-2", "AC-012-3", "AC-012-4"],
     "TT-INS-013": [],
-    "TT-INS-014": ["AC-014-1", "AC-014-2", "AC-014-3", "AC-014-4", "AC-014-5", "AC-014-6"]
+    "TT-INS-014": ["AC-014-1", "AC-014-2", "AC-014-3", "AC-014-4", "AC-014-5", "AC-014-6"],
+    "TT-INS-015": ["AC-015-1", "AC-015-2", "AC-015-3", "AC-015-4", "AC-015-5"]
   },
-  "caseStudies": ["TT-INS-002", "TT-INS-003", "TT-INS-004", "TT-INS-005", "TT-INS-011", "TT-INS-014"],
+  "caseStudies": ["TT-INS-002", "TT-INS-003", "TT-INS-004", "TT-INS-005", "TT-INS-011", "TT-INS-014", "TT-INS-015"],
   "omissions": {
     "_example": { "blocks": ["TT-INS-009-B05"], "covers": ["AC-009-3"], "approval": "D-xx, date" }
   }

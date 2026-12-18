@@ -36,7 +36,9 @@ const text = (dir, file) => { const r = raw(dir, file); return r === null ? null
 
 const MARKERS = new Set(['Title', 'Body', 'Tag', 'Text', 'Label', 'Headline', 'Subtext', 'Background (optional)', 'Attribution', '>', 'yes', 'no']);
 const ICONS = new Set(['alert', 'target', 'process', 'clock', 'search', 'lightning', 'star', 'check', 'shield', 'people', 'growth', 'chart', 'settings', 'tool', 'repeat', 'list', 'zap']);
-const contentLines = (b) => b.text.filter((l) => !MARKERS.has(l) && !ICONS.has(l) && !/^(GDRIVE:|CTA2?:|\[LINK|https?:)/.test(l) && !/^\d$/.test(l)).map(norm).filter(Boolean);
+// Section markup (D-70): "### " subheading, "- " list item and "**" bold are markers, not text.
+const unmark = (l) => l.replace(/^(### |- )/, '').replace(/\*\*/g, '');
+const contentLines = (b) => b.text.filter((l) => !MARKERS.has(l) && !ICONS.has(l) && !/^(GDRIVE:|CTA2?:|\[LINK|https?:)/.test(l) && !/^\d$/.test(l)).map((l) => norm(unmark(l))).filter(Boolean);
 
 const slugs = {
   'TT-INS-001': 'mastering-kaizen-events', 'TT-INS-002': 'two-quarters-of-migration-work-cleared-in-a-single-day', 'TT-INS-003': 'seven-year-migration-closed-in-19-hours',
@@ -46,6 +48,7 @@ const slugs = {
   'TT-INS-012': 'map-client-onboarding-before-you-fix-it',
   'TT-INS-013': 'who-actually-buys-healthcare-training',
   'TT-INS-014': 'centralized-clinical-procurement-90-locations',
+  'TT-INS-015': 'four-walls-one-pl',
 };
 const sources = { 'TT-PG-001': 'index.html', 'TT-PG-002': 'services.html', 'TT-PG-004': 'about-us.html' };
 for (const [id, slug] of Object.entries(slugs)) sources[id] = `insights/${slug}.html`;

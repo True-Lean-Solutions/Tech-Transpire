@@ -80,6 +80,24 @@ function linked(p: string): Seg[] {
   }
   return segs;
 }
+// Section text may carry subheadings ("### "), list items ("- ") and a bold lead-in ("**…**") where the
+// source sets them (D-70); everything else is a paragraph.
+type Run = { kind: 'h3' | 'p'; text: string } | { kind: 'ul'; items: { lead: string; rest: string }[] };
+function runs(text: string[]): Run[] {
+  const out: Run[] = [];
+  for (const t of text) {
+    if (t.startsWith('### ')) { out.push({ kind: 'h3', text: t.slice(4) }); continue; }
+    if (t.startsWith('- ')) {
+      const m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(t.slice(2));
+      const item = m ? { lead: m[1], rest: m[2] } : { lead: '', rest: t.slice(2) };
+      const last = out[out.length - 1];
+      if (last?.kind === 'ul') last.items.push(item); else out.push({ kind: 'ul', items: [item] });
+      continue;
+    }
+    out.push({ kind: 'p', text: t });
+  }
+  return out;
+}
 // The source's closing attribution line renders as a note (D-65).
 const NOTE = /^Process map by .* before he founded Tech Transpire\./;
 
@@ -177,7 +195,10 @@ const jsonLd = [
         const hid = anchors.get(b.block_id);
         switch (b.block_type) {
           case 'section':
-            return <section>{heading && <h2 id={hid}>{heading}</h2>}<div class="prose">{b.text.map((p) => <p class:list={[{ 'article-note': NOTE.test(p) }]}>{linked(p).map((s) => typeof s === 'string' ? s : <a href={s.href}>{s.text}</a>)}</p>)}</div></section>;
+            return <section>{heading && <h2 id={hid}>{heading}</h2>}<div class="prose">{runs(b.text).map((r) =>
+              r.kind === 'h3' ? <h3>{r.text}</h3>
+              : r.kind === 'ul' ? <ul class="lead-list">{r.items.map((x) => <li>{x.lead && <strong>{x.lead}</strong>}{x.lead && x.rest ? ' ' : ''}{x.rest}</li>)}</ul>
+              : <p class:list={[{ 'article-note': NOTE.test(r.text) }]}>{linked(r.text).map((s) => typeof s === 'string' ? s : <a href={s.href}>{s.text}</a>)}</p>)}</div></section>;
           case 'stats':
             return (
               <section class="glance">

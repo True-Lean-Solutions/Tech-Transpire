@@ -715,6 +715,13 @@ html:not(.js) .search-btn { display: none; }
 .article-body h2 { font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.15rem); margin-bottom: 16px; }
 .article-body .prose p { font-size: 1.125rem; line-height: 1.78; color: var(--ink-2); }
 /* The source's closing attribution line (D-65): set as a note, not body copy. */
+/* Subheadings and lead-in lists inside a section (D-70). */
+.article-body .prose h3 { font: 500 1.32rem/1.22 var(--f-display); letter-spacing: var(--display-track); color: var(--ink); margin-top: 1.4em; }
+.article-body .prose h3:first-child { margin-top: 0; }
+.article-body .prose ul.lead-list { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.article-body .prose ul.lead-list li { position: relative; padding-left: 24px; font-size: 1.125rem; line-height: 1.7; color: var(--ink-2); }
+.article-body .prose ul.lead-list li::before { content: ""; position: absolute; left: 4px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--blue); }
+.article-body .prose ul.lead-list strong { font-weight: 600; color: var(--ink); }
 .article-body .prose p.article-note { font-size: 0.95rem; line-height: 1.6; font-style: italic; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
 
 /* Article sidebar (D-62): "The 30-second read" and "In this article". Beside the text from 1100px,

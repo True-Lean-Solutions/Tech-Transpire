@@ -1,0 +1,71 @@
+SOURCE ID: TT-INS-015
+ORIGINAL URL: New page (D-70): /insights/four-walls-one-pl
+SOURCE: Google Doc 1XxLgLjsY-GxZiUOGENfotekAWWhAU7DKldCvsOm5cjY ("TT Case Study – Four Walls P&L – Website Page Copy", Four Walls P&L Case Study Pack folder 1PqeWxg-ztaIzDCiMuj5GBvnRWFOdo36t), approved by Mack Akhani (Hemang Dwivedi, 2026-12-19)
+CAPTURED: 2026-12-19 (the doc's "The page copy" section and its At a Glance table, wording unmodified; set in the archive's block markers so it renders like TT-INS-014. Mack supplied no outcome figure, so At a Glance and The Results stay as written, and "private-equity-backed" stays as approved. Presentational departures only: the 30-second read is a TLDR block shown in the article sidebar (D-62); step numbers "1." to "6." are dropped because the list is numbered; the italic subtext and attribution render as the page styles them. The doc's page details, guardrails and pre-publish checklist are not page copy.)
+CONVENTIONS: "> " = section heading; ALL-CAPS lines (BANNER, TLDR, STATS, STEPS, CALLOUT) and column labels (Title/Body/Tag/Label) are block markers; inside a section, "### " = subheading, "- " = list item and "**…**" = bold lead-in (D-70).
+==========================================================================
+BANNER
+Headline
+Subtext
+Background (optional)
+GDRIVE: 1IISvS1BfbBvqd9kjEDtSAjM86ORF1hCb
+Four Walls, One P&L: Making Every Clinic Accountable for Its Own Numbers
+A fast-growing eye-care group could see its regions losing money but not which clinic was behind it. The fix started with a definition, not a dashboard.
+TLDR
+A private-equity-backed eye-care group of roughly 100 practices and about 10 surgery centers had regional losses it couldn't trace to a location.
+Underneath, the finance data didn't match the physical business: shared leases, shared staff, and care delivered in one place but booked in another.
+Mack Akhani led the work to define a location, inventory every facility, reconcile rent to physical space and build a Facility dimension into the BI and planning system.
+The group gained the processes and systems to produce a P&L for each location, and used the analysis to merge 6–8 local clinics for economies of scale.
+> At a Glance
+STATS
+Label
+~100 practices
+Optometry and ophthalmology, plus about 10 surgery centers
+1 definition
+What a "location" is: the four walls
+10 categories
+Every location classified, aligned to the CMS provider taxonomy
+1 Facility dimension
+Linking the cost centers that share four walls, in the BI and planning system
+> The Organization
+A private-equity-backed eye-care practice-management group with roughly 100 optometry and ophthalmology practices and about 10 ambulatory surgery centers across the US. Mack Akhani led this work as consulting program manager and business analyst, as an employee of the group, alongside the CFO and outside financial specialists. The scoping ran from August to November 2019.
+> The Challenge
+### Leadership could see the red, but not the source
+Regional entities showed losses, with no way to drill down to the location, service line or cost behind them. Practice teams didn't own their financial results, and it was hard to benchmark, find low performers and coach them.
+### The finance data didn't match the buildings
+- **One lease, several businesses.** A single lease often covered a clinic, an optical shop and a surgery center in the same building. Rent was paid as one check and booked to one cost center, or split 50/50 with no clear rule.
+- **Missing or merged rent.** Some surgery centers had no rent entry of their own. One location's rent appeared to include a second site.
+- **Shared services.** Billing offices, staff and regional marketing served several locations, with no standard way to split their cost.
+- **Revenue in the wrong place.** At some sites care was delivered but cash was posted elsewhere.
+- **Special arrangements and closed sites.** An outsourced optical operation split cash with partners, and a closed location's lease still hit the P&L for months.
+And there was no shared definition of a "location" in the finance and BI systems.
+> What We Did
+STEPS
+Body
+Wrote down what "four walls" means
+A Four Walls P&L covers all income and expense within a leased location, excluding the surgery center, unless a surgery center operates on its own or provides services beyond surgery. Optical is a department inside the four walls, with its own P&L within the larger unit. Every location was also classified into one of 10 categories aligned to the CMS provider taxonomy.
+Inventoried every facility
+About 80 clinic facilities and about 10 surgery centers were catalogued by hub and region. For each, the inventory recorded total space, any optical shop, shared space with a surgery center or billing office, and specialties.
+Reconciled rent to physical space
+Every rent payment was matched to the facility list. Where a surgery center or optical shop shared a lease, rent was allocated by square footage. In one shared building, the surgery center's share went from nothing to about a quarter. Every discrepancy was documented, and rent analysis was completed for all 10 surgery centers.
+Logged the hard questions, with owners
+The open-issues list covered how to split regional marketing, how to allocate wages for staff working across sites, who books profit when one location starts a service and another delivers it, and why payment-based projections need a payor-mix modifier.
+Chose the pilot on purpose
+Pilot candidates were picked for contrast: a legacy practice, one with every service in-house, one with a surgery and LASIK mix, one with a single payor, and a volunteer. The most complex metro market was deliberately left out of the pilot.
+Turned the analysis into system changes
+A dated action tracker, with an executive and an owner per item, drove the changes. The central one was a new Facility dimension in the BI and planning system, linking the cost centers that share four walls. Allocations were made by hand first and tested with treasury, accounting, purchasing and the regional teams. Bulk purchases and rebates were distributed to the locations that earned them.
+> The Results
+- **A P&L for every location.** Processes and systems were in place to produce one, enabling deeper analytics and benchmarking.
+- **Local performance, visible.** Management could measure how each local entity performed.
+- **Consolidation on evidence.** 6–8 local clinics were deliberately merged for economies of scale, with decisions grounded in the location-level analysis.
+- **Better inventory management.**
+CALLOUT
+Title
+Body
+Tag
+Why it worked
+Location profitability is a definition problem before it's a reporting problem. No report can show what a clinic earns until everyone agrees what the clinic is, so the definition came first and the data followed. Rent was matched to physical space rather than to habit, shared space was split by a rule anyone could check, and the pilot sites were picked to test the rules, with the hardest market kept for later.
+Healthcare · Financial reporting · Multi-site operations · Business intelligence
+Work led by Mack Akhani as consulting program manager and business analyst at a multi-site eye-care group, before he founded Tech Transpire. Rent analysis was completed for all 10 surgery centers; cost allocation was still in progress when the scoping phase ended.
+> Exploring possibilities?
+CTA: Book a 30-minute intro call > https://www.techtranspire.com/contact-us
